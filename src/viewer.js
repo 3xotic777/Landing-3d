@@ -142,7 +142,11 @@ export async function showModel(host, id, { still = false } = {}) {
       controls.dispose();
       scene.traverse((o) => {
         o.geometry?.dispose();
-        if (o.material && !Array.isArray(o.material)) o.material.dispose();
+        for (const material of [o.material].flat().filter(Boolean)) {
+          for (const value of Object.values(material))
+            if (value?.isTexture) value.dispose();
+          material.dispose();
+        }
       });
       renderer.dispose();
       renderer.forceContextLoss();

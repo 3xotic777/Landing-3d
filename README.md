@@ -8,7 +8,7 @@ Usa Node.js 24. Instala las dependencias con `npm ci` y arranca el sitio con `np
 
 ## Catálogo
 
-El panel está en `/admin/`. Permite gestionar secciones, títulos, descripciones, créditos, enlaces de Tripo, orden, imágenes de portada y galerías. Los cambios se leen directamente desde Supabase. Para eliminar una sección que contiene piezas, muévelas primero a otra sección.
+El panel está en `/admin/`. Permite gestionar secciones, títulos, descripciones, créditos, enlaces de Tripo, orden, imágenes de portada, galerías y modelos GLB de hasta 25 MB. Los cambios se leen directamente desde Supabase. Para eliminar una sección que contiene piezas, muévelas primero a otra sección.
 
 La autenticación usa Supabase Auth. Cada editor necesita una cuenta y su UUID en `public.catalog_editors`. Solo un administrador del proyecto puede autorizar editores. Las políticas de la base de datos y de Storage controlan la escritura. La clave publicable del cliente identifica el proyecto.
 

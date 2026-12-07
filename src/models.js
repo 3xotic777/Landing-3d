@@ -1,3 +1,5 @@
+import { db } from './shared.js';
+import { modelBucket, isStoredModel, inspectGlb } from './glb.js';
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -74,6 +76,33 @@ export function vessel(kind = 'marea', color = '#36c6af') {
   return mesh;
 }
 export async function loadPiece(id) {
+  if (isStoredModel(id)) {
+    const { data } = db.storage.from(modelBucket).getPublicUrl(id);
+    const response = await fetch(data.publicUrl, { credentials: 'omit' });
+    if (!response.ok) throw new Error('No se pudo cargar el modelo.');
+    const bytes = await response.arrayBuffer();
+    inspectGlb(bytes);
+    const { scene } = await new GLTFLoader()
+      .setMeshoptDecoder(MeshoptDecoder)
+      .parseAsync(bytes, '');
+    const box = new THREE.Box3().setFromObject(scene, true),
+      size = box.getSize(new THREE.Vector3()),
+      center = box.getCenter(new THREE.Vector3());
+    const extent = Math.max(size.x, size.y, size.z);
+    if (!Number.isFinite(extent) || extent <= 0)
+      throw new Error('El modelo no contiene geometría visible.');
+    const group = new THREE.Group();
+    group.add(scene);
+    scene.position.sub(new THREE.Vector3(center.x, box.min.y, center.z));
+    group.scale.setScalar(2.85 / extent);
+    scene.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+    return group;
+  }
   if (['marea', 'pino', 'cuenco'].includes(id)) return vessel(id, '#e4dcc9');
   if (
     ![

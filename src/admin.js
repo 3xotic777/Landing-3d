@@ -1,3 +1,4 @@
+import { modelBucket, isStoredModel, inspectGlb } from './glb.js';
 import { db, catalog, el, icons, imageUrl } from './shared.js';
 import './admin.css';
 icons();
@@ -290,6 +291,21 @@ function editor(kind, row = null) {
     );
     source.type = 'url';
     source.placeholder = 'https://studio.tripo3d.ai/…';
+    const modelUpload = field('model', 'Modelo 3D en GLB (opcional)', 'input');
+    modelUpload.type = 'file';
+    modelUpload.accept = '.glb,model/gltf-binary';
+    $('edit-fields').append(
+      el(
+        'p',
+        'hint',
+        'Exporta un GLB de Tripo con las texturas incrustadas. Hasta 25 MB.',
+      ),
+    );
+    if (row?.model) {
+      const option = field('keepmodel', 'Vista 3D actual', 'select');
+      option.add(new Option('Conservar modelo', 'keep'));
+      option.add(new Option('Quitar modelo', 'remove'));
+    }
     photoRows = (row?.images || []).map((path) => ({ path }));
     const gallery = el('div', 'admin-photos');
     gallery.id = 'admin-photos';
@@ -354,6 +370,21 @@ const allowed = {
   'image/avif': 'avif',
 };
 async function clean(paths) {
+  const stored = paths.filter(isStoredModel);
+  if (stored.length) {
+    const { data, error } = await db
+      .from('catalog_pieces')
+      .select('model')
+      .in('model', stored);
+    if (error) return false;
+    const used = new Set(data.map((r) => r.model)),
+      unused = stored.filter((path) => !used.has(path));
+    if (
+      unused.length &&
+      (await db.storage.from(modelBucket).remove(unused)).error
+    )
+      return false;
+  }
   // A repeated save or shared photo must keep any object still referenced by a piece.
   const candidates = [
     ...new Set(paths.filter((p) => p?.startsWith('uploads/'))),
@@ -393,7 +424,7 @@ async function removeRow(kind, row) {
       .select('id');
     if (error) throw error;
     if (!data.length) throw conflict();
-    const cleaned = await clean(row.images || []);
+    const cleaned = await clean([...(row.images || []), row.model]);
     await refresh();
     message(
       'notice',
@@ -448,6 +479,32 @@ $('edit-form').onsubmit = async (event) => {
         source_url: source || null,
         images: [],
       });
+      const file = $('f-model').files[0];
+      values.model =
+        $('f-keepmodel')?.value === 'remove' ? null : row?.model || null;
+      if (file) {
+        if (file.size > 26214400 || file.size < 20)
+          throw invalid('Elige un archivo GLB de hasta 25 MB.');
+        try {
+          inspectGlb(await file.arrayBuffer());
+        } catch (err) {
+          throw invalid(
+            err instanceof SyntaxError
+              ? 'El archivo GLB no es válido.'
+              : err.message,
+          );
+        }
+        const path = 'modelos/' + crypto.randomUUID() + '.glb';
+        uploaded.push(path);
+        const result = await db.storage
+          .from(modelBucket)
+          .upload(path, file.slice(0, file.size, 'model/gltf-binary'), {
+            contentType: 'model/gltf-binary',
+            cacheControl: '31536000',
+          });
+        if (result.error) throw result.error;
+        values.model = path;
+      }
       for (const photo of photoRows) {
         if (photo.path) {
           values.images.push(photo.path);
@@ -476,9 +533,10 @@ $('edit-form').onsubmit = async (event) => {
     if (error) throw error;
     if (!data.length) throw conflict();
     saved = true;
-    const cleaned = await clean(
-      (row?.images || []).filter((path) => !values.images?.includes(path)),
-    );
+    const cleaned = await clean([
+      ...(row?.images || []).filter((path) => !values.images?.includes(path)),
+      row?.model !== values.model ? row?.model : null,
+    ]);
     dlg.close();
     await refresh();
     message(
