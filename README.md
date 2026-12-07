@@ -16,6 +16,8 @@ Las migraciones de `supabase/migrations/` recrean el esquema y el catálogo inic
 
 ## Modelos y fotografías
 
+Las piezas de Tripo de la carpeta `public/modelos/coleccion` tienen una portada WebP renderizada a partir de su propia malla. La ficha carga el GLB al abrir la vista 3D. Los créditos y el enlace de origen, cuando se conoce, se pueden editar en el panel.
+
 - **Dragón de cristal y Dragón unicornio.** Modelos 3MF de Tripo Studio y referencias en color aportados por el taller. Las versiones web conservan el relieve y se muestran sin pintar. Los GLB se cargan al abrir la vista interactiva.
 - **Dragón oriental y Esfinge con cabeza de grifo.** Escaneos adaptados para el visor de [Plastic Dragon](https://threedscans.com/uncategorized/dragon_1/) y [Seated Sphinx with Griffin Head](https://threedscans.com/uncategorized/seated-sphinx-with-griffin-head/) del archivo Three D Scans.
 - **Calavera de estudio.** Modelo de Vladimir Petkovic adaptado a un acabado sin pintar. [Fuente y licencia CC0](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ScatteringSkull).

@@ -111,7 +111,8 @@ export async function loadPiece(id) {
       'dragon-antiguo',
       'calavera',
       'esfinge',
-    ].includes(id)
+    ].includes(id) &&
+    !/^coleccion\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)
   )
     throw new Error('Modelo no disponible');
   const { scene } = await new GLTFLoader()
