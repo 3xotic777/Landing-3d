@@ -205,12 +205,12 @@ h2 > span {
 .contact .social-links {
   flex-wrap: wrap;
 }
-.button.instagram {
+.button.contact-outline {
   color: var(--ivory);
   background: transparent;
   border: 1px solid var(--line);
 }
-.button.instagram:hover {
+.button.contact-outline:hover {
   color: var(--turq);
   border-color: var(--turq);
 }
@@ -804,7 +804,8 @@ dialog::backdrop {
     gap: 8px;
   }
   .top .brand {
-    --name-width: 120px;
+    --symbol-size: 34px;
+    --name-width: 102px;
     gap: 6px;
   }
   .hero h1 {
@@ -815,16 +816,19 @@ dialog::backdrop {
   }
 }
 @media (max-width: 1080px) {
-  .top .instagram .social-label {
+  .top .contact-outline .social-label {
     display: none;
   }
-  .top .instagram {
+  .top .contact-outline {
     width: 44px;
     min-height: 44px;
     padding: 0;
   }
 }
-@media (min-width: 671px) and (max-width: 800px), (max-width: 380px) {
+@media (min-width: 671px) and (max-width: 860px), (max-width: 440px) {
+  .top .social-links {
+    gap: 4px;
+  }
   .top .nav-contact .social-label {
     display: none;
   }
