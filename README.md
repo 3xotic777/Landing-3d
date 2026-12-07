@@ -1,4 +1,4 @@
-# CAPA/3D
+# Capa a Capa 3D
 
 Catálogo de impresiones con filtros, fichas por pieza, vistas 3D y cotizaciones por WhatsApp. La portada reproduce una simulación del dragón de cristal exportado de Tripo Studio.
 

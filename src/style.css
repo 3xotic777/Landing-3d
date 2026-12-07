@@ -137,12 +137,12 @@ h2 > span {
 .brand {
   width: max-content;
   gap: 9px;
+  white-space: nowrap;
   font: 800 35px/0.85 var(--display);
   letter-spacing: -1.7px;
 }
-.brand .slash {
+.brand-accent {
   color: var(--teal);
-  margin-inline: 1px;
 }
 .brand img {
   width: 36px;
@@ -926,6 +926,16 @@ dialog::backdrop {
   }
 }
 @media (max-width: 370px) {
+  .top-inner {
+    gap: 8px;
+  }
+  .top .brand {
+    gap: 6px;
+    font-size: 26px;
+  }
+  .nav-contact [data-icon='upRight'] {
+    display: none;
+  }
   .hero h1 {
     font-size: 64px;
   }
