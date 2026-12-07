@@ -194,6 +194,26 @@ h2 > span {
 .nav-contact:hover {
   background: #28d0c3;
 }
+.social-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.social-links .button {
+  white-space: nowrap;
+}
+.contact .social-links {
+  flex-wrap: wrap;
+}
+.button.instagram {
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.button.instagram:hover {
+  color: var(--turq);
+  border-color: var(--turq);
+}
 .dark:hover {
   background: #323232;
 }
@@ -655,6 +675,7 @@ dialog::backdrop {
   }
   .top-inner {
     height: 62px;
+    gap: 8px;
   }
   .brand {
     --symbol-size: 39px;
@@ -786,14 +807,31 @@ dialog::backdrop {
     --name-width: 120px;
     gap: 6px;
   }
-  .nav-contact [data-icon='upRight'] {
-    display: none;
-  }
   .hero h1 {
     font-size: 64px;
   }
   .wrap {
     padding-inline: 15px;
+  }
+}
+@media (max-width: 1080px) {
+  .top .instagram .social-label {
+    display: none;
+  }
+  .top .instagram {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+}
+@media (min-width: 671px) and (max-width: 800px), (max-width: 380px) {
+  .top .nav-contact .social-label {
+    display: none;
+  }
+  .top .nav-contact {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
