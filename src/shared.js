@@ -12,6 +12,10 @@ export const db = createClient(
 );
 export const whatsapp = 'https://wa.me/573115482946?utm_source=chatgpt.com';
 const paths = {
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  right: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  left: '<path d="M20 12H4m7-7-7 7 7 7"/>',
+  orbit: '<ellipse cx="12" cy="13" rx="10" ry="5" transform="rotate(-15 12 13)"/><path d="m15 4 2 4-4 1"/>',
   upRight: '<path d="M6 18 18 6M7 6h11v11"/>',
   down: '<path d="M12 4v15m-6-6 6 6 6-6"/>',
   chat: '<path d="M21 11.5a9 9 0 0 1-13.6 7.7L3 20.5l1.2-4.3A9 9 0 1 1 21 11.5Z"/><path d="M8.5 7.5c-.6 1.9.6 4 2.3 5.5 1.7 1.5 3.3 2.3 5 1.5l.2-1.3-2-1-1.1.8c-1.2-.7-2.3-1.7-2.8-2.8l.6-.9-.9-1.9Z" stroke-width="1.15"/>',

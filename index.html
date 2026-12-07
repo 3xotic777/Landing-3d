@@ -56,14 +56,14 @@
         <div class="wrap hero-inner">
           <div class="hero-copy">
             <p class="eyebrow light"><i></i>Estudio de impresión 3D</p>
-            <h1>Tus ideas,<br /><em>en volumen.</em></h1>
+            <h1>Del filamento<br /><em>a tus manos.</em></h1>
             <p class="intro">
-              De la pantalla a tus manos. Descubre piezas para tu espacio, tus
-              plantas y tus colecciones favoritas.
+              Imprimimos dragones, objetos para tu casa y figuras de colección.
+              Elige una pieza y dale tu color.
             </p>
             <div class="actions">
               <a class="button mint" href="#catalogo"
-                >Explorar catálogo<span data-icon="down"></span></a
+                >Explorar colecciones<span data-icon="down"></span></a
               ><a
                 class="text-link on-dark"
                 data-wa
@@ -90,22 +90,52 @@
         id="catalogo"
         aria-labelledby="catalog-title"
       >
-        <div class="catalog-heading">
+        <button id="back-collections" class="gallery-back" hidden><span data-icon="left"></span>Colecciones</button>
+        <div class="gallery-header">
           <div>
-            <p class="eyebrow"><i></i>La colección</p>
-            <h2 id="catalog-title">Catálogo de piezas<span>.</span></h2>
+            <p class="gallery-kicker" id="gallery-context">Catálogo del taller</p>
+            <h2 id="catalog-title" tabindex="-1">Colecciones<span>.</span></h2>
           </div>
-          <span id="count" class="count" aria-live="polite"></span>
+          <label class="gallery-search">
+            <span data-icon="search"></span>
+            <input id="piece-search" type="search" autocomplete="off" aria-label="Buscar en todo el catálogo" placeholder="Buscar en el catálogo" />
+          </label>
         </div>
-        <div
-          class="filters"
-          id="filters"
-          aria-label="Filtrar por categoría"
-        ></div>
         <div id="catalog-status" class="status" role="status">
           Cargando el catálogo…
         </div>
-        <div class="grid" id="grid"></div>
+        <div class="collection-wall" id="collection-wall"></div>
+        <div class="gallery-foot" id="gallery-foot" hidden>
+          <span id="gallery-total"></span>
+          <a id="see-all" class="gallery-link" href="#catalogo/todas">Ver todas las piezas<span data-icon="right"></span></a>
+        </div>
+        <div class="exhibit" id="exhibit" hidden>
+          <article class="exhibit-stage" aria-labelledby="feature-title">
+            <div class="stage-top">
+              <span id="stage-category"></span>
+              <span class="stage-page" id="stage-page"></span>
+            </div>
+            <button class="stage-photo" id="stage-photo" aria-label="Abrir la ficha de la pieza">
+              <img id="stage-image" alt="" />
+            </button>
+            <div id="stage-view" hidden></div>
+            <div class="stage-caption">
+              <h3 id="feature-title" aria-live="polite"></h3>
+              <div class="stage-navigation">
+                <button class="round" id="piece-prev" aria-label="Pieza anterior" data-icon="left"></button>
+                <button class="round" id="piece-next" aria-label="Pieza siguiente" data-icon="right"></button>
+              </div>
+              <div class="stage-actions">
+                <button id="open-piece" class="button dark">Ver ficha<span data-icon="upRight"></span></button>
+                <button id="open-spin" class="stage-spin" aria-pressed="false" aria-controls="stage-view" hidden><span data-icon="orbit"></span><span id="spin-label"></span></button>
+              </div>
+            </div>
+          </article>
+          <div class="piece-index">
+            <div class="index-heading"><h3 id="index-title">Piezas de la colección</h3><span id="index-count"></span></div>
+            <div class="piece-strip" id="piece-strip" role="group" aria-labelledby="index-title"></div>
+          </div>
+        </div>
       </section>
       <section class="process" id="proceso">
         <div class="wrap">
