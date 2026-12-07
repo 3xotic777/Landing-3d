@@ -136,18 +136,18 @@ h2 > span {
   gap: 20px;
 }
 .brand {
+  --symbol-size: 48px;
+  --name-width: 176px;
   width: max-content;
-  gap: 9px;
-  white-space: nowrap;
-  font: 800 35px/0.85 var(--display);
-  letter-spacing: -1.7px;
+  gap: 10px;
 }
-.brand-accent {
-  color: var(--accent);
+.brand-symbol {
+  width: var(--symbol-size);
+  height: var(--symbol-size);
 }
-.brand img {
-  width: 36px;
-  height: 36px;
+.brand-name {
+  width: var(--name-width);
+  height: auto;
 }
 .top nav {
   gap: clamp(20px, 3vw, 44px);
@@ -439,11 +439,9 @@ footer {
   padding-block: 24px;
 }
 .brand.small {
-  font-size: 25px;
-}
-.brand.small img {
-  width: 27px;
-  height: 27px;
+  --symbol-size: 34px;
+  --name-width: 124px;
+  gap: 8px;
 }
 .footer-inner > a:not(.brand) {
   gap: 5px;
@@ -659,11 +657,9 @@ dialog::backdrop {
     height: 62px;
   }
   .brand {
-    font-size: 29px;
-  }
-  .brand img {
-    width: 30px;
-    height: 30px;
+    --symbol-size: 39px;
+    --name-width: 135px;
+    gap: 8px;
   }
   .top nav {
     display: none;
@@ -787,8 +783,8 @@ dialog::backdrop {
     gap: 8px;
   }
   .top .brand {
+    --name-width: 120px;
     gap: 6px;
-    font-size: 26px;
   }
   .nav-contact [data-icon='upRight'] {
     display: none;
