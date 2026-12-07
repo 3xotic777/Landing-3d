@@ -16,6 +16,8 @@ Las migraciones de `supabase/migrations/` recrean el esquema y el catálogo inic
 
 ## Modelos y fotografías
 
+Las vistas de los proyectos de impresión añadidos al catálogo se generan a partir de los archivos 3MF del taller. Cada imagen de `public/giros/` contiene 24 ángulos de una pieza o de sus componentes. Las fichas de los kits muestran una fotografía del conjunto montado y permiten girar el despiece. El panel conserva estas vistas al editar una ficha y permite quitarlas o reemplazarlas con un GLB.
+
 Las piezas de Tripo de la carpeta `public/modelos/coleccion` tienen una portada WebP renderizada a partir de su propia malla. La ficha carga el GLB al abrir la vista 3D. Los créditos y el enlace de origen, cuando se conoce, se pueden editar en el panel.
 
 - **Dragón de cristal y Dragón unicornio.** Modelos 3MF de Tripo Studio y referencias en color aportados por el taller. Las versiones web conservan el relieve y se muestran sin pintar. Los GLB se cargan al abrir la vista interactiva.

@@ -13,12 +13,15 @@
   margin: 10px 0 20px;
 }
 .admin h1 span {
-  color: var(--teal);
+  color: var(--accent);
 }
 .admin h2 {
   font: 700 clamp(29px, 3.2vw, 42px)/1 var(--display);
 }
 .login-box {
+  color: var(--ink);
+  --accent: var(--teal);
+  color-scheme: light;
   max-width: 455px;
   margin: 5vh auto;
   background: var(--paper);
@@ -58,7 +61,7 @@
 }
 .message {
   line-height: 1.55;
-  color: var(--teal);
+  color: var(--accent);
   font-size: 14px;
 }
 .message:not(:empty) {
@@ -96,8 +99,8 @@
   border-bottom: 3px solid transparent;
 }
 .admin-nav button[aria-pressed='true'] {
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--turq);
+  color: var(--turq);
 }
 .admin-toolbar {
   margin-bottom: 18px;
@@ -140,7 +143,21 @@
   gap: 6px;
 }
 .danger {
+  color: #ffad9c;
+}
+.admin-main .button.dark {
+  color: var(--ink);
+  background: var(--ivory);
+}
+.admin-main .login-box .button.dark {
+  background: var(--piano);
+  color: var(--ivory);
+}
+.edit-dialog .danger {
   color: #833b30;
+}
+#notice.error {
+  color: #ffad9c;
 }
 .account-form {
   max-width: 400px;

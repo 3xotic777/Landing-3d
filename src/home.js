@@ -1,4 +1,5 @@
 import { catalog, el, icons, icon, imageUrl, whatsapp } from './shared.js';
+import { isTurntable, showTurntable, viewLabel } from './turntable.js';
 icons();
 const $ = (id) => document.getElementById(id);
 document.querySelectorAll('[data-wa]').forEach((a) => (a.href = whatsapp));
@@ -44,7 +45,7 @@ function showPhoto(path) {
     );
   const rotate = $('rotate');
   if (rotate) {
-    rotate.textContent = 'Girar modelo en 3D';
+    rotate.textContent = viewLabel(current.model);
     rotate.setAttribute('aria-pressed', 'false');
   }
 }
@@ -59,7 +60,9 @@ async function rotateModel(button) {
   button.disabled = true;
   button.textContent = 'Cargando modelo…';
   try {
-    const { showModel } = await import('./viewer.js');
+    const showModel = isTurntable(id)
+      ? showTurntable
+      : (await import('./viewer.js')).showModel;
     if (epoch !== viewEpoch) return;
     const host = el('div', 'model-canvas');
     host.setAttribute('aria-label', 'Modelo 3D. Arrastra para girar.');
@@ -104,7 +107,7 @@ function detail(piece) {
   $('detail-tools').replaceChildren();
   $('detail-thumbs').replaceChildren();
   if (piece.model) {
-    const b = el('button', 'soft', 'Girar modelo en 3D');
+    const b = el('button', 'soft', viewLabel(piece.model));
     b.id = 'rotate';
     b.setAttribute('aria-pressed', 'false');
     b.onclick = () => rotateModel(b);
@@ -171,7 +174,7 @@ function draw() {
     if (p.model) {
       const badge = el('span', 'model-icon');
       badge.innerHTML = icon('cube');
-      badge.title = 'Vista 3D disponible';
+      badge.title = viewLabel(p.model);
       photo.append(badge);
     }
     const info = el('div', 'card-info'),

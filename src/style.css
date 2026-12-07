@@ -5,13 +5,15 @@
   --piano: #151515;
   --turq: #00c2b5;
   --teal: #006d66;
-  --muted: #555149;
-  --line: #cabea7;
+  --muted: #c6bcaa;
+  --line: #655f55;
+  --accent: var(--turq);
   --display: 'Barlow Condensed', Impact, sans-serif;
   --body: 'DM Sans Variable', Arial, sans-serif;
   font-family: var(--body);
-  color: var(--ink);
-  background: var(--ivory);
+  color: var(--ivory);
+  background: var(--piano);
+  color-scheme: dark;
   font-synthesis: none;
 }
 * {
@@ -90,7 +92,7 @@ h2 {
   font-size: clamp(3rem, 5vw, 5rem);
 }
 h2 > span {
-  color: var(--teal);
+  color: var(--accent);
 }
 .wrap {
   width: min(1440px, 100%);
@@ -110,7 +112,8 @@ h2 > span {
   top: 10px;
 }
 .top {
-  background: var(--ivory);
+  background: var(--piano);
+  border-bottom: 1px solid #35332f;
 }
 .top-inner,
 .brand,
@@ -142,7 +145,7 @@ h2 > span {
   letter-spacing: -1.7px;
 }
 .brand-accent {
-  color: var(--teal);
+  color: var(--accent);
 }
 .brand img {
   width: 36px;
@@ -159,7 +162,7 @@ h2 > span {
 }
 .top nav a:hover,
 .footer-inner > a:not(.brand):hover {
-  color: var(--teal);
+  color: var(--accent);
 }
 .button {
   display: inline-flex;
@@ -185,10 +188,14 @@ h2 > span {
   color: var(--ivory);
 }
 .nav-contact {
+  color: var(--ink);
+  background: var(--turq);
   min-height: 41px;
   padding: 0 16px;
 }
-.nav-contact:hover,
+.nav-contact:hover {
+  background: #28d0c3;
+}
 .dark:hover {
   background: #323232;
 }
@@ -275,7 +282,7 @@ h2 > span {
   font-size: 10px;
   line-height: 1.4;
   font-weight: 750;
-  color: var(--teal);
+  color: var(--accent);
 }
 .eyebrow i,
 .film-tag i {
@@ -382,7 +389,7 @@ h2 > span {
 }
 .chip {
   background: transparent;
-  border: 1px solid #c4b9a2;
+  border: 1px solid var(--line);
   min-height: 36px;
   border-radius: 22px;
   padding: 0 15px;
@@ -400,12 +407,12 @@ h2 > span {
   height: 14px;
 }
 .chip:hover {
-  background: #e3d6bb;
+  background: #34312c;
 }
 .chip[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: var(--turq);
+  color: var(--ink);
+  border-color: var(--turq);
 }
 .grid {
   display: grid;
@@ -461,7 +468,7 @@ h2 > span {
   font-weight: 710;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--teal);
+  color: var(--accent);
 }
 .card h3 {
   font-size: clamp(18px, 1.45vw, 22px);
@@ -470,7 +477,7 @@ h2 > span {
   margin-top: 4px;
 }
 .card-arrow {
-  border: 1px solid #c8bca3;
+  border: 1px solid var(--line);
   display: grid;
   place-items: center;
   width: 29px;
@@ -484,6 +491,7 @@ h2 > span {
 }
 .card:hover .card-arrow {
   background: var(--turq);
+  color: var(--ink);
 }
 .status {
   color: var(--muted);
@@ -493,7 +501,9 @@ h2 > span {
   display: none;
 }
 .process {
-  background: #e6d9be;
+  --accent: var(--teal);
+  background: var(--ivory);
+  color: var(--ink);
   border-block: 1px solid var(--line);
   padding-block: clamp(45px, 5.3vw, 80px);
 }
@@ -536,6 +546,9 @@ h2 > span {
   color: var(--ivory);
   padding-block: clamp(48px, 6vw, 88px);
 }
+footer {
+  border-top: 1px solid var(--line);
+}
 .contact-inner {
   justify-content: space-between;
   gap: 25px;
@@ -565,6 +578,10 @@ h2 > span {
   font-size: 12px;
 }
 dialog {
+  --accent: var(--teal);
+  --muted: #555149;
+  --line: #cabea7;
+  color-scheme: light;
   border: 0;
   color: var(--ink);
   background: var(--ivory);
@@ -645,6 +662,32 @@ dialog::backdrop {
 .model-canvas canvas {
   touch-action: none;
 }
+.turntable {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.turntable canvas {
+  object-fit: contain;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.turntable canvas:active {
+  cursor: grabbing;
+}
+.turntable label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  background: var(--piano);
+  color: var(--ivory);
+  font-size: 13px;
+}
+.turntable input {
+  flex: 1;
+  min-height: 26px;
+  accent-color: var(--turq);
+}
 .thumb {
   padding: 2px;
   border: 1px solid transparent;
@@ -684,6 +727,7 @@ dialog::backdrop {
 }
 .soft:hover {
   background: #e3e7db;
+  color: var(--ink);
 }
 #detail-tools:not(:empty) {
   display: flex;
