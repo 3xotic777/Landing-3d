@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><title>Simulación de la portada · CAPA 3D</title
+  ><style>
+    body {
+      margin: 0;
+      background: #151515;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }</style
+  ><canvas aria-label="Simulación de impresión del dragón de cristal"></canvas>
+  <script type="module">
+    import { makePrinter } from '../src/printer.js';
+    const paint = await makePrinter(document.querySelector('canvas'));
+    const started = performance.now();
+    function frame(now) {
+      paint(((now - started) / 18000 + 0.88) % 1);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</html>

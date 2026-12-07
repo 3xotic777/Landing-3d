@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#EEE3CC" />
+    <title>CAPA 3D — Estudio de impresión 3D</title>
+    <meta
+      name="description"
+      content="Explora modelos e impresiones 3D para tu casa, tus plantas y tus colecciones. Encuentra tu pieza y cotízala con el taller."
+    />
+    <meta property="og:title" content="CAPA 3D · Estudio de impresión" />
+    <meta
+      property="og:description"
+      content="Piezas impresas capa por capa. Explora el catálogo y cotiza por WhatsApp."
+    />
+    <link rel="icon" href="/marca.svg" />
+    <link rel="preload" as="image" href="/media/impresora.webp" />
+  </head>
+  <body>
+    <a class="skip" href="#catalogo">Saltar al catálogo</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#inicio" aria-label="CAPA 3D, inicio"
+          ><img src="/marca.svg" alt="" width="36" height="36" /><span
+            >CAPA<span class="slash">/</span>3D</span
+          ></a
+        >
+        <nav aria-label="Navegación principal">
+          <a href="#catalogo">Catálogo</a><a href="#proceso">Cómo imprimimos</a
+          ><a href="#contacto">Contacto</a>
+        </nav>
+        <a class="button nav-contact" data-wa target="_blank" rel="noopener"
+          ><span data-icon="chat"></span>WhatsApp<span
+            data-icon="upRight"
+          ></span
+        ></a>
+      </div>
+    </header>
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-stage">
+          <video
+            id="print-film"
+            muted
+            playsinline
+            loop
+            preload="none"
+            poster="/media/impresora.webp"
+            aria-label="Animación de una impresora 3D construyendo un jarrón turquesa"
+          >
+            <source src="/media/impresion.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero-veil"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow light"><i></i>Estudio de impresión 3D</p>
+            <h1>Tus ideas,<br /><em>en volumen.</em></h1>
+            <p class="intro">
+              De la pantalla a tus manos. Descubre piezas para tu espacio, tus
+              plantas y tus colecciones favoritas.
+            </p>
+            <div class="actions">
+              <a class="button mint" href="#catalogo"
+                >Explorar catálogo<span data-icon="down"></span></a
+              ><a
+                class="text-link on-dark"
+                data-wa
+                target="_blank"
+                rel="noopener"
+                >Cotizar una idea<span data-icon="upRight"></span
+              ></a>
+            </div>
+          </div>
+          <div class="film-controls">
+            <span class="film-tag"><i></i>Simulación <b>/</b> Jarrón Marea</span
+            ><button
+              id="movie-toggle"
+              class="round"
+              aria-label="Reproducir animación"
+              title="Reproducir animación"
+              data-icon="play"
+            ></button>
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap catalogue"
+        id="catalogo"
+        aria-labelledby="catalog-title"
+      >
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow"><i></i>La colección</p>
+            <h2 id="catalog-title">Catálogo de piezas<span>.</span></h2>
+          </div>
+          <span id="count" class="count" aria-live="polite"></span>
+        </div>
+        <div
+          class="filters"
+          id="filters"
+          aria-label="Filtrar por categoría"
+        ></div>
+        <div id="catalog-status" class="status" role="status">
+          Cargando el catálogo…
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+      <section class="process" id="proceso">
+        <div class="wrap">
+          <p class="eyebrow"><i></i>El taller</p>
+          <h2>Cómo imprimimos<span>.</span></h2>
+          <div class="steps">
+            <article>
+              <span class="step-icon" data-icon="cube"></span>
+              <h3>Elige una forma</h3>
+              <p>
+                Encuentra una pieza en el catálogo o comparte un modelo de Tripo
+                Studio con el taller.
+              </p>
+              <a
+                class="text-link"
+                href="https://studio.tripo3d.ai/es"
+                target="_blank"
+                rel="noopener"
+                >Explorar Tripo Studio<span data-icon="upRight"></span
+              ></a>
+            </article>
+            <article>
+              <span class="step-icon" data-icon="sliders"></span>
+              <h3>Define los detalles</h3>
+              <p>
+                Cuéntanos qué tamaño y color tienes en mente. Por WhatsApp
+                acordamos el acabado, el precio y el plazo.
+              </p>
+            </article>
+            <article>
+              <span class="step-icon" data-icon="layers"></span>
+              <h3>Capa por capa</h3>
+              <p>
+                Preparamos el archivo para la impresora. El filamento sigue el
+                recorrido de cada capa hasta dar forma a tu pieza.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="contact" id="contacto">
+        <div class="wrap contact-inner">
+          <div>
+            <p class="eyebrow light"><i></i>Contacto con el taller</p>
+            <h2>¿Qué quieres imprimir<span>?</span></h2>
+            <p>Envíanos una foto, un modelo o tu idea.</p>
+          </div>
+          <a class="button mint" data-wa target="_blank" rel="noopener"
+            ><span data-icon="chat"></span>Hablar por WhatsApp<span
+              data-icon="upRight"
+            ></span
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="brand small" href="#inicio"
+          ><img src="/marca.svg" alt="" width="27" height="27" />CAPA/3D</a
+        ><a href="/admin/">Administración<span data-icon="upRight"></span></a>
+      </div>
+    </footer>
+    <dialog id="piece-dialog" aria-labelledby="detail-title">
+      <div class="detail-layout">
+        <div class="detail-visual">
+          <div id="detail-picture"></div>
+          <div id="detail-thumbs"></div>
+        </div>
+        <div class="detail-copy">
+          <button
+            class="round close"
+            id="detail-close"
+            aria-label="Cerrar ficha"
+            data-icon="close"
+          ></button>
+          <p class="eyebrow" id="detail-category"></p>
+          <h2 id="detail-title"></h2>
+          <p id="detail-description"></p>
+          <div id="detail-tools"></div>
+          <small id="detail-credit"></small
+          ><a
+            id="detail-order"
+            class="button dark"
+            target="_blank"
+            rel="noopener"
+            ><span data-icon="chat"></span>Cotizar esta pieza<span
+              data-icon="upRight"
+            ></span
+          ></a>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

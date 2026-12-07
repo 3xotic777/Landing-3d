@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#EEE3CC" />
+    <title>Administración · CAPA 3D</title>
+    <link rel="icon" href="/marca.svg" />
+  </head>
+  <body class="admin">
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/"
+          ><img src="/marca.svg" alt="" width="36" height="36" /><span
+            >CAPA<span class="slash">/</span>3D</span
+          ></a
+        ><a class="text-link" href="/"
+          >Ver catálogo <span data-icon="upRight"></span
+        ></a>
+      </div>
+    </header>
+    <main class="wrap admin-main">
+      <section id="login-box" class="login-box" hidden>
+        <p class="eyebrow"><i></i>Acceso del taller</p>
+        <h1>Administración<span>.</span></h1>
+        <form id="login-form">
+          <label
+            >Correo electrónico<input
+              id="email"
+              type="email"
+              required
+              autocomplete="username" /></label
+          ><label
+            >Contraseña<input
+              id="password"
+              type="password"
+              required
+              autocomplete="current-password" /></label
+          ><button class="button dark">Entrar al panel</button>
+        </form>
+        <p class="message" id="login-message" role="status"></p>
+      </section>
+      <section id="workspace" hidden>
+        <div class="admin-title">
+          <div>
+            <p class="eyebrow"><i></i>Panel del taller</p>
+            <h1>Administración<span>.</span></h1>
+          </div>
+          <button id="logout" class="soft">Cerrar sesión</button>
+        </div>
+        <div class="admin-nav" aria-label="Vistas del panel">
+          <button data-tab="pieces" aria-pressed="true">Piezas</button
+          ><button data-tab="sections" aria-pressed="false">Secciones</button
+          ><button data-tab="account" aria-pressed="false">Cuenta</button>
+        </div>
+        <p id="notice" class="message" role="status"></p>
+        <section id="pieces">
+          <div class="admin-toolbar">
+            <h2>Piezas del catálogo</h2>
+            <button class="button dark" id="add-piece">Nueva pieza</button>
+          </div>
+          <div id="piece-list" class="admin-list"></div>
+        </section>
+        <section id="sections" hidden>
+          <div class="admin-toolbar">
+            <h2>Secciones</h2>
+            <button class="button dark" id="add-section">Nueva sección</button>
+          </div>
+          <div id="section-list" class="admin-list"></div>
+        </section>
+        <section id="account" hidden>
+          <div class="admin-toolbar"><h2>Tu cuenta</h2></div>
+          <p id="account-email"></p>
+          <form id="account-form" class="account-form">
+            <label
+              >Nueva contraseña<input
+                id="new-password"
+                type="password"
+                minlength="12"
+                required
+                autocomplete="new-password" /></label
+            ><label
+              >Repite la nueva contraseña<input
+                id="repeat-password"
+                type="password"
+                required
+                autocomplete="new-password" /></label
+            ><button class="button dark">Cambiar contraseña</button>
+          </form>
+        </section>
+      </section>
+      <p id="initial" role="status">Comprobando acceso…</p>
+    </main>
+    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-heading">
+      <form id="edit-form">
+        <div class="editor-head">
+          <h2 id="edit-heading"></h2>
+          <button
+            type="button"
+            class="round"
+            id="cancel-edit"
+            aria-label="Cerrar editor"
+            data-icon="close"
+          ></button>
+        </div>
+        <fieldset id="edit-fields"></fieldset>
+        <p id="edit-error" class="message" role="status"></p>
+        <div class="editor-actions">
+          <button type="button" class="soft" id="discard">Cancelar</button
+          ><button id="save" class="button dark">Guardar cambios</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>

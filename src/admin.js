@@ -1,0 +1,506 @@
+import { db, catalog, el, icons, imageUrl } from './shared.js';
+import './admin.css';
+icons();
+const $ = (id) => document.getElementById(id);
+let sections = [],
+  pieces = [],
+  editing,
+  photoRows = [],
+  busy = false,
+  sessionUser;
+const dlg = $('edit-dialog');
+function message(id, text = '', error = false) {
+  const node = $(id);
+  node.textContent = text;
+  node.classList.toggle('error', error);
+}
+function explain(err) {
+  if (err?.code === '23503')
+    return 'Esta sección contiene piezas. Muévelas o elimínalas antes de borrar la sección.';
+  if (err?.code === '23505') return 'Ya existe una sección con ese nombre.';
+  if (err?.code === '42501')
+    return 'Tu cuenta no tiene permiso para realizar este cambio.';
+  if (err?.code === 'conflict')
+    return 'Otra persona cambió esta ficha. Cierra el editor y vuelve a abrir la versión actual.';
+  if (err?.code === 'invalid_credentials')
+    return 'Revisa el correo y la contraseña.';
+  if (err?.code === 'same_password')
+    return 'Escribe una contraseña distinta a la actual.';
+  if (err?.code === 'weak_password')
+    return 'Elige una contraseña más larga que combine letras y números.';
+  if (err?.code === 'validation') return err.message;
+  return 'No se pudo completar la operación. Comprueba tu conexión y vuelve a intentarlo.';
+}
+const invalid = (message) =>
+  Object.assign(new Error(message), { code: 'validation' });
+const conflict = () =>
+  Object.assign(new Error('conflict'), { code: 'conflict' });
+const button = (label, fn, cls = 'soft') => {
+  const b = el('button', cls, label);
+  b.type = 'button';
+  b.onclick = fn;
+  return b;
+};
+function tab(name) {
+  for (const key of ['pieces', 'sections', 'account'])
+    $(key).hidden = key !== name;
+  document
+    .querySelectorAll('[data-tab]')
+    .forEach((n) =>
+      n.setAttribute('aria-pressed', String(n.dataset.tab === name)),
+    );
+  message('notice');
+}
+document
+  .querySelectorAll('[data-tab]')
+  .forEach((n) => (n.onclick = () => tab(n.dataset.tab)));
+function list(container, rows, kind) {
+  container.replaceChildren();
+  if (!rows.length) {
+    container.append(
+      el(
+        'p',
+        'empty',
+        kind === 'piece'
+          ? 'Crea la primera pieza del catálogo.'
+          : 'Crea una sección para organizar las piezas.',
+      ),
+    );
+    return;
+  }
+  for (const row of rows) {
+    const div = el('div', 'admin-row'),
+      info = el('div', 'row-title'),
+      group = el('div'),
+      actions = el('div', 'row-actions');
+    if (kind === 'piece') {
+      const img = el('img');
+      img.src = imageUrl(row.images[0]);
+      img.alt = '';
+      img.loading = 'lazy';
+      info.append(img);
+      group.append(
+        el('strong', '', row.title),
+        el('small', '', sections.find((s) => s.id === row.section_id)?.name),
+      );
+    } else {
+      const amount = pieces.filter((p) => p.section_id === row.id).length;
+      group.append(
+        el('strong', '', row.name),
+        el('small', '', amount + ' ' + (amount === 1 ? 'pieza' : 'piezas')),
+      );
+    }
+    info.append(group);
+    actions.append(
+      button('Editar', () => editor(kind, row)),
+      button('Eliminar', () => removeRow(kind, row), 'soft danger'),
+    );
+    div.append(info, actions);
+    container.append(div);
+  }
+}
+async function refresh() {
+  ({ sections, pieces } = await catalog());
+  list($('piece-list'), pieces, 'piece');
+  list($('section-list'), sections, 'section');
+}
+async function entry() {
+  $('initial').hidden = false;
+  $('login-box').hidden = true;
+  $('workspace').hidden = true;
+  try {
+    const { data, error } = await db.auth.getSession();
+    if (error) throw error;
+    sessionUser = data.session?.user;
+    if (!sessionUser) {
+      $('login-box').hidden = false;
+      return;
+    }
+    const result = await db
+      .from('catalog_editors')
+      .select('user_id')
+      .eq('user_id', sessionUser.id)
+      .maybeSingle();
+    if (result.error) throw result.error;
+    if (!result.data) {
+      await db.auth.signOut({ scope: 'local' });
+      $('login-box').hidden = false;
+      message(
+        'login-message',
+        'Esta cuenta no está autorizada para editar el catálogo.',
+        true,
+      );
+      return;
+    }
+    await refresh();
+    $('account-email').textContent = sessionUser.email;
+    $('workspace').hidden = false;
+  } catch (err) {
+    $('login-box').hidden = false;
+    message('login-message', explain(err), true);
+  } finally {
+    $('initial').hidden = true;
+  }
+}
+$('login-form').onsubmit = async (event) => {
+  event.preventDefault();
+  const b = event.submitter;
+  b.disabled = true;
+  message('login-message');
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email: $('email').value.trim(),
+      password: $('password').value,
+    });
+    if (error) throw error;
+    $('password').value = '';
+    await entry();
+  } catch (err) {
+    message('login-message', explain(err), true);
+  } finally {
+    b.disabled = false;
+  }
+};
+$('logout').onclick = async () => {
+  const { error } = await db.auth.signOut({ scope: 'local' });
+  if (error) {
+    message('notice', explain(error), true);
+    return;
+  }
+  tab('pieces');
+  await entry();
+};
+$('account-form').onsubmit = async (event) => {
+  event.preventDefault();
+  if ($('new-password').value !== $('repeat-password').value) {
+    message('notice', 'Las dos contraseñas deben coincidir.', true);
+    return;
+  }
+  const b = event.submitter;
+  b.disabled = true;
+  try {
+    const { error } = await db.auth.updateUser({
+      password: $('new-password').value,
+    });
+    if (error) throw error;
+    $('account-form').reset();
+    message('notice', 'Contraseña actualizada.');
+  } catch (err) {
+    message('notice', explain(err), true);
+  } finally {
+    b.disabled = false;
+  }
+};
+function field(key, label, tag = 'input', value = '') {
+  const wrap = el('label', '', label),
+    input = el(tag);
+  input.id = 'f-' + key;
+  input.name = key;
+  input.value = value ?? '';
+  wrap.append(input);
+  $('edit-fields').append(wrap);
+  return input;
+}
+function clearPhotos() {
+  for (const row of photoRows)
+    if (row.preview) URL.revokeObjectURL(row.preview);
+  photoRows = [];
+}
+function redrawPhotos() {
+  const group = $('admin-photos');
+  group.replaceChildren();
+  photoRows.forEach((row, i) => {
+    const r = el('div', 'photo-row'),
+      img = el('img');
+    img.src = row.preview || imageUrl(row.path);
+    img.alt = '';
+    r.append(
+      img,
+      el('span', 'photo-index', i === 0 ? 'Portada' : 'Foto ' + (i + 1)),
+    );
+    if (i > 0)
+      r.append(
+        button('Usar de portada', () => {
+          photoRows.splice(i, 1);
+          photoRows.unshift(row);
+          redrawPhotos();
+        }),
+      );
+    r.append(
+      button(
+        'Quitar',
+        () => {
+          if (row.preview) URL.revokeObjectURL(row.preview);
+          photoRows.splice(i, 1);
+          redrawPhotos();
+        },
+        'soft danger',
+      ),
+    );
+    group.append(r);
+  });
+}
+function editor(kind, row = null) {
+  if (kind === 'piece' && !sections.length) {
+    message('notice', 'Crea una sección antes de añadir una pieza.', true);
+    return;
+  }
+  clearPhotos();
+  editing = { kind, row, id: row?.id || crypto.randomUUID() };
+  $('edit-fields').replaceChildren();
+  message('edit-error');
+  $('edit-heading').textContent = row
+    ? kind === 'piece'
+      ? 'Editar pieza'
+      : 'Editar sección'
+    : kind === 'piece'
+      ? 'Nueva pieza'
+      : 'Nueva sección';
+  const name = field(
+    'name',
+    kind === 'piece' ? 'Título de la pieza' : 'Nombre de la sección',
+    'input',
+    row?.title || row?.name,
+  );
+  name.required = true;
+  name.maxLength = kind === 'piece' ? 110 : 70;
+  if (kind === 'piece') {
+    const select = field('section', 'Sección', 'select');
+    for (const s of sections) select.add(new Option(s.name, s.id));
+    select.value = row?.section_id ?? sections[0].id;
+    const description = field(
+      'description',
+      'Descripción',
+      'textarea',
+      row?.description,
+    );
+    description.rows = 3;
+    description.maxLength = 1600;
+    field(
+      'credit',
+      'Autor o fuente (opcional)',
+      'input',
+      row?.credit,
+    ).maxLength = 180;
+    const source = field(
+      'source',
+      'Enlace del modelo en Tripo (opcional)',
+      'input',
+      row?.source_url,
+    );
+    source.type = 'url';
+    source.placeholder = 'https://studio.tripo3d.ai/…';
+    photoRows = (row?.images || []).map((path) => ({ path }));
+    const gallery = el('div', 'admin-photos');
+    gallery.id = 'admin-photos';
+    $('edit-fields').append(gallery);
+    redrawPhotos();
+    const uploads = field('uploads', 'Añadir imágenes', 'input');
+    uploads.type = 'file';
+    uploads.accept = 'image/jpeg,image/png,image/webp,image/avif';
+    uploads.multiple = true;
+    $('edit-fields').append(
+      el(
+        'p',
+        'hint',
+        'Hasta 12 fotos por pieza y 8 MB por foto. La primera es la portada.',
+      ),
+    );
+    uploads.onchange = () => {
+      const files = [...uploads.files];
+      uploads.value = '';
+      message('edit-error');
+      if (files.length + photoRows.length > 12) {
+        message(
+          'edit-error',
+          'Puedes guardar hasta 12 imágenes por pieza.',
+          true,
+        );
+        return;
+      }
+      for (const f of files) {
+        if (!allowed[f.type] || f.size > 8388608 || !f.size) {
+          message(
+            'edit-error',
+            'Usa archivos JPG, PNG, WebP o AVIF de hasta 8 MB.',
+            true,
+          );
+          return;
+        }
+      }
+      for (const file of files)
+        photoRows.push({ file, preview: URL.createObjectURL(file) });
+      redrawPhotos();
+    };
+  }
+  const pos = field(
+    'position',
+    'Orden en el catálogo',
+    'input',
+    row?.position ?? 100,
+  );
+  pos.type = 'number';
+  pos.required = true;
+  pos.min = '0';
+  pos.max = '99999';
+  dlg.showModal();
+  document.body.classList.add('modal-open');
+  name.focus();
+}
+const allowed = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/avif': 'avif',
+};
+async function clean(paths) {
+  // A repeated save or shared photo must keep any object still referenced by a piece.
+  const candidates = [
+    ...new Set(paths.filter((p) => p?.startsWith('uploads/'))),
+  ];
+  if (!candidates.length) return true;
+  const { data, error } = await db
+    .from('catalog_pieces')
+    .select('images')
+    .overlaps('images', candidates);
+  if (error) return false;
+  const referenced = new Set(data.flatMap((p) => p.images)),
+    unused = candidates.filter((p) => !referenced.has(p));
+  if (!unused.length) return true;
+  return !(await db.storage.from('catalogo').remove(unused)).error;
+}
+async function removeRow(kind, row) {
+  if (busy) return;
+  if (kind === 'section' && pieces.some((p) => p.section_id === row.id)) {
+    message(
+      'notice',
+      'Mueve o elimina las piezas de esta sección antes de borrarla.',
+      true,
+    );
+    return;
+  }
+  if (!confirm('¿Eliminar «' + (row.title || row.name) + '» del catálogo?'))
+    return;
+  busy = true;
+  message('notice');
+  try {
+    const table = kind === 'piece' ? 'catalog_pieces' : 'catalog_sections';
+    const { data, error } = await db
+      .from(table)
+      .delete()
+      .eq('id', row.id)
+      .eq('revision', row.revision)
+      .select('id');
+    if (error) throw error;
+    if (!data.length) throw conflict();
+    const cleaned = await clean(row.images || []);
+    await refresh();
+    message(
+      'notice',
+      cleaned
+        ? 'Eliminado del catálogo.'
+        : 'Ficha eliminada. Quedaron archivos sin usar en el almacenamiento.',
+    );
+  } catch (err) {
+    await refresh().catch(() => {});
+    message('notice', explain(err), true);
+  } finally {
+    busy = false;
+  }
+}
+$('add-piece').onclick = () => editor('piece');
+$('add-section').onclick = () => editor('section');
+$('cancel-edit').onclick = $('discard').onclick = () => {
+  if (!busy) dlg.close();
+};
+dlg.addEventListener('cancel', (e) => {
+  if (busy) e.preventDefault();
+});
+dlg.addEventListener('close', () => {
+  clearPhotos();
+  document.body.classList.remove('modal-open');
+});
+$('edit-form').onsubmit = async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  busy = true;
+  const { kind, row, id } = editing,
+    uploaded = [];
+  let saved = false;
+  $('edit-fields').disabled = true;
+  $('save').disabled = true;
+  message('edit-error', 'Guardando…');
+  try {
+    const name = $('f-name').value.trim();
+    if (!name) throw invalid('Escribe un nombre.');
+    const values = { position: Number($('f-position').value) };
+    if (kind === 'section') values.name = name;
+    else {
+      if (!photoRows.length) throw invalid('Añade al menos una imagen.');
+      const source = $('f-source').value.trim();
+      if (source && !/^https:\/\/studio\.tripo3d\.ai\//i.test(source))
+        throw invalid('Introduce un enlace de studio.tripo3d.ai.');
+      Object.assign(values, {
+        title: name,
+        description: $('f-description').value.trim(),
+        section_id: $('f-section').value,
+        credit: $('f-credit').value.trim(),
+        source_url: source || null,
+        images: [],
+      });
+      for (const photo of photoRows) {
+        if (photo.path) {
+          values.images.push(photo.path);
+          continue;
+        }
+        const path =
+          'uploads/' + crypto.randomUUID() + '.' + allowed[photo.file.type];
+        uploaded.push(path);
+        const result = await db.storage
+          .from('catalogo')
+          .upload(path, photo.file, {
+            contentType: photo.file.type,
+            cacheControl: '31536000',
+          });
+        if (result.error) throw result.error;
+        values.images.push(path);
+      }
+    }
+    const table = db.from(
+      kind === 'section' ? 'catalog_sections' : 'catalog_pieces',
+    );
+    const query = row
+      ? table.update(values).eq('id', id).eq('revision', row.revision)
+      : table.insert({ ...values, id });
+    const { data, error } = await query.select('id');
+    if (error) throw error;
+    if (!data.length) throw conflict();
+    saved = true;
+    const cleaned = await clean(
+      (row?.images || []).filter((path) => !values.images?.includes(path)),
+    );
+    dlg.close();
+    await refresh();
+    message(
+      'notice',
+      cleaned
+        ? 'Cambios publicados en el catálogo.'
+        : 'Cambios publicados. Quedaron archivos sin usar en el almacenamiento.',
+    );
+  } catch (err) {
+    if (!saved) await clean(uploaded).catch(() => false);
+    if (err.code === 'conflict') await refresh().catch(() => {});
+    message(
+      dlg.open ? 'edit-error' : 'notice',
+      saved
+        ? 'El cambio se guardó. Recarga el panel para verlo.'
+        : explain(err),
+      true,
+    );
+  } finally {
+    busy = false;
+    $('edit-fields').disabled = false;
+    $('save').disabled = false;
+  }
+};
+entry();

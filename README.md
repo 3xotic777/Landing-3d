@@ -1,0 +1,23 @@
+# CAPA/3D
+
+Catálogo de impresiones con filtros, fichas por pieza, vistas 3D y cotizaciones por WhatsApp. La portada reproduce una simulación del dragón de cristal exportado de Tripo Studio.
+
+## Desarrollo
+
+Usa Node.js 24. Instala las dependencias con `npm ci` y arranca el sitio con `npm run dev`. `npm run build` genera el sitio público y el panel en `dist/`. Vercel publica la rama `main` con el preset Vite.
+
+## Catálogo
+
+El panel está en `/admin/`. Permite gestionar secciones, títulos, descripciones, créditos, enlaces de Tripo, orden, imágenes de portada y galerías. Los cambios se leen directamente desde Supabase. Para eliminar una sección que contiene piezas, muévelas primero a otra sección.
+
+La autenticación usa Supabase Auth. Cada editor necesita una cuenta y su UUID en `public.catalog_editors`. Solo un administrador del proyecto puede autorizar editores. Las políticas de la base de datos y de Storage controlan la escritura. La clave publicable del cliente identifica el proyecto.
+
+Las migraciones de `supabase/migrations/` recrean el esquema y el catálogo inicial en orden cronológico. Las imágenes que se suben en el panel se guardan en el bucket `catalogo`.
+
+## Modelos y fotografías
+
+- **Dragón de cristal y Dragón unicornio.** Modelos 3MF de Tripo Studio y referencias en color aportados por el taller. Las versiones web conservan el relieve y se muestran sin pintar. Los GLB se cargan al abrir la vista interactiva.
+- **Dragón oriental y Esfinge con cabeza de grifo.** Escaneos adaptados para el visor de [Plastic Dragon](https://threedscans.com/uncategorized/dragon_1/) y [Seated Sphinx with Griffin Head](https://threedscans.com/uncategorized/seated-sphinx-with-griffin-head/) del archivo Three D Scans.
+- **Calavera de estudio.** Modelo de Vladimir Petkovic adaptado a un acabado sin pintar. [Fuente y licencia CC0](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ScatteringSkull).
+- **Jarrón Marea, Cuenco Pliegue y Pino de sobremesa.** Geometría paramétrica del proyecto.
+- Las fotografías y referencias de macetas, joyero, jarrón de corazones y escudos fueron aportadas por el taller.
