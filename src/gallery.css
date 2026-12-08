@@ -254,10 +254,12 @@
   height: 17px;
 }
 .poster-caption {
+  container-type: inline-size;
   width: 57%;
 }
 .poster-caption h3 {
-  font: 700 clamp(32px, 3.35vw, 53px)/0.94 var(--display);
+  --title-size: clamp(32px, 3.35vw, 53px);
+  font: 700 min(var(--title-size), 26cqi)/0.94 var(--display);
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -271,7 +273,7 @@
 }
 .collection-poster:nth-child(7n + 1) h3,
 .collection-poster:nth-child(7n + 2) h3 {
-  font-size: clamp(42px, 4.65vw, 73px);
+  --title-size: clamp(42px, 4.65vw, 73px);
 }
 @media (hover: hover) {
   .collection-poster:hover .poster-art {
@@ -585,7 +587,7 @@
     right: 0;
   }
   .collection-wall .collection-poster:nth-child(7n + 1) h3 {
-    font-size: clamp(43px, 8vw, 58px);
+    --title-size: clamp(43px, 8vw, 58px);
   }
   .collection-wall
     .collection-poster:not(:nth-child(7n + 1)):not([data-art='photo'])
@@ -606,7 +608,7 @@
     width: 100%;
   }
   .collection-poster:not(:nth-child(7n + 1)) .poster-caption h3 {
-    font-size: clamp(29px, 5.2vw, 39px);
+    --title-size: clamp(29px, 5.2vw, 39px);
   }
   .collection-poster:not(:nth-child(7n + 1)) .poster-credit {
     display: none;
