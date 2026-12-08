@@ -19,7 +19,7 @@
       [
         "Oro",
         "#E7B968",
-        "Centros"
+        "Centros y borde"
       ]
     ],
     "name": "Almendro en flor"
@@ -200,30 +200,7 @@
       ]
     ],
     "name": "Bruja del brezo",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        -8.2e-06,
-        -6e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.748224,
-        0.7985852
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "calavera": {
     "inks": [
@@ -249,30 +226,7 @@
       ]
     ],
     "name": "Talavera de medianoche",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        -3.7e-06,
-        1e-07,
-        1.0613949
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.8928571,
-        0.9529533
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "calavera-con-audifonos": {
     "inks": [
@@ -294,7 +248,7 @@
       [
         "Cobre",
         "#B57855",
-        "Remaches"
+        "Emblemas de los auriculares"
       ]
     ],
     "name": "Frecuencia ósea"
@@ -349,29 +303,7 @@
       ]
     ],
     "name": "Pétalos de arcilla",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        0.0,
-        0.0,
-        0.475
-      ],
-      "radius": 1.3751426,
-      "scale": [
-        0.8928571,
-        0.9529533
-      ]
-    }
+    "paintedMesh": true
   },
   "cuenco-gato": {
     "inks": [
@@ -383,7 +315,7 @@
       [
         "Crema",
         "#F1DFC1",
-        "Hocico e interior"
+        "Hocico y huella interior"
       ],
       [
         "Chocolate",
@@ -408,12 +340,12 @@
       [
         "Ocre dorado",
         "#D5A951",
-        "Cresta y bigotes"
+        "Cresta y penacho de la cola"
       ],
       [
         "Marfil",
         "#F1E6C7",
-        "Dientes y garras"
+        "Dientes"
       ],
       [
         "Carbón",
@@ -422,30 +354,7 @@
       ]
     ],
     "name": "Jade imperial",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        -1e-07,
-        -4.5e-06,
-        0.9873781
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.8928571,
-        0.9529533
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "dragon-cristal": {
     "inks": [
@@ -471,30 +380,7 @@
       ]
     ],
     "name": "Cristal de luna",
-    "projection": {
-      "basis": [
-        0.9996024,
-        0.0281969,
-        0.0,
-        -0.0056957,
-        0.201918,
-        0.9793859,
-        0.0276156,
-        -0.9789965,
-        0.2019983
-      ],
-      "origin": [
-        1.05e-05,
-        1e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.738882,
-        0.7886145
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "dragon-de-las-mareas": {
     "inks": [
@@ -511,39 +397,16 @@
       [
         "Marfil",
         "#EDE2CA",
-        "Vientre y espuma"
+        "Placas del vientre y brillo"
       ],
       [
         "Azul noche",
         "#273F52",
-        "Roca y mirada"
+        "Peana y ojos"
       ]
     ],
     "name": "Arrecife abisal",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        8.3e-06,
-        -6.2e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.749499,
-        0.799946
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "dragon-de-navidad": {
     "inks": [
@@ -569,30 +432,7 @@
       ]
     ],
     "name": "Mensajero de Noel",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        -7.7e-06,
-        1.9e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.7400198,
-        0.7898288
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "dragon-del-cascaron": {
     "inks": [
@@ -618,30 +458,7 @@
       ]
     ],
     "name": "Primer vuelo",
-    "projection": {
-      "basis": [
-        0.9996024,
-        0.0281969,
-        0.0,
-        -0.0056957,
-        0.201918,
-        0.9793859,
-        0.0276156,
-        -0.9789965,
-        0.2019983
-      ],
-      "origin": [
-        -2.6e-06,
-        -2.7e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.7287971,
-        0.7778508
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "dragon-luna": {
     "inks": [
@@ -653,17 +470,17 @@
       [
         "Azul noche",
         "#485B89",
-        "Dragón e incisiones"
+        "Cuerpo del dragón"
       ],
       [
         "Lavanda",
         "#B5A0D2",
-        "Alas y cresta"
+        "Alas"
       ],
       [
         "Oro pálido",
         "#E4B764",
-        "Estrellas y cuernos"
+        "Cuernos"
       ]
     ],
     "name": "Sueño lunar"
@@ -692,37 +509,14 @@
       ]
     ],
     "name": "Guardián de obsidiana",
-    "projection": {
-      "basis": [
-        0.9996024,
-        0.0281969,
-        0.0,
-        -0.0056957,
-        0.201918,
-        0.9793859,
-        0.0276156,
-        -0.9789965,
-        0.2019983
-      ],
-      "origin": [
-        -1e-07,
-        -2.8e-06,
-        1.2843156
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.7882515,
-        0.8413068
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "esfera-navidena": {
     "inks": [
       [
         "Rojo granada",
         "#AD4251",
-        "Cubierta"
+        "Cubierta con copos en relieve"
       ],
       [
         "Oro",
@@ -737,34 +531,11 @@
       [
         "Nieve",
         "#FAF0DF",
-        "Copos y paisaje"
+        "Escena interior"
       ]
     ],
     "name": "Bosque nevado",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        -1.8e-06,
-        -6.2e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.7408518,
-        0.7907168
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "esfinge": {
     "inks": [
@@ -776,44 +547,21 @@
       [
         "Azul lapislázuli",
         "#34577A",
-        "Collar y pedestal"
+        "Pedestal"
       ],
       [
         "Oro",
         "#E3AD4F",
-        "Pico y engastes"
+        "Pico y filete del pedestal"
       ],
       [
         "Ébano",
         "#403B3B",
-        "Mirada"
+        "Ojos"
       ]
     ],
     "name": "Grifo del Nilo",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        0.0703198,
-        0.0994469,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.7298466,
-        0.7789709
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "espantapajaros-arlequin": {
     "inks": [
@@ -864,42 +612,19 @@
       ]
     ],
     "name": "Postal de invierno",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        -1e-07,
-        7.6e-06,
-        1.1836621
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.8444548,
-        0.9012931
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "figura-anime": {
     "inks": [
       [
         "Azul medianoche",
         "#32435A",
-        "Botas, guantes y pupilas"
+        "Traje, mangas, botas y pupilas"
       ],
       [
         "Marfil cálido",
         "#F4DCC5",
-        "Rostro y estrellas"
+        "Rostro y manos"
       ],
       [
         "Cereza",
@@ -909,34 +634,11 @@
       [
         "Oro viejo",
         "#E8B653",
-        "Halo y emblemas"
+        "Halo y peana"
       ]
     ],
     "name": "Guardiana del eclipse",
-    "projection": {
-      "basis": [
-        0.9996024,
-        0.0281969,
-        0.0,
-        -0.0056957,
-        0.201918,
-        0.9793859,
-        0.0276156,
-        -0.9789965,
-        0.2019983
-      ],
-      "origin": [
-        -1e-07,
-        -6.7e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.7526864,
-        0.803348
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "frieren": {
     "inks": [
@@ -968,22 +670,22 @@
       [
         "Perla",
         "#F4F1EE",
-        "Cuerpo"
+        "Cuerpo y cresta"
       ],
       [
         "Lavanda",
         "#B6A4D7",
-        "Alas y cresta"
+        "Alas"
       ],
       [
         "Azul iris",
         "#7385BF",
-        "Iris y aletas"
+        "Iris"
       ],
       [
         "Índigo",
         "#363A56",
-        "Pupilas y fosas"
+        "Pupilas"
       ]
     ],
     "name": "Furia nacarada"
@@ -1008,34 +710,11 @@
       [
         "Chocolate",
         "#503D37",
-        "Carita y nariz"
+        "Ojos y nariz del cachorro"
       ]
     ],
     "name": "Pan de jengibre",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        1.1e-06,
-        8.7e-06,
-        1.425
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.748363,
-        0.7987335
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "gato-cola-alta": {
     "inks": [
@@ -1102,12 +781,12 @@
       [
         "Azul noche",
         "#344C61",
-        "Ojos y botones"
+        "Ojos"
       ],
       [
         "Rosa",
         "#D4999B",
-        "Nariz y orejas"
+        "Nariz"
       ]
     ],
     "name": "Paseo bajo la lluvia"
@@ -1207,7 +886,7 @@
       [
         "Marfil",
         "#F0E0BD",
-        "Estrellas"
+        "Cúpula y estrellas"
       ]
     ],
     "name": "Órbita de cobre"
@@ -1222,12 +901,12 @@
       [
         "Verde pátina",
         "#57887E",
-        "Enredaderas y cuenco"
+        "Cuenco esmaltado"
       ],
       [
         "Latón",
         "#D3AA6F",
-        "Capiteles y borde"
+        "Capiteles, remate y borde"
       ],
       [
         "Basalto",
@@ -1242,7 +921,7 @@
       [
         "Azul océano",
         "#39677C",
-        "Caja"
+        "Caja y ojos de las sardinas"
       ],
       [
         "Coral",
@@ -1252,12 +931,12 @@
       [
         "Plata",
         "#C7C7C3",
-        "Espina y bordes"
+        "Espina, anilla y bordes"
       ],
       [
         "Marfil",
         "#E8DABC",
-        "Grabado de la tapa"
+        "Sardinas de la tapa"
       ]
     ],
     "name": "Conserva de la costa"
@@ -1308,7 +987,7 @@
       [
         "Violeta",
         "#9878BA",
-        "Detalles del traje"
+        "Corona"
       ]
     ],
     "name": "Capucha traviesa"
@@ -1337,30 +1016,7 @@
       ]
     ],
     "name": "Letras de Noel",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        -1e-07,
-        -8.2e-06,
-        1.2281071
-      ],
-      "radius": 1.425,
-      "scale": [
-        0.8186794,
-        0.8737828
-      ]
-    },
-    "surface": true
+    "paintedMesh": true
   },
   "maceta-barista": {
     "inks": [
@@ -1472,7 +1128,7 @@
       [
         "Vainilla",
         "#E7D6AF",
-        "Vientre y pies"
+        "Cuello y pies"
       ],
       [
         "Ocre",
@@ -1562,29 +1218,7 @@
       ]
     ],
     "name": "Marea de cobalto",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        0.0,
-        0.0,
-        1.25
-      ],
-      "radius": 1.25,
-      "scale": [
-        0.7218271,
-        0.7704116
-      ]
-    }
+    "paintedMesh": true
   },
   "organizador-joyas": {
     "inks": [
@@ -1601,7 +1235,7 @@
       [
         "Marfil",
         "#E4D7C2",
-        "Celdas"
+        "Listón central"
       ],
       [
         "Granate",
@@ -1616,22 +1250,12 @@
       [
         "Nieve",
         "#F1EFE8",
-        "Pelaje y destellos"
-      ],
-      [
-        "Gris glaciar",
-        "#A1B6BF",
-        "Patas y espalda"
+        "Pelaje y brillo de los ojos"
       ],
       [
         "Carbón",
         "#394149",
         "Ojos y trufa"
-      ],
-      [
-        "Rosa hielo",
-        "#CAAFAB",
-        "Interior de las orejas"
       ]
     ],
     "name": "Oso de la banquisa"
@@ -1735,29 +1359,7 @@
       ]
     ],
     "name": "Pino de solsticio",
-    "projection": {
-      "basis": [
-        0.9582438,
-        0.2859522,
-        0.0,
-        -0.0577619,
-        0.1935637,
-        0.9793859,
-        0.2800576,
-        -0.9384905,
-        0.2019983
-      ],
-      "origin": [
-        0.0,
-        0.0,
-        1.275
-      ],
-      "radius": 1.275,
-      "scale": [
-        0.7297398,
-        0.7788569
-      ]
-    }
+    "paintedMesh": true
   },
   "reno-navideno": {
     "inks": [
@@ -1769,12 +1371,12 @@
       [
         "Pino",
         "#538071",
-        "Abeto"
+        "Abeto y hojas"
       ],
       [
         "Rojo arándano",
         "#B05A61",
-        "Bufanda, nariz y acebo"
+        "Estrella, bufanda, nariz y bayas"
       ],
       [
         "Nieve",
@@ -1839,7 +1441,7 @@
       [
         "Verde hoja",
         "#71A877",
-        "Cabeza y cuerpo"
+        "Cabeza, cuerpo y anillos del iris"
       ],
       [
         "Marfil",

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadPiece, lights } from './models.js';
 import { isStoredModel } from './glb.js';
-import { loadDesignMap, paintMaterial } from './design-material.js';
+import { loadPainting, applyPainting, samplePainting } from './design-material.js';
 
 export async function showModel(host, id, { still = false, colors, design, pose } = {}) {
   const scene = new THREE.Scene();
@@ -19,14 +19,19 @@ export async function showModel(host, id, { still = false, colors, design, pose 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.03;
   const camera = new THREE.PerspectiveCamera(31, 1, 0.1, 60);
-  let obj, inkMap, surface;
+  let obj, painting;
   try {
-    if (design?.projection) inkMap = await loadDesignMap(design, 'map');
-    if (design?.surface) surface = await loadDesignMap(design, 'surface');
     obj = await loadPiece(id);
+    if (design?.paintedMesh) {
+      painting = await loadPainting(design.key);
+      applyPainting(obj, painting);
+    }
   } catch (err) {
-    inkMap?.dispose();
-    surface?.dispose();
+    painting?.texture.dispose();
+    obj?.traverse((mesh) => {
+      mesh.geometry?.dispose();
+      for (const material of [mesh.material].flat()) material?.dispose();
+    });
     renderer.dispose();
     renderer.forceContextLoss();
     throw err;
@@ -48,13 +53,10 @@ export async function showModel(host, id, { still = false, colors, design, pose 
   const count = { value: 1 };
   if (colors) {
     const filament = new THREE.MeshStandardMaterial({ roughness: 0.68, side: THREE.DoubleSide });
-    filament.customProgramCacheKey = () => surface ? 'sculpted-artwork' : inkMap ? 'piece-artwork' : 'filament-layers';
+    if (painting) filament.map = painting.texture;
+    filament.customProgramCacheKey = () => painting ? 'painted-triangles' : 'filament-layers';
     filament.onBeforeCompile = (shader) => {
-      if (inkMap) {
-        shader.uniforms.inks = inks;
-        paintMaterial(shader, design.projection, inkMap, surface);
-        return;
-      }
+      if (painting) return samplePainting(shader, painting.texture);
       Object.assign(shader.uniforms, { inks, inkCount: count, inkBase: { value: box.min.y },
         inkHeight: { value: Math.max(size.y, 0.0001) } });
       shader.vertexShader = 'varying float printY;\n' + shader.vertexShader.replace(
@@ -200,8 +202,6 @@ export async function showModel(host, id, { still = false, colors, design, pose 
       preference.removeEventListener('change', motion);
       ro.disconnect();
       controls.dispose();
-      inkMap?.dispose();
-      surface?.dispose();
       scene.traverse((o) => {
         o.geometry?.dispose();
         for (const material of [o.material].flat().filter(Boolean)) {
