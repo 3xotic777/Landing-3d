@@ -13,6 +13,10 @@
 .hero-copy {
   max-width: 54%;
 }
+.hero .actions {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
 .hero h1 {
   font-size: clamp(78px, 7.8vw, 120px);
 }

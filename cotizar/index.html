@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#151515" />
+    <meta name="description" content="Pide una cotización de impresión 3D personalizada. Comparte una imagen de tu diseño y el taller te contactará." />
+    <title>Cotiza tu impresión personalizada · Capa a Capa 3D</title>
+    <link rel="icon" type="image/svg+xml" href="/marca.svg?v=dragon" />
+  </head>
+  <body class="quote-page">
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/" aria-label="Capa a Capa 3D, inicio">
+          <img class="brand-symbol" src="/marca.svg?v=dragon" alt="" width="48" height="48" />
+          <img class="brand-name" src="/marca-nombre.svg" alt="Capa a Capa 3D" width="176" height="24" />
+        </a>
+        <a class="text-link" href="/#catalogo"><span data-icon="left"></span>Catálogo</a>
+      </div>
+    </header>
+    <main class="wrap quote-layout">
+      <div class="quote-intro">
+        <h1>Cotiza tu impresión <em>personalizada.</em></h1>
+        <p>¿Tienes una figura en mente? Déjanos tu celular y, si tienes una referencia, adjúntala. El taller te contactará para definir el tamaño, el material y el precio.</p>
+        <img class="quote-sculpture" src="/colecciones/cristal.webp" alt="" width="680" height="680" />
+      </div>
+      <section class="quote-card" aria-label="Solicitud de cotización">
+        <form id="quote" action="/api/cotizaciones" method="post" enctype="multipart/form-data">
+          <h2>Tu solicitud</h2>
+          <label for="name">Nombre</label>
+          <input type="text" name="name" id="name" required autocomplete="name" maxlength="100" />
+          <label for="phone">Número de celular</label>
+          <input type="tel" name="phone" id="phone" required autocomplete="tel" maxlength="28" placeholder="Ej. 300 123 4567" />
+          <div class="quote-file-label"><label for="design">Imagen de tu diseño</label><span>Opcional</span></div>
+          <input type="file" id="design" name="design" accept="image/jpeg,image/png,image/webp" aria-describedby="file-hint" />
+          <small id="file-hint">JPG, PNG o WebP de hasta 4 MB.</small>
+          <div id="preview" hidden>
+            <img id="preview-image" alt="Vista previa de tu diseño" />
+            <button class="soft" type="button" id="remove-file">Quitar imagen</button>
+          </div>
+          <p class="quote-error" id="quote-error" role="alert"></p>
+          <a class="quote-whatsapp" id="quote-whatsapp" hidden>Contactar al taller por WhatsApp</a>
+          <button class="button mint" id="send" type="submit">Enviar solicitud<span data-icon="right"></span></button>
+        </form>
+        <div id="sent" hidden>
+          <span class="quote-check" aria-hidden="true">✓</span>
+          <h2 tabindex="-1" id="sent-title">¡Solicitud recibida!</h2>
+          <p>Nos pondremos en contacto contigo al celular que nos dejaste para cotizar tu impresión personalizada.</p>
+          <a class="button dark" href="/#catalogo">Volver al catálogo<span data-icon="right"></span></a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/quote.js"></script>
+  </body>
+</html>

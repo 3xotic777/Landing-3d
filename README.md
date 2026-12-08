@@ -6,6 +6,12 @@ Galería de colecciones de impresión 3D con búsqueda por pieza o categoría. E
 
 Usa Node.js 24. Instala las dependencias con `npm ci` y arranca el sitio con `npm run dev`. `npm run build` genera el sitio público y el panel en `dist/`. Vercel publica la rama `main` con el preset Vite.
 
+## Cotizaciones personalizadas
+
+El formulario de `/cotizar/` envía el nombre, el celular y una imagen opcional a `/api/cotizaciones`. La función manda un correo a `capa3d@capaco3d.com` por SMTP de Hostinger y confirma la solicitud cuando el servidor de correo la acepta. Envía la imagen como adjunto WebP y mantiene los datos de contacto y la imagen fuera del catálogo y de su base de datos.
+
+Configura `COTIZACIONES_SMTP_PASSWORD` como secreto de **Production** en Vercel con la contraseña del buzón del taller. Tras cambiarlo, vuelve a desplegar. Para probar la función en desarrollo, usa `vercel dev` con una credencial de prueba configurada para ese entorno. El formulario admite JPG, PNG y WebP de hasta 4 MB.
+
 ## Catálogo
 
 El panel está en `/admin/`. Permite gestionar secciones, títulos, descripciones, créditos, enlaces de Tripo, orden, imágenes de portada, galerías y modelos GLB de hasta 25 MB. Los cambios se leen directamente desde Supabase. Para eliminar una sección que contiene piezas, muévelas primero a otra sección.

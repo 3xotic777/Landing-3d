@@ -1,0 +1,32 @@
+.quote-page [hidden] { display: none !important; }
+.quote-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); align-items: start; gap: clamp(32px,7vw,110px); padding-block: clamp(42px,6vw,96px); }
+.quote-intro h1 { font-size: clamp(3.5rem,6vw,6rem); }
+.quote-intro h1 em { display: block; color: var(--turq); }
+.quote-intro p, #sent p { margin-block: 20px; line-height: 1.55; }
+.quote-intro p { max-width: 45ch; }
+.quote-sculpture { width: min(330px,82%); height: auto; display: block; margin-inline: auto; background: radial-gradient(ellipse at center, #23453f, transparent 70%); }
+.quote-card { background: var(--ivory); color: var(--ink); color-scheme: light; border-radius: 18px; padding: clamp(22px,3.6vw,52px); }
+.quote-card h2 { font-size: clamp(2.2rem,3.3vw,3.5rem); margin-bottom: 24px; }
+.quote-card label { display: block; font-size: .94rem; font-weight: 700; }
+.quote-card input { width: 100%; min-width: 0; padding: 12px; border-radius: 8px; border: 1px solid #928773; background: #fbf5e8; color: var(--ink); font-size: 16px; }
+.quote-card input:not([type=file]) { margin: 6px 0 18px; }
+.quote-file-label, #preview { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.quote-file-label { margin-bottom: 6px; }
+.quote-file-label span, #file-hint { color: #574f43; font-size: .81rem; }
+.quote-card input[type=file] { border-style: dashed; padding: 14px 10px; font-size: .86rem; }
+.quote-card input::file-selector-button { font: inherit; font-weight: 650; color: var(--ivory); background: var(--ink); border: 0; border-radius: 20px; padding: 8px 13px; margin-right: 8px; cursor: pointer; }
+#file-hint { display: block; margin-top: 6px; }
+#preview { margin-top: 12px; justify-content: flex-start; }
+#preview img { width: 70px; height: 70px; object-fit: contain; background: var(--paper); border-radius: 8px; }
+.quote-error { color: #8b2822; margin-top: 14px; }
+.quote-error:empty { display: none; }
+.quote-whatsapp { display: block; margin-top: 8px; text-decoration: underline; }
+.quote-card .button { margin-top: 20px; border-radius: 40px; }
+.quote-card .mint:hover { color: var(--ink); }
+.quote-check { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 50%; background: var(--turq); font-size: 24px; }
+@media(max-width:720px) {
+  .quote-layout { grid-template-columns: minmax(0,1fr); gap: 22px; padding-block: 30px; }
+  .quote-intro h1 { font-size: clamp(2.9rem,9.5vw,4rem); }
+  .quote-intro p { margin-bottom: 0; }
+  .quote-sculpture { display: none; }
+}
