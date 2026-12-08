@@ -1,8 +1,10 @@
 import { el, icons, icon, imageUrl, whatsapp } from './shared.js';
 import { mountGallery } from './gallery.js';
 import './gallery.css';
+import './figure-studio.css';
 import { createModelDisplay } from './model-display.js';
 import { viewLabel } from './turntable.js';
+import { hexColors, orderLink } from './filaments.js';
 icons();
 const $ = (id) => document.getElementById(id);
 document.querySelectorAll('[data-wa]').forEach((a) => (a.href = whatsapp));
@@ -23,7 +25,7 @@ motion.addEventListener('change', () => {
   if (motion.matches) film.pause();
 });
 if (!motion.matches) film.play().catch(filmLabel);
-let current;
+let current, currentFinish;
 const display = createModelDisplay();
 const dialog = $('piece-dialog');
 function showPhoto(path) {
@@ -52,7 +54,7 @@ async function rotateModel(button) {
   button.disabled = true;
   button.textContent = 'Cargando modelo…';
   try {
-    if (!(await display.open($('detail-picture'), current.model))) return;
+    if (!(await display.open($('detail-picture'), current.model, { colors: hexColors(currentFinish) }))) return;
     button.disabled = false;
     button.textContent = 'Volver a la foto';
     button.setAttribute('aria-pressed', 'true');
@@ -64,22 +66,16 @@ async function rotateModel(button) {
     button.textContent = 'Reintentar vista 3D';
   }
 }
-function detail(piece, category) {
+function detail(piece, category, finish) {
   current = piece;
+  currentFinish = finish;
   $('detail-title').textContent = piece.title;
   $('detail-category').textContent = category;
   $('detail-description').textContent = piece.description;
   $('detail-credit').textContent = piece.credit
     ? 'Modelo de ' + piece.credit
     : '';
-  $('detail-order').href =
-    whatsapp +
-    '&text=' +
-    encodeURIComponent(
-      'Hola, me interesa la pieza «' +
-        piece.title +
-        '». ¿Me ayudan a cotizarla?',
-    );
+  $('detail-order').href = orderLink(piece.title, finish);
   $('detail-tools').replaceChildren();
   $('detail-thumbs').replaceChildren();
   if (piece.model) {

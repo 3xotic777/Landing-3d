@@ -1,9 +1,9 @@
 import { el } from './shared.js';
-import { isTurntable, showTurntable } from './turntable.js';
+import { filamentSheet, isTurntable, showTurntable } from './turntable.js';
 
 // A pending viewer may finish after the visitor has already selected another piece.
 export function createModelDisplay() {
-  let mount, viewer;
+  let mount, viewer, colors;
   function close() {
     viewer?.dispose();
     mount?.remove();
@@ -15,8 +15,13 @@ export function createModelDisplay() {
     get active() {
       return Boolean(mount);
     },
-    async open(container, id) {
+    setColors(next) {
+      colors = next;
+      viewer?.setColors?.(next);
+    },
+    async open(container, id, options = {}) {
       close();
+      colors = options.colors;
       const host = el('div', 'model-canvas');
       host.setAttribute('aria-label', 'Modelo 3D. Arrastra para girar.');
       mount = host;
@@ -26,12 +31,20 @@ export function createModelDisplay() {
           ? showTurntable
           : (await import('./viewer.js')).showModel;
         if (mount !== host) return false;
-        const loaded = await show(host, id);
+        let loaded;
+        try {
+          loaded = await show(host, id, options);
+        } catch (error) {
+          if (mount !== host) return false;
+          if (isTurntable(id) || !colors || !filamentSheet(id)) throw error;
+          loaded = await showTurntable(host, id, { colors });
+        }
         if (mount !== host) {
           loaded.dispose();
           return false;
         }
         viewer = loaded;
+        if (colors && colors !== options.colors) viewer.setColors?.(colors);
         return true;
       } catch (error) {
         if (mount !== host) return false;

@@ -7,16 +7,25 @@ export function isTurntable(model) {
   return sheetPath.test(model);
 }
 
+export function filamentSheet(model) {
+  const slug = sheetPath.exec(model)?.[1];
+  if (slug) return slug;
+  if (typeof model === 'string' && /^(?:coleccion\/)?[a-z0-9]+(?:-[a-z0-9]+)*$/.test(model))
+    return 'nativos/' + model;
+  return null;
+}
+
 export function viewLabel(model) {
   if (!isTurntable(model)) return 'Girar modelo en 3D';
   return model.startsWith('despiece/') ? 'Ver las piezas en 360°' : 'Girar en 360°';
 }
 
-export async function showTurntable(host, model) {
+export async function showTurntable(host, model, { colors } = {}) {
   const slug = sheetPath.exec(model)?.[1];
-  if (!slug) throw new Error('Vista no disponible');
+  const path = colors ? filamentSheet(model) : slug;
+  if (!path) throw new Error('Vista no disponible');
   const sheet = new Image();
-  sheet.src = '/giros/' + slug + '.webp';
+  sheet.src = (colors ? '/filamentos/' : '/giros/') + path + '.webp';
   await sheet.decode();
 
   const canvas = document.createElement('canvas');
@@ -24,7 +33,7 @@ export async function showTurntable(host, model) {
   canvas.height = sheet.naturalHeight / (frames / columns);
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', 'Vista giratoria de la pieza');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: Boolean(colors) });
   if (!ctx) throw new Error('Vista no disponible');
 
   const label = document.createElement('label');
@@ -37,12 +46,32 @@ export async function showTurntable(host, model) {
   host.classList.add('turntable');
   host.replaceChildren(canvas, label);
   let frame = 0;
+  let palette;
+  function setColors(next) {
+    palette = next.map((hex) => [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)));
+    draw(frame);
+  }
   function draw(value) {
     frame = ((value % frames) + frames) % frames;
     slider.value = String(frame);
     slider.setAttribute('aria-valuetext', (frame * 360 / frames) + ' grados');
     const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
     ctx.drawImage(sheet, (frame % columns) * w, Math.floor(frame / columns) * h, w, h, 0, 0, w, h);
+    if (palette) {
+      // The raster stores light in red and the surface's physical height in green.
+      const pixels = ctx.getImageData(0, 0, w, h);
+      const data = pixels.data;
+      for (let i = 0; i < data.length; i += 4) {
+        if (!data[i + 3]) continue;
+        const shade = data[i] / 255;
+        const ink = palette[Math.floor(data[i + 1] * palette.length / 256)];
+        data[i] = ink[0] * shade;
+        data[i + 1] = ink[1] * shade;
+        data[i + 2] = ink[2] * shade;
+      }
+      ctx.putImageData(pixels, 0, 0);
+    }
   }
   slider.oninput = () => draw(Number(slider.value));
   let drag;
@@ -54,9 +83,11 @@ export async function showTurntable(host, model) {
   canvas.onpointermove = (event) => {
     if (drag?.id !== event.pointerId) return;
     const offset = (drag.x - event.clientX) / Math.max(1, canvas.clientWidth);
-    draw(drag.frame + Math.round(offset * frames));
+    const next = drag.frame + Math.round(offset * frames);
+    if (((next % frames) + frames) % frames !== frame) draw(next);
   };
   canvas.onlostpointercapture = () => { drag = null; };
-  draw(0);
-  return { dispose() { canvas.remove(); label.remove(); } };
+  if (colors) setColors(colors);
+  else draw(0);
+  return { setColors, dispose() { canvas.remove(); label.remove(); } };
 }

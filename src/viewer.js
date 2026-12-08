@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadPiece, lights } from './models.js';
+import { isStoredModel } from './glb.js';
 
-export async function showModel(host, id, { still = false } = {}) {
+export async function showModel(host, id, { still = false, colors } = {}) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#c7c1b5');
-  scene.fog = new THREE.FogExp2('#c7c1b5', 0.057);
+  const backdrop = colors ? '#dcd7ca' : '#c7c1b5';
+  scene.background = new THREE.Color(backdrop);
+  scene.fog = new THREE.FogExp2(backdrop, 0.057);
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
     preserveDrawingBuffer: still,
@@ -27,7 +29,7 @@ export async function showModel(host, id, { still = false } = {}) {
   lights(scene);
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(100, 100),
-    new THREE.MeshStandardMaterial({ color: '#b6b0a4', roughness: 1 }),
+    new THREE.MeshStandardMaterial({ color: colors ? '#d4cfc3' : '#b6b0a4', roughness: 1 }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.015;
@@ -35,6 +37,42 @@ export async function showModel(host, id, { still = false } = {}) {
   scene.add(ground);
   const box = new THREE.Box3().setFromObject(obj, true),
     size = box.getSize(new THREE.Vector3());
+  // Each band follows a real horizontal print layer and stays put as the camera moves.
+  const inks = { value: Array.from({ length: 4 }, () => new THREE.Color()) };
+  const count = { value: 1 };
+  if (colors) {
+    const filament = new THREE.MeshStandardMaterial({ roughness: 0.68, side: THREE.DoubleSide });
+    filament.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, { inks, inkCount: count, inkBase: { value: box.min.y },
+        inkHeight: { value: Math.max(size.y, 0.0001) } });
+      shader.vertexShader = 'varying float printY;\n' + shader.vertexShader.replace(
+        '#include <project_vertex>',
+        `#include <project_vertex>
+         vec4 layerPosition = vec4(transformed, 1.);
+         #ifdef USE_INSTANCING
+         layerPosition = instanceMatrix * layerPosition;
+         #endif
+         printY = (modelMatrix * layerPosition).y;`);
+      shader.fragmentShader = 'varying float printY; uniform vec3 inks[4]; uniform float inkCount, inkBase, inkHeight;\n'
+        + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+          float band = floor(clamp((printY-inkBase)/inkHeight, 0., .99999) * inkCount);
+          diffuseColor.rgb *= inks[int(band)];`);
+    };
+    const shadedFilament = filament.clone();
+    shadedFilament.vertexColors = true;
+    shadedFilament.onBeforeCompile = filament.onBeforeCompile;
+    const old = new Set();
+    obj.traverse((mesh) => {
+      if (mesh.isMesh) {
+        [mesh.material].flat().forEach((material) => old.add(material));
+        mesh.material = !isStoredModel(id) && mesh.geometry.hasAttribute('color') ? shadedFilament : filament;
+      }
+    });
+    for (const material of old) {
+      for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+      material.dispose();
+    }
+  }
   const target = new THREE.Vector3(0, size.y * 0.49, 0),
     distance = Math.max(size.y, size.x * 0.89, size.z * 0.81) * 2.45;
   camera.position.set(
@@ -52,6 +90,12 @@ export async function showModel(host, id, { still = false } = {}) {
   controls.update();
   host.replaceChildren(renderer.domElement);
   const draw = () => renderer.render(scene, camera);
+  function setColors(next) {
+    next.forEach((hex, i) => inks.value[i].set(hex));
+    count.value = next.length;
+    draw();
+  }
+  if (colors) setColors(colors);
   const resize = () => {
     if (!host.clientWidth || !host.clientHeight) return;
     camera.aspect = host.clientWidth / host.clientHeight;
@@ -135,6 +179,7 @@ export async function showModel(host, id, { still = false } = {}) {
   resize();
   return {
     renderer,
+    setColors,
     dispose() {
       cancelAnimationFrame(frameId);
       preference.removeEventListener('change', motion);

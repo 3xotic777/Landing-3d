@@ -1,5 +1,6 @@
 import { catalog, el, icon, imageUrl } from './shared.js';
-import { viewLabel } from './turntable.js';
+import { hexColors, mountFilaments, orderLink, white } from './filaments.js';
+import { filamentSheet } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 
 // Each studio portrait belongs to a specific model and its original cover.
@@ -69,120 +70,121 @@ export function mountGallery(openDetail) {
     section = null;
   const names = new Map();
   const display = createModelDisplay();
-  const spin = $('open-spin');
   const stagePhoto = $('stage-photo');
   const stageView = $('stage-view');
   const picture = $('stage-image');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  picture.onload = () => {
-    if (!reducedMotion.matches)
-      picture.animate(
-        [
-          { opacity: 0.65, transform: 'scale(.985)' },
-          { opacity: 1, transform: 'scale(1)' },
-        ],
-        { duration: 210, easing: 'ease-out' },
-      );
-  };
-  const imageCount = () => {
-    const count = results[selection]?.images.length || 0;
-    return count + (count === 1 ? ' imagen' : ' imágenes');
-  };
+  const finishByPiece = new Map();
+  let finish = white();
+  let photoIndex = 0;
+  const paintControls = mountFilaments($('filaments'), (next) => {
+    finish = next;
+    finishByPiece.set(results[selection].id, next);
+    display.setColors(hexColors(next));
+    $('figure-order').href = orderLink(results[selection].title, next);
+  });
 
-  function closeSpin() {
-    display.close();
+  function showPhoto(piece, failed = false) {
+    const hasAngles = piece.images.length > 1;
     stageView.hidden = true;
     stagePhoto.hidden = false;
-    spin.disabled = false;
-    spin.setAttribute('aria-pressed', 'false');
-    const model = results[selection]?.model;
-    $('spin-label').textContent = model ? viewLabel(model) : '';
-    $('stage-category').textContent = imageCount();
+    stagePhoto.disabled = !hasAngles;
+    picture.src = imageUrl(piece.images[photoIndex]);
+    picture.alt = piece.title + ', foto ' + (photoIndex + 1);
+    stagePhoto.setAttribute('aria-label', 'Siguiente fotografía de ' + piece.title);
+    $('stage-category').textContent = 'Foto ' + (photoIndex + 1) + ' / ' + piece.images.length;
+    $('figure-hint').textContent = hasAngles ? 'Toca o desliza para recorrer las fotos' : 'Fotografía del taller';
+    $('figure-note').textContent = 'La foto muestra el acabado original. Puedes elegir tus colores para cotizar.';
+    $('retry-figure').hidden = !failed;
   }
-  spin.onclick = async () => {
-    if (display.active) {
-      closeSpin();
-      return;
-    }
-    spin.disabled = true;
-    $('spin-label').textContent = 'Cargando vista…';
-    stagePhoto.hidden = true;
+
+  async function showViewer(piece) {
+    display.close();
+    $('retry-figure').hidden = true;
+    if (!piece.model) { showPhoto(piece); return; }
+    const portrait = portraitOf(piece);
+    picture.src = portrait ? portraitUrl(portrait) : imageUrl(piece.images[0]);
+    picture.alt = piece.title;
+    stagePhoto.disabled = true;
+    stagePhoto.hidden = false;
     stageView.hidden = false;
+    stageView.classList.add('loading-model');
+    $('figure-hint').textContent = '';
+    $('figure-note').textContent = 'Vista aproximada del filamento y sus capas de color.';
+    $('stage-category').textContent = 'Cargando la figura…';
     try {
-      if (!(await display.open(stageView, results[selection].model))) return;
-      spin.disabled = false;
-      spin.setAttribute('aria-pressed', 'true');
-      $('stage-category').textContent = 'Vista 3D';
-      $('spin-label').textContent = 'Volver a la foto';
+      if (!(await display.open(stageView, piece.model, { colors: hexColors(finish) }))) return;
+      stagePhoto.hidden = true;
+      stageView.classList.remove('loading-model');
+      $('stage-category').textContent = piece.model.startsWith('despiece/') ? 'Despiece · 360°' : 'Vista 360°';
+      $('figure-hint').textContent = 'Arrastra para girar';
     } catch {
-      closeSpin();
-      $('spin-label').textContent = 'Reintentar vista 3D';
+      showPhoto(piece, true);
     }
-  };
+  }
 
   function showPiece(index, reveal = false) {
     selection = index;
     const piece = results[index];
-    closeSpin();
-    const portrait = portraitOf(piece);
-    stagePhoto.dataset.art = portrait || 'photo';
-    picture.src = portrait ? portraitUrl(portrait) : imageUrl(piece.images[0]);
-    picture.alt = piece.title;
-    $('stage-photo').setAttribute('aria-label', 'Ver ficha de ' + piece.title);
+    photoIndex = 0;
+    finish = finishByPiece.get(piece.id) || white();
+    paintControls(finish);
+    $('figure-order').href = orderLink(piece.title, finish);
     $('feature-title').textContent = piece.title;
+    $('feature-description').textContent = piece.description;
     $('stage-page').textContent = pad(index + 1) + ' / ' + pad(results.length);
-    $('open-spin').hidden = !piece.model;
-    $('piece-prev').disabled = $('piece-next').disabled = results.length < 2;
+    for (const [direction, offset] of [['prev', -1], ['next', 1]]) {
+      const button = $('piece-' + direction);
+      const neighbor = results[(index + results.length + offset) % results.length];
+      button.disabled = results.length < 2;
+      button.title = neighbor.title;
+      const sheet = filamentSheet(neighbor.model);
+      const preview = button.querySelector('img');
+      preview.hidden = !sheet || results.length < 3;
+      if (!preview.hidden) preview.src = '/filamentos/vistas/' + sheet + '.webp';
+    }
     Array.from(strip.children).forEach((button, i) =>
       button.setAttribute('aria-pressed', String(i === index)),
     );
     if (reveal) {
       const tile = strip.children[index];
-      const narrow = matchMedia('(max-width: 720px)').matches;
-      if (narrow)
-        strip.scrollLeft =
-          tile.offsetLeft - (strip.clientWidth - tile.clientWidth) / 2;
-      else
-        strip.scrollTop =
-          tile.offsetTop - (strip.clientHeight - tile.clientHeight) / 2;
+      strip.scrollLeft = tile.offsetLeft - (strip.clientWidth - tile.clientWidth) / 2;
     }
+    showViewer(piece);
   }
-  function detail() {
-    const p = results[selection];
-    closeSpin();
-    if (p) openDetail(p, names.get(p.section_id) || '');
-  }
-  const step = (offset) =>
-    showPiece((selection + results.length + offset) % results.length, true);
-  $('open-piece').onclick = detail;
+  const step = (offset) => showPiece((selection + results.length + offset) % results.length, true);
+  $('open-piece').onclick = () => {
+    const piece = results[selection];
+    openDetail(piece, names.get(piece.section_id) || '', finish);
+  };
+  $('retry-figure').onclick = () => showViewer(results[selection]);
   $('piece-prev').onclick = () => step(-1);
   $('piece-next').onclick = () => step(1);
-  let touch,
-    swiped = false;
+  function stepPhoto(direction) {
+    const piece = results[selection];
+    photoIndex = (photoIndex + direction + piece.images.length) % piece.images.length;
+    showPhoto(piece, Boolean(piece.model));
+  }
+  let photoDrag, skipPhotoClick = false;
   stagePhoto.onpointerdown = (event) => {
-    swiped = false;
-    touch =
-      event.isPrimary && event.pointerType !== 'mouse'
-        ? [event.clientX, event.clientY]
-        : null;
+    if (event.button !== 0 || !event.isPrimary) return;
+    skipPhotoClick = false;
+    photoDrag = event.clientX;
+    stagePhoto.setPointerCapture(event.pointerId);
   };
-  stagePhoto.onpointercancel = () => {
-    touch = null;
-  };
+  stagePhoto.onpointercancel = () => { photoDrag = undefined; };
   stagePhoto.onpointerup = (event) => {
-    if (!touch || !event.isPrimary) return;
-    const dx = event.clientX - touch[0],
-      dy = event.clientY - touch[1];
-    touch = null;
-    if (results.length > 1 && Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) {
-      swiped = true;
-      step(dx < 0 ? 1 : -1);
+    if (photoDrag === undefined || !event.isPrimary) return;
+    const distance = event.clientX - photoDrag;
+    photoDrag = undefined;
+    if (Math.abs(distance) > 28) {
+      skipPhotoClick = true;
+      stepPhoto(distance < 0 ? 1 : -1);
     }
   };
   stagePhoto.onclick = (event) => {
-    if (!swiped || !event.detail) detail();
+    if (!skipPhotoClick || !event.detail) stepPhoto(1);
+    skipPhotoClick = false;
   };
-
   function render() {
     const query = normalize(search.value.trim());
     const scope = location.hash.slice('#catalogo/'.length);
@@ -204,7 +206,7 @@ export function mountGallery(openDetail) {
     exhibit.hidden = overview;
     status.replaceChildren();
     if (overview) {
-      closeSpin();
+      display.close();
       if (!sections.length)
         status.textContent = 'El taller está preparando sus colecciones.';
       $('see-all').hidden = !pieces.length;
@@ -226,7 +228,7 @@ export function mountGallery(openDetail) {
         : 'Piezas de la colección';
     $('index-count').textContent = String(results.length);
     if (!results.length) {
-      closeSpin();
+      display.close();
       exhibit.hidden = true;
       status.append(
         document.createTextNode(

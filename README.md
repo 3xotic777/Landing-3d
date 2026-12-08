@@ -14,6 +14,10 @@ Configura `COTIZACIONES_SMTP_PASSWORD` como secreto de **Production** en Vercel 
 
 ## Catálogo
 
+Al entrar en una colección se abre la primera figura. Cada pieza recuerda su selección de filamentos mientras la página está abierta. El catálogo ofrece blanco, tonos individuales y combinaciones de hasta cuatro colores ordenados desde la base. El enlace a WhatsApp incluye el título y la selección.
+
+Los GLB del panel admiten el cambio de color directamente sobre la malla. Las vistas de `public/filamentos/` ofrecen 24 ángulos y codifican luz, altura y silueta para colorear solo la figura. Los modelos de fábrica también tienen una vista giratoria de respaldo para dispositivos sin WebGL. Las piezas con fotografías permiten recorrer las imágenes originales y elegir el color del pedido.
+
 El panel está en `/admin/`. Permite gestionar secciones, títulos, descripciones, créditos, enlaces de Tripo, orden, imágenes de portada, galerías y modelos GLB de hasta 25 MB. Los cambios se leen directamente desde Supabase. Para eliminar una sección que contiene piezas, muévelas primero a otra sección.
 
 La autenticación usa Supabase Auth. Cada editor necesita una cuenta y su UUID en `public.catalog_editors`. Solo un administrador del proyecto puede autorizar editores. Las políticas de la base de datos y de Storage controlan la escritura. La clave publicable del cliente identifica el proyecto.

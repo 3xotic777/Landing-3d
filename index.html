@@ -110,29 +110,39 @@
           <a id="see-all" class="gallery-link" href="#catalogo/todas">Ver todas las piezas<span data-icon="right"></span></a>
         </div>
         <div class="exhibit" id="exhibit" hidden>
-          <article class="exhibit-stage" aria-labelledby="feature-title">
-            <div class="stage-top">
-              <span id="stage-category"></span>
-              <span class="stage-page" id="stage-page"></span>
+          <div class="figure-studio">
+            <div class="figure-stage">
+              <div class="stage-readout"><span id="stage-category" role="status"></span><span id="stage-page"></span></div>
+              <button id="stage-photo" class="study-photo" type="button" aria-label="Ver fotos de la pieza"><img id="stage-image" alt="" /></button>
+              <div id="stage-view" hidden></div>
+              <button class="figure-arrow" id="piece-prev" aria-label="Pieza anterior"><img class="nearby-figure" alt="" /><span data-icon="left"></span></button>
+              <button class="figure-arrow" id="piece-next" aria-label="Pieza siguiente"><img class="nearby-figure" alt="" /><span data-icon="right"></span></button>
+              <span class="figure-hint" id="figure-hint"></span>
             </div>
-            <button class="stage-photo" id="stage-photo" aria-label="Abrir la ficha de la pieza">
-              <img id="stage-image" alt="" />
-            </button>
-            <div id="stage-view" hidden></div>
-            <div class="stage-caption">
+            <article class="figure-spec" aria-labelledby="feature-title">
               <h3 id="feature-title" aria-live="polite"></h3>
-              <div class="stage-navigation">
-                <button class="round" id="piece-prev" aria-label="Pieza anterior" data-icon="left"></button>
-                <button class="round" id="piece-next" aria-label="Pieza siguiente" data-icon="right"></button>
+              <p id="feature-description"></p>
+              <div id="filaments">
+                <h4>Color de impresión</h4>
+                <div class="finish-modes" role="group" aria-label="Acabado">
+                  <button type="button" id="single-color">Un color</button>
+                  <button type="button" id="mix-colors">Combinar</button>
+                </div>
+                <p class="color-help" id="color-help"></p>
+                <div id="swatches" role="group" aria-label="Filamentos disponibles"></div>
+                <p id="finish-name" aria-live="polite"></p>
+                <div id="color-presets" role="group" aria-label="Combinaciones sugeridas" hidden></div>
               </div>
-              <div class="stage-actions">
-                <button id="open-piece" class="button dark">Ver ficha<span data-icon="upRight"></span></button>
-                <button id="open-spin" class="stage-spin" aria-pressed="false" aria-controls="stage-view" hidden><span data-icon="orbit"></span><span id="spin-label"></span></button>
+              <p class="figure-note" id="figure-note"></p>
+              <div class="figure-actions">
+                <a class="button mint" id="figure-order" target="_blank" rel="noopener"><span data-icon="chat"></span>Cotizar esta pieza</a>
+                <button id="open-piece" class="figure-link">Ver ficha y fotos<span data-icon="upRight"></span></button>
               </div>
-            </div>
-          </article>
-          <div class="piece-index">
-            <div class="index-heading"><h3 id="index-title">Piezas de la colección</h3><span id="index-count"></span></div>
+              <button id="retry-figure" class="figure-link" hidden>Reintentar el giro</button>
+            </article>
+          </div>
+          <div class="figure-index">
+            <div class="figure-index-heading"><h3 id="index-title">Piezas de la colección</h3><span id="index-count"></span></div>
             <div class="piece-strip" id="piece-strip" role="group" aria-labelledby="index-title"></div>
           </div>
         </div>
