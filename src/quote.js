@@ -34,6 +34,7 @@ function updateImage() {
   preview.hidden = false;
 }
 design.addEventListener('change', updateImage);
+updateImage();
 document.getElementById('remove-file').onclick = () => {
   design.value = '';
   updateImage();
@@ -86,3 +87,4 @@ form.addEventListener('submit', async (event) => {
     label.textContent = 'Enviar solicitud';
   }
 });
+button.disabled = false;
