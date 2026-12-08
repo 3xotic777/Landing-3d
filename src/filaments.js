@@ -1,4 +1,5 @@
 import { el, whatsapp } from './shared.js';
+import finishes from './piece-designs.json';
 
 const colors = [
   ['Blanco', '#faf9f5'], ['Negro', '#333237'], ['Turquesa', '#00aaa3'],
@@ -9,12 +10,24 @@ const combinations = [
   ['Marea', [3, 2]], ['Atardecer', [4, 5, 6]], ['Aurora', [1, 3, 2, 0]],
 ];
 export const white = () => ({ mix: false, slots: [0] });
-export const hexColors = ({ slots }) => slots.map((i) => colors[i][1]);
+export function designFor(piece) {
+  const key = piece.model ? piece.model.split('/').pop() : piece.images[0]?.match(/^\/media\/([a-z-]+)\.webp$/)?.[1];
+  const design = Object.hasOwn(finishes, key) && finishes[key];
+  return design ? { ...design, key } : null;
+}
+export const hexColors = ({ slots, design }) => design
+  ? design.inks.map(([, hex]) => hex) : slots.map((i) => colors[i][1]);
 export const colorLabel = ({ slots }) => slots.length === 1 && slots[0] === 0
   ? 'Blanco (sin color)' : slots.map((i) => colors[i][0]).join(' · ');
 
 export function orderLink(title, finish) {
   const link = new URL(whatsapp);
+  if (finish.design) {
+    const { name, inks } = finish.design;
+    const details = inks.map(([ink, , zone]) => ink + ' (' + zone + ')').join(', ');
+    link.searchParams.set('text', 'Hola, quiero cotizar «' + title + '» con el acabado Con diseño «' + name + '». Filamentos: ' + details + '.');
+    return link.href;
+  }
   const layers = finish.slots.length > 1 ? ' De la base a la parte superior.' : '';
   link.searchParams.set('text', 'Hola, quiero cotizar «' + title + '». Filamento: ' + colorLabel(finish) + '.' + layers);
   return link.href;
@@ -26,6 +39,9 @@ export function mountFilaments(container, onChange) {
   const palette = container.querySelector('#swatches');
   const presets = container.querySelector('#color-presets');
   const help = container.querySelector('#color-help');
+  const designed = container.querySelector('#piece-design');
+  const legend = container.querySelector('#design-legend');
+  let available;
   let finish = white();
 
   function select(next) {
@@ -67,9 +83,27 @@ export function mountFilaments(container, onChange) {
   single.onclick = () => select({ mix: false, slots: [finish.slots[0]] });
   mix.onclick = () => select({ mix: true, slots: [...finish.slots] });
 
-  function show(next) {
+  designed.onclick = () => {
+    if (available) select({ mix: false, slots: finish.slots, design: available });
+  };
+  function show(next, design = available) {
+    available = design;
+    designed.hidden = !available;
+    designed.setAttribute('aria-pressed', String(Boolean(next.design)));
+    palette.hidden = Boolean(next.design);
+    legend.hidden = !next.design;
+    legend.replaceChildren();
+    if (next.design) {
+      for (const [ink, hex, zone] of next.design.inks) {
+        const entry = el('li');
+        const chip = el('i');
+        chip.style.backgroundColor = hex;
+        entry.append(chip, el('strong', '', ink), el('span', '', zone));
+        legend.append(entry);
+      }
+    }
     finish = next;
-    single.setAttribute('aria-pressed', String(!finish.mix));
+    single.setAttribute('aria-pressed', String(!finish.mix && !finish.design));
     mix.setAttribute('aria-pressed', String(finish.mix));
     presets.hidden = !finish.mix;
     help.textContent = finish.mix ? 'Elige hasta 4 colores, en orden desde la base.' : '';
@@ -81,7 +115,7 @@ export function mountFilaments(container, onChange) {
     });
     presetButtons.forEach((b, i) => b.setAttribute('aria-pressed',
       String(combinations[i][1].join() === finish.slots.join())));
-    container.querySelector('#finish-name').textContent = colorLabel(finish);
+    container.querySelector('#finish-name').textContent = finish.design?.name || colorLabel(finish);
   }
   return show;
 }

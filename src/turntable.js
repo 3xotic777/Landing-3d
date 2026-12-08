@@ -20,12 +20,12 @@ export function viewLabel(model) {
   return model.startsWith('despiece/') ? 'Ver las piezas en 360°' : 'Girar en 360°';
 }
 
-export async function showTurntable(host, model, { colors } = {}) {
+export async function showTurntable(host, model, { colors, design, pose } = {}) {
   const slug = sheetPath.exec(model)?.[1];
   const path = colors ? filamentSheet(model) : slug;
   if (!path) throw new Error('Vista no disponible');
   const sheet = new Image();
-  sheet.src = (colors ? '/filamentos/' : '/giros/') + path + '.webp';
+  sheet.src = design ? '/disenos/' + design.key + '.webp' : (colors ? '/filamentos/' : '/giros/') + path + '.webp';
   await sheet.decode();
 
   const canvas = document.createElement('canvas');
@@ -45,9 +45,10 @@ export async function showTurntable(host, model, { colors } = {}) {
   label.append(slider);
   host.classList.add('turntable');
   host.replaceChildren(canvas, label);
-  let frame = 0;
+  let frame = pose?.frame ?? 0;
   let palette;
   function setColors(next) {
+    if (design) return;
     palette = next.map((hex) => [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)));
     draw(frame);
   }
@@ -87,7 +88,7 @@ export async function showTurntable(host, model, { colors } = {}) {
     if (((next % frames) + frames) % frames !== frame) draw(next);
   };
   canvas.onlostpointercapture = () => { drag = null; };
-  if (colors) setColors(colors);
-  else draw(0);
-  return { setColors, dispose() { canvas.remove(); label.remove(); } };
+  if (colors && !design) setColors(colors);
+  else draw(frame);
+  return { setColors, getPose: () => ({ frame }), dispose() { canvas.remove(); label.remove(); } };
 }

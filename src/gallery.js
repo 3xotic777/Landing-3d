@@ -1,7 +1,8 @@
 import { catalog, el, icon, imageUrl } from './shared.js';
-import { hexColors, mountFilaments, orderLink, white } from './filaments.js';
+import { designFor, hexColors, mountFilaments, orderLink, white } from './filaments.js';
 import { filamentSheet } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
+import { photoDesign } from './photo-design.js';
 
 // Each studio portrait belongs to a specific model and its original cover.
 // Edited covers and new collections use the images chosen in the panel.
@@ -77,9 +78,11 @@ export function mountGallery(openDetail) {
   let finish = white();
   let photoIndex = 0;
   const paintControls = mountFilaments($('filaments'), (next) => {
+    const changeView = next.design?.key !== finish.design?.key;
     finish = next;
     finishByPiece.set(results[selection].id, next);
-    display.setColors(hexColors(next));
+    if (changeView) showViewer(results[selection], display.getPose());
+    else display.setColors(hexColors(next));
     $('figure-order').href = orderLink(results[selection].title, next);
   });
 
@@ -97,10 +100,31 @@ export function mountGallery(openDetail) {
     $('retry-figure').hidden = !failed;
   }
 
-  async function showViewer(piece) {
+  async function showViewer(piece, pose) {
     display.close();
     $('retry-figure').hidden = true;
-    if (!piece.model) { showPhoto(piece); return; }
+    if (!piece.model) {
+      if (finish.design?.photo) {
+        stageView.hidden = true;
+        stagePhoto.hidden = false;
+        stagePhoto.disabled = true;
+        const requested = finish.design;
+        picture.src = imageUrl(piece.images[0]);
+        try {
+          const preview = await photoDesign(requested);
+          if (finish.design !== requested || results[selection] !== piece) return;
+          picture.src = preview;
+        } catch {
+          if (finish.design === requested && results[selection] === piece) showPhoto(piece);
+          return;
+        }
+        picture.alt = piece.title + ', acabado ' + finish.design.name;
+        $('stage-category').textContent = 'Vista del diseño';
+        $('figure-hint').textContent = '';
+        $('figure-note').textContent = 'Simulación sobre la foto de la pieza. Consulta las fotos originales en la ficha.';
+      } else showPhoto(piece);
+      return;
+    }
     const portrait = portraitOf(piece);
     picture.src = portrait ? portraitUrl(portrait) : imageUrl(piece.images[0]);
     picture.alt = piece.title;
@@ -109,10 +133,12 @@ export function mountGallery(openDetail) {
     stageView.hidden = false;
     stageView.classList.add('loading-model');
     $('figure-hint').textContent = '';
-    $('figure-note').textContent = 'Vista aproximada del filamento y sus capas de color.';
+    $('figure-note').textContent = finish.design
+      ? 'Simulación del acabado. El tono puede variar con el filamento.'
+      : 'Vista aproximada del filamento y sus capas de color.';
     $('stage-category').textContent = 'Cargando la figura…';
     try {
-      if (!(await display.open(stageView, piece.model, { colors: hexColors(finish) }))) return;
+      if (!(await display.open(stageView, piece.model, { colors: hexColors(finish), design: finish.design, pose }))) return;
       stagePhoto.hidden = true;
       stageView.classList.remove('loading-model');
       $('stage-category').textContent = piece.model.startsWith('despiece/') ? 'Despiece · 360°' : 'Vista 360°';
@@ -127,7 +153,7 @@ export function mountGallery(openDetail) {
     const piece = results[index];
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) || white();
-    paintControls(finish);
+    paintControls(finish, designFor(piece));
     $('figure-order').href = orderLink(piece.title, finish);
     $('feature-title').textContent = piece.title;
     $('feature-description').textContent = piece.description;
@@ -161,6 +187,7 @@ export function mountGallery(openDetail) {
   $('piece-next').onclick = () => step(1);
   function stepPhoto(direction) {
     const piece = results[selection];
+    if (finish.design?.photo || stagePhoto.disabled) return;
     photoIndex = (photoIndex + direction + piece.images.length) % piece.images.length;
     showPhoto(piece, Boolean(piece.model));
   }
@@ -187,7 +214,7 @@ export function mountGallery(openDetail) {
   };
   function render() {
     const query = normalize(search.value.trim());
-    const scope = location.hash.slice('#catalogo/'.length);
+    const [scope, designKey] = location.hash.slice('#catalogo/'.length).split('/');
     section =
       location.hash.startsWith('#catalogo/') &&
       sections.find((s) => s.id === scope);
@@ -265,7 +292,14 @@ export function mountGallery(openDetail) {
     });
     strip.replaceChildren(...thumbs);
     strip.scrollTo(0, 0);
-    showPiece(0);
+    const requested = section && !query && designKey
+      ? results.findIndex((piece) => designFor(piece)?.key === designKey)
+      : -1;
+    if (requested >= 0) {
+      const piece = results[requested];
+      finishByPiece.set(piece.id, { ...white(), design: designFor(piece) });
+      showPiece(requested, true);
+    } else showPiece(0);
   }
 
   function focusHeading() {

@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadPiece, lights } from './models.js';
 import { isStoredModel } from './glb.js';
+import { loadDesignMap, paintMaterial } from './design-material.js';
 
-export async function showModel(host, id, { still = false, colors } = {}) {
+export async function showModel(host, id, { still = false, colors, design, pose } = {}) {
   const scene = new THREE.Scene();
   const backdrop = colors ? '#dcd7ca' : '#c7c1b5';
   scene.background = new THREE.Color(backdrop);
@@ -18,11 +19,16 @@ export async function showModel(host, id, { still = false, colors } = {}) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.03;
   const camera = new THREE.PerspectiveCamera(31, 1, 0.1, 60);
-  let obj;
+  let obj, inkMap, surface;
   try {
+    if (design?.projection) inkMap = await loadDesignMap(design, 'map');
+    if (design?.surface) surface = await loadDesignMap(design, 'surface');
     obj = await loadPiece(id);
   } catch (err) {
+    inkMap?.dispose();
+    surface?.dispose();
     renderer.dispose();
+    renderer.forceContextLoss();
     throw err;
   }
   scene.add(obj);
@@ -42,7 +48,13 @@ export async function showModel(host, id, { still = false, colors } = {}) {
   const count = { value: 1 };
   if (colors) {
     const filament = new THREE.MeshStandardMaterial({ roughness: 0.68, side: THREE.DoubleSide });
+    filament.customProgramCacheKey = () => surface ? 'sculpted-artwork' : inkMap ? 'piece-artwork' : 'filament-layers';
     filament.onBeforeCompile = (shader) => {
+      if (inkMap) {
+        shader.uniforms.inks = inks;
+        paintMaterial(shader, design.projection, inkMap, surface);
+        return;
+      }
       Object.assign(shader.uniforms, { inks, inkCount: count, inkBase: { value: box.min.y },
         inkHeight: { value: Math.max(size.y, 0.0001) } });
       shader.vertexShader = 'varying float printY;\n' + shader.vertexShader.replace(
@@ -61,6 +73,7 @@ export async function showModel(host, id, { still = false, colors } = {}) {
     const shadedFilament = filament.clone();
     shadedFilament.vertexColors = true;
     shadedFilament.onBeforeCompile = filament.onBeforeCompile;
+    shadedFilament.customProgramCacheKey = filament.customProgramCacheKey;
     const old = new Set();
     obj.traverse((mesh) => {
       if (mesh.isMesh) {
@@ -81,6 +94,7 @@ export async function showModel(host, id, { still = false, colors } = {}) {
     distance * 0.92,
   );
   camera.lookAt(target);
+  if (pose?.camera) camera.position.fromArray(pose.camera);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target);
   controls.enablePan = false;
@@ -179,12 +193,15 @@ export async function showModel(host, id, { still = false, colors } = {}) {
   resize();
   return {
     renderer,
+    getPose: () => ({ camera: camera.position.toArray() }),
     setColors,
     dispose() {
       cancelAnimationFrame(frameId);
       preference.removeEventListener('change', motion);
       ro.disconnect();
       controls.dispose();
+      inkMap?.dispose();
+      surface?.dispose();
       scene.traverse((o) => {
         o.geometry?.dispose();
         for (const material of [o.material].flat().filter(Boolean)) {

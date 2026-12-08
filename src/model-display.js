@@ -12,6 +12,7 @@ export function createModelDisplay() {
   }
   return {
     close,
+    getPose: () => viewer?.getPose?.(),
     get active() {
       return Boolean(mount);
     },
@@ -37,7 +38,7 @@ export function createModelDisplay() {
         } catch (error) {
           if (mount !== host) return false;
           if (isTurntable(id) || !colors || !filamentSheet(id)) throw error;
-          loaded = await showTurntable(host, id, { colors });
+          loaded = await showTurntable(host, id, { ...options, colors });
         }
         if (mount !== host) {
           loaded.dispose();

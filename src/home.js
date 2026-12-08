@@ -5,6 +5,7 @@ import './figure-studio.css';
 import { createModelDisplay } from './model-display.js';
 import { viewLabel } from './turntable.js';
 import { hexColors, orderLink } from './filaments.js';
+import { photoDesign } from './photo-design.js';
 icons();
 const $ = (id) => document.getElementById(id);
 document.querySelectorAll('[data-wa]').forEach((a) => (a.href = whatsapp));
@@ -30,6 +31,11 @@ const display = createModelDisplay();
 const dialog = $('piece-dialog');
 function showPhoto(path) {
   display.close();
+  const painted = $('detail-design');
+  if (painted) {
+    painted.textContent = 'Ver diseño';
+    painted.setAttribute('aria-pressed', 'false');
+  }
   const img = el('img');
   img.src = imageUrl(path);
   img.alt = current.title;
@@ -54,7 +60,7 @@ async function rotateModel(button) {
   button.disabled = true;
   button.textContent = 'Cargando modelo…';
   try {
-    if (!(await display.open($('detail-picture'), current.model, { colors: hexColors(currentFinish) }))) return;
+    if (!(await display.open($('detail-picture'), current.model, { colors: hexColors(currentFinish), design: currentFinish.design }))) return;
     button.disabled = false;
     button.textContent = 'Volver a la foto';
     button.setAttribute('aria-pressed', 'true');
@@ -106,6 +112,34 @@ function detail(piece, category, finish) {
     });
   showPhoto(piece.images[0]);
   dialog.showModal();
+  if (finish.design && piece.model) rotateModel($('rotate'));
+  if (finish.design?.photo) {
+    const btn = el('button', 'soft', 'Ver diseño');
+    btn.id = 'detail-design';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.onclick = async () => {
+      if (btn.getAttribute('aria-pressed') === 'true') {
+        showPhoto(piece.images[0]);
+        return;
+      }
+      const image = el('img');
+      btn.setAttribute('aria-pressed', 'true');
+      try {
+        image.src = await photoDesign(finish.design);
+      } catch {
+        btn.textContent = 'Reintentar diseño';
+        btn.setAttribute('aria-pressed', 'false');
+        return;
+      }
+      if (current !== piece || !dialog.open || btn.getAttribute('aria-pressed') !== 'true') return;
+      image.alt = piece.title + ', ' + finish.design.name;
+      $('detail-picture').replaceChildren(image);
+      btn.textContent = 'Volver a la foto';
+      $('detail-thumbs').querySelectorAll('button').forEach((item) => item.setAttribute('aria-pressed', 'false'));
+    };
+    $('detail-tools').append(btn);
+    btn.click();
+  }
   document.body.classList.add('modal-open');
   $('detail-close').focus();
 }
