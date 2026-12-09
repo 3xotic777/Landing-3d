@@ -179,24 +179,24 @@
   "bruja-del-sombrero": {
     "inks": [
       [
-        "Berenjena",
-        "#7327BE",
-        "Sombrero y vestido"
+        "Amatista profunda",
+        "#50316A",
+        "Sombrero, corpiño, botas y peana"
       ],
       [
         "Marfil cálido",
-        "#FFE1BD",
-        "Rostro y brazos"
+        "#FFD8B2",
+        "Rostro, manos y piel"
       ],
       [
-        "Cobre",
-        "#EB9B30",
-        "Bastón, hebillas y trenza"
+        "Cobre miel",
+        "#DB9652",
+        "Cabello, escoba y herrajes"
       ],
       [
-        "Tinta",
-        "#161323",
-        "Botas y peana"
+        "Verde petróleo",
+        "#137D80",
+        "Traje, cintas y piedra del anillo"
       ]
     ],
     "name": "Bruja del brezo",
@@ -252,32 +252,6 @@
       ]
     ],
     "name": "Frecuencia ósea"
-  },
-  "corazones": {
-    "inks": [
-      [
-        "Marfil",
-        "#FFF4E4",
-        "Cuenco y relieves"
-      ],
-      [
-        "Frambuesa",
-        "#D91D58",
-        "Corazones centrales"
-      ],
-      [
-        "Rosa",
-        "#FF81A5",
-        "Corazones laterales"
-      ],
-      [
-        "Oro suave",
-        "#E9AD44",
-        "Filete superior"
-      ]
-    ],
-    "name": "Corazones de frambuesa",
-    "photo": true
   },
   "cuenco": {
     "inks": [
@@ -869,52 +843,47 @@
   "incienso-viajero": {
     "inks": [
       [
-        "Azul pizarra",
-        "#2E6488",
-        "Paisaje y bandeja"
+        "Azul noche",
+        "#284153",
+        "Bandeja, terreno, ojos y junta de la cabina"
       ],
       [
-        "Cobre",
-        "#E58A48",
-        "Platillo"
+        "Plata lunar",
+        "#C5D6D3",
+        "Casco del platillo y borde de la bandeja"
       ],
       [
-        "Salvia",
-        "#78C584",
-        "Viajero"
+        "Jade",
+        "#91D4B0",
+        "Piel, manos y pies del viajero"
       ],
       [
-        "Marfil",
-        "#FFF0C6",
-        "Cúpula y estrellas"
+        "Ámbar",
+        "#EDA159",
+        "Cúpula del platillo"
       ]
     ],
-    "name": "Órbita de cobre"
+    "name": "Aterrizaje lunar"
   },
   "joyero-gotico": {
     "inks": [
       [
-        "Piedra lunar",
-        "#CFCAC2",
-        "Cantería"
+        "Obsidiana",
+        "#463F47",
+        "Arco, columnas y acantos del pedestal"
       ],
       [
-        "Verde pátina",
-        "#259787",
-        "Cuenco esmaltado"
+        "Latón champán",
+        "#B69A70",
+        "Follaje superior, molduras y flor de lis"
       ],
       [
-        "Latón",
-        "#EAB449",
-        "Capiteles, remate y borde"
-      ],
-      [
-        "Basalto",
-        "#383346",
-        "Zócalo"
+        "Vino granate",
+        "#732D45",
+        "Cuenco acanalado"
       ]
     ],
-    "name": "Jardín de la catedral"
+    "name": "Vísperas de granate"
   },
   "joyero-sardinas": {
     "inks": [
@@ -1223,27 +1192,22 @@
   "organizador-joyas": {
     "inks": [
       [
-        "Verde petróleo",
-        "#146F6C",
-        "Cuerpo"
+        "Ónix",
+        "#414340",
+        "Bastidor, pie y separadores"
       ],
       [
-        "Latón",
-        "#F1B63A",
-        "Marco y listones"
+        "Champán",
+        "#B59B70",
+        "Ojales, filetes y ranura"
       ],
       [
-        "Marfil",
-        "#FFF0D6",
-        "Listón central"
-      ],
-      [
-        "Granate",
-        "#A03160",
-        "Interior"
+        "Verde mineral",
+        "#477565",
+        "Revestimiento de los compartimentos"
       ]
     ],
-    "name": "Vitrina art déco"
+    "name": "Vitrina de ónix"
   },
   "oso-polar": {
     "inks": [

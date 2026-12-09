@@ -1,5 +1,5 @@
 import { catalog, el, icon, imageUrl } from './shared.js';
-import { designFor, hexColors, mountFilaments, orderLink, white } from './filaments.js';
+import { designFor, hexColors, mountFilaments, orderLink, pieceKey, white } from './filaments.js';
 import { filamentSheet } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
@@ -151,9 +151,10 @@ export function mountGallery(openDetail) {
   function showPiece(index, reveal = false) {
     selection = index;
     const piece = results[index];
+    const design = designFor(piece);
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) || white();
-    paintControls(finish, designFor(piece));
+    paintControls(finish, design);
     $('figure-order').href = orderLink(piece.title, finish);
     $('feature-title').textContent = piece.title;
     $('feature-description').textContent = piece.description;
@@ -165,7 +166,7 @@ export function mountGallery(openDetail) {
       button.title = neighbor.title;
       const sheet = filamentSheet(neighbor.model);
       const preview = button.querySelector('img');
-      preview.hidden = !sheet || results.length < 3;
+      preview.hidden = !sheet || results.length < 3 || (!piece.model && !design);
       if (!preview.hidden) preview.src = '/filamentos/vistas/' + sheet + '.webp';
     }
     Array.from(strip.children).forEach((button, i) =>
@@ -214,7 +215,7 @@ export function mountGallery(openDetail) {
   };
   function render() {
     const query = normalize(search.value.trim());
-    const [scope, designKey] = location.hash.slice('#catalogo/'.length).split('/');
+    const [scope, requestedKey] = location.hash.slice('#catalogo/'.length).split('/');
     section =
       location.hash.startsWith('#catalogo/') &&
       sections.find((s) => s.id === scope);
@@ -292,12 +293,13 @@ export function mountGallery(openDetail) {
     });
     strip.replaceChildren(...thumbs);
     strip.scrollTo(0, 0);
-    const requested = section && !query && designKey
-      ? results.findIndex((piece) => designFor(piece)?.key === designKey)
+    const requested = section && !query && requestedKey
+      ? results.findIndex((piece) => pieceKey(piece) === requestedKey)
       : -1;
     if (requested >= 0) {
       const piece = results[requested];
-      finishByPiece.set(piece.id, { ...white(), design: designFor(piece) });
+      const design = designFor(piece);
+      if (design) finishByPiece.set(piece.id, { ...white(), design });
       showPiece(requested, true);
     } else showPiece(0);
   }

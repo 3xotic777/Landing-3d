@@ -10,8 +10,11 @@ const combinations = [
   ['Marea', [3, 2]], ['Atardecer', [4, 5, 6]], ['Aurora', [1, 3, 2, 0]],
 ];
 export const white = () => ({ mix: false, slots: [0] });
+export function pieceKey(piece) {
+  return piece.model ? piece.model.split('/').pop() : piece.images[0]?.match(/^\/media\/([a-z-]+)\.webp$/)?.[1];
+}
 export function designFor(piece) {
-  const key = piece.model ? piece.model.split('/').pop() : piece.images[0]?.match(/^\/media\/([a-z-]+)\.webp$/)?.[1];
+  const key = pieceKey(piece);
   const design = Object.hasOwn(finishes, key) && finishes[key];
   return design ? { ...design, key } : null;
 }
