@@ -80,22 +80,22 @@
       [
         "Esmeralda",
         "#16865A",
-        "Capa y jubón"
+        "Capucha, capa y túnica"
       ],
       [
         "Marfil cálido",
         "#FFDCB4",
-        "Rostro, manos, mangas, calzas y cuerda"
+        "Piel, mangas y calzas"
       ],
       [
         "Cuero cobrizo",
         "#81472F",
-        "Arco, carcaj, brazales y botas"
+        "Hombreras, brazales, guantes, botas, carcaj y arco"
       ],
       [
         "Oro",
         "#F3AF36",
-        "Trenzas, hombreras, plumas y bordados"
+        "Trenzas, grabados, cuerda y plumas de las flechas"
       ]
     ],
     "name": "Arquera del bosque"
@@ -650,7 +650,7 @@
       [
         "Marfil cálido",
         "#FFDCB9",
-        "Cara y manos"
+        "Rostro, orejas y manos"
       ],
       [
         "Azul petróleo",
