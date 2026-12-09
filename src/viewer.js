@@ -38,6 +38,18 @@ export async function showModel(host, id, { still = false, colors, design, pose 
   }
   scene.add(obj);
   lights(scene);
+  if (painting) {
+    // View the filament swatches under neutral light, with soft fill in the recesses.
+    for (const light of scene.children.filter((child) => child.isLight)) {
+      light.color.set(0xffffff);
+      if (light.isHemisphereLight) {
+        light.groundColor.set(0xffffff);
+        light.intensity = 1.5;
+      } else if (light.isDirectionalLight) {
+        light.intensity *= 0.72;
+      }
+    }
+  }
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(100, 100),
     new THREE.MeshStandardMaterial({ color: colors ? '#d4cfc3' : '#b6b0a4', roughness: 1 }),
@@ -53,7 +65,12 @@ export async function showModel(host, id, { still = false, colors, design, pose 
   const count = { value: 1 };
   if (colors) {
     const filament = new THREE.MeshStandardMaterial({ roughness: 0.68, side: THREE.DoubleSide });
-    if (painting) filament.map = painting.texture;
+    if (painting) {
+      filament.map = painting.texture;
+      filament.roughness = 0.9;
+      filament.toneMapped = false;
+      filament.fog = false;
+    }
     filament.customProgramCacheKey = () => painting ? 'painted-triangles' : 'filament-layers';
     filament.onBeforeCompile = (shader) => {
       if (painting) return samplePainting(shader, painting.texture);
@@ -73,7 +90,8 @@ export async function showModel(host, id, { still = false, colors, design, pose 
           diffuseColor.rgb *= inks[int(band)];`);
     };
     const shadedFilament = filament.clone();
-    shadedFilament.vertexColors = true;
+    // Imported meshes carry the lighting baked into their original neutral finish.
+    shadedFilament.vertexColors = !painting;
     shadedFilament.onBeforeCompile = filament.onBeforeCompile;
     shadedFilament.customProgramCacheKey = filament.customProgramCacheKey;
     const old = new Set();

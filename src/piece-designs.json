@@ -3,22 +3,22 @@
     "inks": [
       [
         "Cacao",
-        "#865D49",
+        "#88472A",
         "Tronco y ramas"
       ],
       [
         "Marfil",
-        "#EFDFBF",
+        "#FFF2D4",
         "Bandeja"
       ],
       [
         "Rosa té",
-        "#D78E9B",
+        "#F26093",
         "Flores"
       ],
       [
         "Oro",
-        "#E7B968",
+        "#FFBA19",
         "Centros y borde"
       ]
     ],
@@ -28,22 +28,22 @@
     "inks": [
       [
         "Nogal",
-        "#885C47",
+        "#7A432D",
         "Tronco y peana"
       ],
       [
         "Ámbar",
-        "#DEAA66",
+        "#FFB445",
         "Gato"
       ],
       [
         "Salvia",
-        "#749B88",
+        "#49B997",
         "Cuenco y brotes"
       ],
       [
         "Grafito",
-        "#343A40",
+        "#232530",
         "Mirada y bigotes"
       ]
     ],
@@ -53,22 +53,22 @@
     "inks": [
       [
         "Marfil",
-        "#E8DDC5",
+        "#FFF5DD",
         "Tronco y pedestal"
       ],
       [
         "Salvia",
-        "#8FA790",
+        "#6FBE83",
         "Macetas de la izquierda"
       ],
       [
         "Terracota",
-        "#BC8066",
+        "#E96F3F",
         "Macetas de la derecha"
       ],
       [
         "Miel",
-        "#C7A066",
+        "#EFA332",
         "Platos"
       ]
     ],
@@ -78,24 +78,24 @@
   "arquera-elfa": {
     "inks": [
       [
-        "Verde bosque",
-        "#506F57",
-        "Capa y capucha"
+        "Esmeralda",
+        "#16865A",
+        "Capa y jubón"
       ],
       [
         "Marfil cálido",
-        "#EBC9A7",
-        "Rostro y manos"
+        "#FFDCB4",
+        "Rostro, manos, mangas, calzas y cuerda"
       ],
       [
-        "Cuero",
-        "#966547",
-        "Arco, coraza y botas"
+        "Cuero cobrizo",
+        "#81472F",
+        "Arco, carcaj, brazales y botas"
       ],
       [
         "Oro",
-        "#D9AD63",
-        "Trenzas y herrajes"
+        "#F3AF36",
+        "Trenzas, hombreras, plumas y bordados"
       ]
     ],
     "name": "Arquera del bosque"
@@ -104,22 +104,22 @@
     "inks": [
       [
         "Crema",
-        "#F0DDBE",
+        "#FFEBCD",
         "Pelaje y bandeja"
       ],
       [
         "Miel",
-        "#C78652",
+        "#E9953C",
         "Manchas cálidas"
       ],
       [
         "Carbón",
-        "#434244",
+        "#241F27",
         "Manchas y bigotes"
       ],
       [
         "Rosa té",
-        "#D68C99",
+        "#FB8A9D",
         "Orejas y nariz"
       ]
     ],
@@ -129,22 +129,22 @@
     "inks": [
       [
         "Porcelana",
-        "#F2E9D5",
+        "#FFF5DF",
         "Bandeja"
       ],
       [
         "Negro tinta",
-        "#37383D",
+        "#15151D",
         "Orejas y manchas"
       ],
       [
         "Bambú",
-        "#638B75",
+        "#39AF70",
         "Hojas"
       ],
       [
         "Miel",
-        "#D5AA6D",
+        "#F4AA27",
         "Tallitos"
       ]
     ],
@@ -154,23 +154,23 @@
     "inks": [
       [
         "Oro",
-        "#D3AD64",
+        "#FBC02D",
         "Bordes, balón y laureles"
       ],
       [
         "Azul",
-        "#3F6382",
+        "#154ABE",
         "Escudo y pedestal"
       ],
       [
         "Granate",
-        "#A54D60",
+        "#A9093E",
         "Cruz y franjas"
       ],
       [
         "Marfil",
-        "#EDE3CF",
-        "Cuartel de la cruz"
+        "#FFF4DE",
+        "Cuartel de la cruz y nombre"
       ]
     ],
     "name": "Azulgrana",
@@ -180,22 +180,22 @@
     "inks": [
       [
         "Berenjena",
-        "#674578",
+        "#7327BE",
         "Sombrero y vestido"
       ],
       [
         "Marfil cálido",
-        "#F2D4B2",
+        "#FFE1BD",
         "Rostro y brazos"
       ],
       [
         "Cobre",
-        "#BE874B",
+        "#EB9B30",
         "Bastón, hebillas y trenza"
       ],
       [
         "Tinta",
-        "#303340",
+        "#161323",
         "Botas y peana"
       ]
     ],
@@ -206,22 +206,22 @@
     "inks": [
       [
         "Marfil",
-        "#F1DEC7",
+        "#FFEBD2",
         "Hueso"
       ],
       [
         "Azul cobalto",
-        "#365584",
+        "#1759C8",
         "Ornamentos"
       ],
       [
         "Terracota",
-        "#C46B5B",
+        "#ED644C",
         "Pétalos"
       ],
       [
         "Tinta",
-        "#393441",
+        "#241B34",
         "Cavidades"
       ]
     ],
@@ -232,22 +232,22 @@
     "inks": [
       [
         "Marfil",
-        "#E9DCC5",
+        "#FFF0D5",
         "Cráneo y dientes"
       ],
       [
         "Grafito",
-        "#333A44",
+        "#191F2A",
         "Audífonos y cavidades"
       ],
       [
         "Turquesa",
-        "#46A8A3",
+        "#08CEC0",
         "Aros y diadema"
       ],
       [
         "Cobre",
-        "#B57855",
+        "#E38C40",
         "Emblemas de los auriculares"
       ]
     ],
@@ -257,22 +257,22 @@
     "inks": [
       [
         "Marfil",
-        "#EEE5D8",
+        "#FFF4E4",
         "Cuenco y relieves"
       ],
       [
         "Frambuesa",
-        "#AE5368",
+        "#D91D58",
         "Corazones centrales"
       ],
       [
         "Rosa",
-        "#D69BA4",
+        "#FF81A5",
         "Corazones laterales"
       ],
       [
         "Oro suave",
-        "#C4A16A",
+        "#E9AD44",
         "Filete superior"
       ]
     ],
@@ -283,22 +283,22 @@
     "inks": [
       [
         "Terracota",
-        "#BC775F",
+        "#DE6741",
         "Exterior"
       ],
       [
         "Marfil",
-        "#F8E8CA",
+        "#FFF4D8",
         "Interior"
       ],
       [
         "Ocre",
-        "#DEA846",
+        "#FFAD16",
         "Borde"
       ],
       [
         "Salvia",
-        "#73988A",
+        "#43BA92",
         "Pliegues"
       ]
     ],
@@ -309,22 +309,22 @@
     "inks": [
       [
         "Canela",
-        "#CA915B",
+        "#E99445",
         "Pelaje"
       ],
       [
         "Crema",
-        "#F1DFC1",
+        "#FFF0D2",
         "Hocico y huella interior"
       ],
       [
         "Chocolate",
-        "#57443D",
+        "#533024",
         "Rayas y ojos"
       ],
       [
         "Rosa té",
-        "#DA9BA0",
+        "#FF8394",
         "Nariz y orejas"
       ]
     ],
@@ -334,22 +334,22 @@
     "inks": [
       [
         "Verde jade",
-        "#508D78",
+        "#16AB78",
         "Escamas"
       ],
       [
         "Ocre dorado",
-        "#D5A951",
+        "#F6AF15",
         "Cresta y penacho de la cola"
       ],
       [
         "Marfil",
-        "#F1E6C7",
+        "#FFF3D0",
         "Dientes"
       ],
       [
         "Carbón",
-        "#3B4544",
+        "#182421",
         "Ojos"
       ]
     ],
@@ -360,22 +360,22 @@
     "inks": [
       [
         "Perla",
-        "#F0F2FF",
+        "#F6F6FF",
         "Escamas y destellos"
       ],
       [
         "Lavanda",
-        "#B6ABE8",
+        "#BA99FF",
         "Alas y cristales"
       ],
       [
         "Azul glaciar",
-        "#8493CE",
+        "#687FE6",
         "Roca e iris"
       ],
       [
         "Violeta noche",
-        "#352944",
+        "#31214D",
         "Pupilas y pestañas"
       ]
     ],
@@ -386,22 +386,22 @@
     "inks": [
       [
         "Jade marino",
-        "#4C9894",
+        "#0BAF9F",
         "Escamas"
       ],
       [
         "Coral",
-        "#E59870",
+        "#FF8750",
         "Aletas y cresta"
       ],
       [
         "Marfil",
-        "#EDE2CA",
+        "#FFF0CF",
         "Placas del vientre y brillo"
       ],
       [
         "Azul noche",
-        "#273F52",
+        "#173758",
         "Peana y ojos"
       ]
     ],
@@ -412,22 +412,22 @@
     "inks": [
       [
         "Verde abeto",
-        "#54866D",
+        "#198651",
         "Dragón"
       ],
       [
         "Rojo acebo",
-        "#BC4453",
+        "#DE243D",
         "Gorro y caja"
       ],
       [
         "Nieve",
-        "#F5EEDF",
+        "#FFF7E5",
         "Pompón, pelo y cinta"
       ],
       [
         "Carbón",
-        "#30313B",
+        "#191622",
         "Ojos y nariz"
       ]
     ],
@@ -438,22 +438,22 @@
     "inks": [
       [
         "Verde jade",
-        "#58A28C",
+        "#16B88A",
         "Escamas"
       ],
       [
         "Porcelana",
-        "#F4E7CD",
+        "#FFF1CF",
         "Cascarón y brillo"
       ],
       [
         "Ámbar",
-        "#E8A34F",
+        "#FFAD24",
         "Alas y ojos"
       ],
       [
         "Petróleo",
-        "#25454E",
+        "#093C51",
         "Pupilas y vetas"
       ]
     ],
@@ -464,22 +464,22 @@
     "inks": [
       [
         "Marfil",
-        "#F3E7CC",
+        "#FFF0D4",
         "Luna y nubes"
       ],
       [
         "Azul noche",
-        "#485B89",
+        "#3349A3",
         "Cuerpo del dragón"
       ],
       [
         "Lavanda",
-        "#B5A0D2",
+        "#B487F0",
         "Alas"
       ],
       [
         "Oro pálido",
-        "#E4B764",
+        "#FFBE35",
         "Cuernos"
       ]
     ],
@@ -489,22 +489,22 @@
     "inks": [
       [
         "Carbón",
-        "#34323B",
+        "#23212B",
         "Escamas y pupilas"
       ],
       [
         "Cobre",
-        "#B77A49",
+        "#D27A36",
         "Membranas y vientre"
       ],
       [
         "Ámbar",
-        "#F5B53D",
+        "#FFC223",
         "Iris y cresta"
       ],
       [
         "Hueso",
-        "#F2D9AF",
+        "#FFE3B2",
         "Cuerno, garras y reflejos"
       ]
     ],
@@ -515,22 +515,22 @@
     "inks": [
       [
         "Rojo granada",
-        "#AD4251",
+        "#CE193A",
         "Cubierta con copos en relieve"
       ],
       [
         "Oro",
-        "#E7BC68",
+        "#FFC53F",
         "Casquillo y aro"
       ],
       [
         "Verde pino",
-        "#497A60",
+        "#19834B",
         "Árbol interior"
       ],
       [
         "Nieve",
-        "#FAF0DF",
+        "#FFF6E4",
         "Escena interior"
       ]
     ],
@@ -541,22 +541,22 @@
     "inks": [
       [
         "Arenisca",
-        "#D4B07C",
+        "#E8BC79",
         "Cuerpo"
       ],
       [
         "Azul lapislázuli",
-        "#34577A",
+        "#174B9D",
         "Pedestal"
       ],
       [
         "Oro",
-        "#E3AD4F",
+        "#F8B722",
         "Pico y filete del pedestal"
       ],
       [
         "Ébano",
-        "#403B3B",
+        "#211B1D",
         "Ojos"
       ]
     ],
@@ -566,24 +566,24 @@
   "espantapajaros-arlequin": {
     "inks": [
       [
-        "Mostaza",
-        "#DDA04E",
-        "Paja y botones"
+        "Amarillo dorado",
+        "#FFBD09",
+        "Pechera, botones, cascabeles, rombos y paja"
       ],
       [
-        "Ciruela",
-        "#78526F",
-        "Sombrero y chaqueta"
+        "Morado intenso",
+        "#7224E8",
+        "Gorro, abrigo y pantalón"
       ],
       [
-        "Marfil",
-        "#F4DCAC",
-        "Cara y cascabeles"
+        "Crema cálido",
+        "#FFE0A3",
+        "Rostro, cuello y puños"
       ],
       [
-        "Tinta",
-        "#3A3741",
-        "Ojos y botas"
+        "Negro profundo",
+        "#170F22",
+        "Botas, cinturón y espirales"
       ]
     ],
     "name": "Arlequín de la cosecha"
@@ -592,22 +592,22 @@
     "inks": [
       [
         "Pino",
-        "#386D5A",
+        "#148050",
         "Fondo de la placa"
       ],
       [
         "Marfil",
-        "#F9EDDB",
+        "#FFF2DC",
         "Letras y copos"
       ],
       [
         "Rojo",
-        "#BC4652",
+        "#DF273E",
         "Gorro"
       ],
       [
         "Oro",
-        "#EBC674",
+        "#FFC43E",
         "Marco y anillas"
       ]
     ],
@@ -617,49 +617,49 @@
   "figura-anime": {
     "inks": [
       [
-        "Azul medianoche",
-        "#32435A",
-        "Traje, mangas, botas y pupilas"
+        "Blanco perla",
+        "#FFFCFF",
+        "Cabello, traje, botas y estrellas"
       ],
       [
-        "Marfil cálido",
-        "#F4DCC5",
-        "Rostro y manos"
+        "Melocotón",
+        "#FFD9C4",
+        "Rostro, manos y muslos"
       ],
       [
-        "Cereza",
-        "#AB506C",
-        "Cabello y capa"
+        "Azul noche",
+        "#2B396C",
+        "Capa, bufanda, broche, ojos y peana"
       ],
       [
-        "Oro viejo",
-        "#E8B653",
-        "Halo y peana"
+        "Oro rosa",
+        "#ED9B87",
+        "Halo, puños y adornos"
       ]
     ],
-    "name": "Guardiana del eclipse",
+    "name": "Paimon estelar",
     "paintedMesh": true
   },
   "frieren": {
     "inks": [
       [
         "Plata",
-        "#E5E1D8",
+        "#F1EFF3",
         "Cabello y capa"
       ],
       [
         "Marfil cálido",
-        "#F1CBAA",
+        "#FFDCB9",
         "Cara y manos"
       ],
       [
         "Azul petróleo",
-        "#394D60",
+        "#174A68",
         "Cofre, botas y pupilas"
       ],
       [
         "Oro",
-        "#D4A658",
+        "#FFBF2F",
         "Bastón y bordados"
       ]
     ],
@@ -669,22 +669,22 @@
     "inks": [
       [
         "Perla",
-        "#F4F1EE",
+        "#FCFAF6",
         "Cuerpo y cresta"
       ],
       [
         "Lavanda",
-        "#B6A4D7",
+        "#BE9AF7",
         "Alas"
       ],
       [
         "Azul iris",
-        "#7385BF",
+        "#5676D8",
         "Iris"
       ],
       [
         "Índigo",
-        "#363A56",
+        "#282453",
         "Pupilas"
       ]
     ],
@@ -694,22 +694,22 @@
     "inks": [
       [
         "Canela",
-        "#AF744D",
+        "#CC824D",
         "Galleta y cachorro"
       ],
       [
         "Rojo cereza",
-        "#B6494E",
+        "#DB2E42",
         "Gorro y bufanda"
       ],
       [
         "Glaseado",
-        "#FFF0DA",
+        "#FFF5E0",
         "Ribetes y nieve"
       ],
       [
         "Chocolate",
-        "#503D37",
+        "#4E2B24",
         "Ojos y nariz del cachorro"
       ]
     ],
@@ -720,22 +720,22 @@
     "inks": [
       [
         "Caramelo",
-        "#B97F50",
+        "#D58A43",
         "Manto"
       ],
       [
         "Vainilla",
-        "#EFDABD",
+        "#FFE9C6",
         "Patas y hocico"
       ],
       [
         "Chocolate",
-        "#52423C",
+        "#4D3028",
         "Manchas y bigotes"
       ],
       [
         "Rosa",
-        "#CB8793",
+        "#FF859E",
         "Nariz y oreja"
       ]
     ],
@@ -744,24 +744,24 @@
   "gato-mago": {
     "inks": [
       [
-        "Uva",
-        "#6D547C",
-        "Capa y capucha"
+        "Violeta",
+        "#7224DB",
+        "Capucha y túnica"
       ],
       [
-        "Canela",
-        "#C89B6B",
-        "Pelaje"
+        "Crema cálido",
+        "#FFDDB0",
+        "Pelaje y páginas del libro"
       ],
       [
         "Oro",
-        "#E4B55E",
-        "Orbe y broche"
+        "#FFC328",
+        "Iris, orbe, puños y hebilla"
       ],
       [
-        "Pizarra",
-        "#43505F",
-        "Libro, base y pupilas"
+        "Tinta profunda",
+        "#191526",
+        "Pupilas, bastón, encuadernación, cinturón y peana"
       ]
     ],
     "name": "Hechicero del ámbar"
@@ -769,24 +769,24 @@
   "gato-personaje": {
     "inks": [
       [
-        "Amarillo lluvia",
-        "#E5B14E",
-        "Impermeable"
+        "Amarillo sol",
+        "#FFBF13",
+        "Impermeable y ámbar de los ojos"
       ],
       [
-        "Crema",
-        "#F2DEBD",
-        "Gato"
+        "Crema cálido",
+        "#FFF0D7",
+        "Pelaje y reflejos de la mirada"
       ],
       [
-        "Azul noche",
-        "#344C61",
-        "Ojos"
+        "Tinta profunda",
+        "#181B34",
+        "Pupilas, correa y pantalón"
       ],
       [
-        "Rosa",
-        "#D4999B",
-        "Nariz"
+        "Coral",
+        "#FF7869",
+        "Nariz, interior de las orejas y bolsillo"
       ]
     ],
     "name": "Paseo bajo la lluvia"
@@ -795,22 +795,22 @@
     "inks": [
       [
         "Grafito",
-        "#394149",
+        "#222A35",
         "Silueta"
       ],
       [
         "Marfil",
-        "#F3E3BE",
+        "#FFF0CC",
         "Luna y bigotes"
       ],
       [
         "Cobre",
-        "#D79863",
+        "#F19D48",
         "Aro"
       ],
       [
         "Miel",
-        "#EDC35E",
+        "#FFC528",
         "Estrellas"
       ]
     ],
@@ -820,23 +820,23 @@
     "inks": [
       [
         "Oro solar",
-        "#F5C34D",
-        "Cabello y aura"
+        "#FFCB24",
+        "Cabello, cejas, aura y cordones"
       ],
       [
         "Melocotón",
-        "#E8B78E",
-        "Piel"
+        "#FFD2AC",
+        "Rostro, torso y manos"
       ],
       [
         "Mandarina",
-        "#DE783E",
-        "Pantalón"
+        "#FF751F",
+        "Pantalón y lengua"
       ],
       [
-        "Azul noche",
-        "#394A64",
-        "Cinturón, botas y base"
+        "Azul intenso",
+        "#1544BD",
+        "Iris, muñequeras, cinturón, botas y peana"
       ]
     ],
     "name": "Despertar en Namek"
@@ -845,22 +845,22 @@
     "inks": [
       [
         "Marfil antiguo",
-        "#EDE7D7",
+        "#F7F1E5",
         "Máscara y cuernos"
       ],
       [
         "Tinta",
-        "#292B39",
+        "#171723",
         "Ojos y cuerpo"
       ],
       [
         "Azul bruma",
-        "#637389",
+        "#46638D",
         "Capa"
       ],
       [
         "Piedra",
-        "#A99C8D",
+        "#A29988",
         "Peana"
       ]
     ],
@@ -870,22 +870,22 @@
     "inks": [
       [
         "Azul pizarra",
-        "#4A6376",
+        "#2E6488",
         "Paisaje y bandeja"
       ],
       [
         "Cobre",
-        "#C5865E",
+        "#E58A48",
         "Platillo"
       ],
       [
         "Salvia",
-        "#8CAB8D",
+        "#78C584",
         "Viajero"
       ],
       [
         "Marfil",
-        "#F0E0BD",
+        "#FFF0C6",
         "Cúpula y estrellas"
       ]
     ],
@@ -895,22 +895,22 @@
     "inks": [
       [
         "Piedra lunar",
-        "#B9B5AE",
+        "#CFCAC2",
         "Cantería"
       ],
       [
         "Verde pátina",
-        "#57887E",
+        "#259787",
         "Cuenco esmaltado"
       ],
       [
         "Latón",
-        "#D3AA6F",
+        "#EAB449",
         "Capiteles, remate y borde"
       ],
       [
         "Basalto",
-        "#514F59",
+        "#383346",
         "Zócalo"
       ]
     ],
@@ -920,22 +920,22 @@
     "inks": [
       [
         "Azul océano",
-        "#39677C",
+        "#127397",
         "Caja y ojos de las sardinas"
       ],
       [
         "Coral",
-        "#D98167",
+        "#FA7757",
         "Tapa esmaltada"
       ],
       [
         "Plata",
-        "#C7C7C3",
+        "#DBDBDC",
         "Espina, anilla y bordes"
       ],
       [
         "Marfil",
-        "#E8DABC",
+        "#FFF0D3",
         "Sardinas de la tapa"
       ]
     ],
@@ -945,22 +945,22 @@
     "inks": [
       [
         "Grafito",
-        "#383A40",
+        "#1B1B23",
         "Campo del escudo"
       ],
       [
         "Marfil",
-        "#ECE8DE",
-        "Doble J y cabecera"
+        "#FFFAF2",
+        "Doble J, cabecera y nombre"
       ],
       [
         "Oro viejo",
-        "#CAAA70",
+        "#E5AE42",
         "Laurel y cinta"
       ],
       [
         "Pizarra",
-        "#666A72",
+        "#4E5667",
         "Pedestal"
       ]
     ],
@@ -971,22 +971,22 @@
     "inks": [
       [
         "Negro mora",
-        "#403547",
+        "#261C32",
         "Capucha"
       ],
       [
         "Rosa frambuesa",
-        "#DE8FA6",
+        "#FF68A3",
         "Calavera y lazos"
       ],
       [
         "Marfil",
-        "#F4EEE3",
+        "#FFF7E9",
         "Cara y cuerpo"
       ],
       [
         "Violeta",
-        "#9878BA",
+        "#A65BE4",
         "Corona"
       ]
     ],
@@ -996,22 +996,22 @@
     "inks": [
       [
         "Pino",
-        "#477A61",
+        "#168353",
         "Navidad"
       ],
       [
         "Rojo acebo",
-        "#BF4851",
+        "#E22C41",
         "Gorro"
       ],
       [
         "Marfil",
-        "#FAEEDD",
+        "#FFF5E4",
         "Ribete y pompón"
       ],
       [
         "Dorado",
-        "#E3B359",
+        "#FFBE26",
         "Feliz"
       ]
     ],
@@ -1022,22 +1022,22 @@
     "inks": [
       [
         "Terracota",
-        "#BB7C5E",
+        "#DC784A",
         "Maceta"
       ],
       [
         "Marfil",
-        "#EEDFC3",
+        "#FFF0D0",
         "Manos, pies y plato"
       ],
       [
         "Verde jade",
-        "#689987",
+        "#23AD7F",
         "Taza"
       ],
       [
         "Café",
-        "#58473D",
+        "#4C3024",
         "Espresso y sonrisa"
       ]
     ],
@@ -1047,22 +1047,22 @@
     "inks": [
       [
         "Crema",
-        "#EFDFC7",
+        "#FFF0D5",
         "Pelaje"
       ],
       [
         "Gris humo",
-        "#8D9396",
+        "#78828F",
         "Manchas"
       ],
       [
         "Rosa té",
-        "#CE9398",
+        "#FF879E",
         "Nariz y orejas"
       ],
       [
         "Tinta",
-        "#454049",
+        "#272132",
         "Ojos y bigotes"
       ]
     ],
@@ -1072,22 +1072,22 @@
     "inks": [
       [
         "Salvia",
-        "#87A493",
+        "#55B68B",
         "Cabeza y cuerpo"
       ],
       [
         "Marfil",
-        "#E9DBBE",
+        "#FFF0D0",
         "Brazos y páginas"
       ],
       [
         "Teja",
-        "#B86B53",
+        "#D95A3D",
         "Tapa del libro"
       ],
       [
         "Azul tinta",
-        "#475A65",
+        "#24485E",
         "Zapatos y lomo"
       ]
     ],
@@ -1097,22 +1097,22 @@
     "inks": [
       [
         "Castaño",
-        "#A7785E",
+        "#A96742",
         "Cabello"
       ],
       [
         "Melocotón",
-        "#E7BFA5",
+        "#F8CFAB",
         "Rostro y manos"
       ],
       [
         "Rosa silvestre",
-        "#C98593",
+        "#EB6D99",
         "Pétalos"
       ],
       [
         "Miel",
-        "#DFC17A",
+        "#FFB932",
         "Centros y vestido"
       ]
     ],
@@ -1122,22 +1122,22 @@
     "inks": [
       [
         "Jade",
-        "#79A591",
+        "#49B98C",
         "Cuerpo"
       ],
       [
         "Vainilla",
-        "#E7D6AF",
-        "Cuello y pies"
+        "#FFE9BB",
+        "Cuello y puntas de los dedos"
       ],
       [
         "Ocre",
-        "#C89756",
+        "#E6A035",
         "Motas"
       ],
       [
         "Pizarra",
-        "#46525C",
+        "#293D51",
         "Ojos y nariz"
       ]
     ],
@@ -1147,22 +1147,22 @@
     "inks": [
       [
         "Porcelana",
-        "#F0DEC7",
+        "#FFF0DA",
         "Mano"
       ],
       [
         "Verde laguna",
-        "#507D79",
+        "#118B86",
         "Bandeja"
       ],
       [
         "Latón",
-        "#C7A05F",
+        "#ECB437",
         "Aros y borde"
       ],
       [
         "Granate",
-        "#935C70",
+        "#AD315D",
         "Uñas"
       ]
     ],
@@ -1172,22 +1172,22 @@
     "inks": [
       [
         "Porcelana",
-        "#F3E4CF",
+        "#FFF3DF",
         "Bordes de la espiral"
       ],
       [
         "Jade",
-        "#6FA69A",
+        "#33B59F",
         "Primer pliegue"
       ],
       [
         "Azul laguna",
-        "#4B7783",
+        "#126B83",
         "Segundo pliegue"
       ],
       [
         "Ocre",
-        "#C7985A",
+        "#ED9D34",
         "Pie"
       ]
     ],
@@ -1198,22 +1198,22 @@
     "inks": [
       [
         "Azul profundo",
-        "#375674",
+        "#174A83",
         "Cuerpo"
       ],
       [
         "Turquesa",
-        "#53AFA2",
+        "#0CBDAA",
         "Canales de la espiral"
       ],
       [
         "Marfil",
-        "#EDE3CC",
+        "#FFF0D4",
         "Labio"
       ],
       [
         "Oro arena",
-        "#DAB477",
+        "#F9B744",
         "Nervaduras"
       ]
     ],
@@ -1224,22 +1224,22 @@
     "inks": [
       [
         "Verde petróleo",
-        "#537F7B",
+        "#146F6C",
         "Cuerpo"
       ],
       [
         "Latón",
-        "#D5AD68",
+        "#F1B63A",
         "Marco y listones"
       ],
       [
         "Marfil",
-        "#E4D7C2",
+        "#FFF0D6",
         "Listón central"
       ],
       [
         "Granate",
-        "#8A6170",
+        "#A03160",
         "Interior"
       ]
     ],
@@ -1249,12 +1249,12 @@
     "inks": [
       [
         "Nieve",
-        "#F1EFE8",
+        "#FAF9F3",
         "Pelaje y brillo de los ojos"
       ],
       [
         "Carbón",
-        "#394149",
+        "#1D2931",
         "Ojos y trufa"
       ]
     ],
@@ -1264,22 +1264,22 @@
     "inks": [
       [
         "Amarillo sol",
-        "#E9BE53",
+        "#FFD028",
         "Pelaje"
       ],
       [
         "Marfil",
-        "#ECE8DD",
+        "#FFF6E5",
         "Sanitario y reflejos"
       ],
       [
         "Carbón",
-        "#433D3D",
+        "#28202A",
         "Orejas, ojos y boca"
       ],
       [
         "Rojo baya",
-        "#C76458",
+        "#EC4039",
         "Mejillas y lengua"
       ]
     ],
@@ -1289,22 +1289,22 @@
     "inks": [
       [
         "Grafito azul",
-        "#444D59",
+        "#29384C",
         "Plumaje y alas"
       ],
       [
         "Marfil",
-        "#F2E5CE",
+        "#FFF1D4",
         "Antifaz y vientre"
       ],
       [
         "Ámbar",
-        "#D99B55",
+        "#FFB336",
         "Pico y patas"
       ],
       [
         "Tinta",
-        "#30323B",
+        "#191821",
         "Pupilas"
       ]
     ],
@@ -1314,22 +1314,22 @@
     "inks": [
       [
         "Grafito",
-        "#424751",
+        "#29303E",
         "Cabeza, alas y ojos"
       ],
       [
         "Nieve",
-        "#F0EBDF",
+        "#FFF6E7",
         "Cara, barriga y pompón"
       ],
       [
         "Escarlata",
-        "#B95354",
+        "#EB3043",
         "Gorro y bufanda"
       ],
       [
         "Mandarina",
-        "#E0A059",
+        "#FF9528",
         "Pico y patas"
       ]
     ],
@@ -1339,22 +1339,22 @@
     "inks": [
       [
         "Pino",
-        "#437C63",
+        "#1D8D59",
         "Ramas"
       ],
       [
         "Nieve",
-        "#F3EFE1",
+        "#FFF7E8",
         "Puntas"
       ],
       [
         "Oro",
-        "#E7BB64",
+        "#FFBE2A",
         "Guirnalda"
       ],
       [
         "Granada",
-        "#B84C52",
+        "#D32645",
         "Adornos"
       ]
     ],
@@ -1365,22 +1365,22 @@
     "inks": [
       [
         "Canela",
-        "#B88562",
+        "#CD8751",
         "Reno y astas"
       ],
       [
         "Pino",
-        "#538071",
+        "#25865E",
         "Abeto y hojas"
       ],
       [
         "Rojo arándano",
-        "#B05A61",
+        "#D72E49",
         "Estrella, bufanda, nariz y bayas"
       ],
       [
         "Nieve",
-        "#F0E7D5",
+        "#FFF3DF",
         "Base y portavela"
       ]
     ],
@@ -1390,22 +1390,22 @@
     "inks": [
       [
         "Azul tormenta",
-        "#455E70",
+        "#2A577D",
         "Panel"
       ],
       [
         "Verde pino",
-        "#688A7E",
+        "#379874",
         "Cordillera"
       ],
       [
         "Ocre solar",
-        "#D9AA64",
+        "#F2AE37",
         "Sol y borde"
       ],
       [
         "Arena",
-        "#DFCFB4",
+        "#EDD6A8",
         "Repisa"
       ]
     ],
@@ -1415,22 +1415,22 @@
     "inks": [
       [
         "Arcilla oscura",
-        "#95635C",
+        "#A45449",
         "Piel"
       ],
       [
         "Raíz",
-        "#684C52",
+        "#542F3C",
         "Surcos"
       ],
       [
         "Sangre seca",
-        "#B27B6B",
+        "#BE6356",
         "Tendones"
       ],
       [
         "Ceniza",
-        "#C3B8AC",
+        "#D9C7B8",
         "Ojos y base"
       ]
     ],
@@ -1440,22 +1440,22 @@
     "inks": [
       [
         "Verde hoja",
-        "#71A877",
+        "#4DCB65",
         "Cabeza, cuerpo y anillos del iris"
       ],
       [
         "Marfil",
-        "#EFEAD7",
+        "#FFF2D5",
         "Huevo, cara y ojos"
       ],
       [
         "Naranja",
-        "#D98955",
+        "#FA9040",
         "Silla y espinas"
       ],
       [
         "Carbón",
-        "#424952",
+        "#23242D",
         "Pupilas"
       ]
     ],
