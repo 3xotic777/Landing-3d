@@ -2,27 +2,27 @@
   "arbol-joyero": {
     "inks": [
       [
-        "Cacao",
-        "#88472A",
-        "Tronco y ramas"
+        "Violeta nocturno",
+        "#51458E",
+        "Tronco, ramas y exterior del plato"
       ],
       [
-        "Marfil",
-        "#FFF2D4",
-        "Bandeja"
+        "Fucsia buganvilla",
+        "#E93282",
+        "Brácteas y labio del plato"
       ],
       [
-        "Rosa té",
-        "#F26093",
-        "Flores"
+        "Coral",
+        "#FF7859",
+        "Hojas y pétalos entrelazados"
       ],
       [
-        "Oro",
-        "#FFBA19",
-        "Centros y borde"
+        "Champán",
+        "#FFE2A1",
+        "Interior del plato, tallos finos y centros florales"
       ]
     ],
-    "name": "Almendro en flor"
+    "name": "Buganvilla nocturna"
   },
   "arbol-joyero-gato": {
     "inks": [
@@ -1116,26 +1116,26 @@
     "inks": [
       [
         "Porcelana",
-        "#FFF0DA",
-        "Mano"
+        "#FFF0D1",
+        "Plato e incrustaciones"
       ],
       [
-        "Verde laguna",
-        "#118B86",
-        "Bandeja"
+        "Lapislázuli",
+        "#3549A9",
+        "Mano, esmalte del brazalete y abanicos del plato"
       ],
       [
-        "Latón",
-        "#ECB437",
-        "Aros y borde"
+        "Oro champán",
+        "#F0C46E",
+        "Brazalete, cadenas, anillos y filetes"
       ],
       [
-        "Granate",
-        "#AD315D",
-        "Uñas"
+        "Coral rojo",
+        "#ED635B",
+        "Uñas, iris y centro de la roseta"
       ]
     ],
-    "name": "Mano de orfebre"
+    "name": "Ojo de lapislázuli"
   },
   "manos-portada": {
     "inks": [

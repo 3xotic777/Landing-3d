@@ -2,13 +2,15 @@
 const columns = 6;
 const frames = 24;
 const sheetPath = /^(?:giro|despiece)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
-// Orient the faces, book cover and illustrated lid toward the visitor on entry.
+// Each offset presents the most recognizable view of the piece at zero degrees.
 const openingFrames = new Map([
   ['giro/maceta-plantosaurio', 8],
   ['giro/maceta-lectora', 19],
   ['despiece/joyero-sardinas', 21],
   ['giro/arbol-joyero-gato', 21],
   ['giro/gato-cola-alta', 3],
+  ['giro/arbol-joyero', 21],
+  ['giro/mano-anillos', 13],
 ]);
 
 export function isTurntable(model) {
