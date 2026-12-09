@@ -413,7 +413,7 @@
       [
         "Verde abeto",
         "#198651",
-        "Dragón"
+        "Cuerpo, cola y patas del dragón"
       ],
       [
         "Rojo acebo",
@@ -423,12 +423,12 @@
       [
         "Nieve",
         "#FFF7E5",
-        "Pompón, pelo y cinta"
+        "Pompón, ribete, cintas, almohadillas y blanco de los ojos"
       ],
       [
         "Carbón",
         "#191622",
-        "Ojos y nariz"
+        "Pupilas"
       ]
     ],
     "name": "Mensajero de Noel",
@@ -516,22 +516,22 @@
       [
         "Rojo granada",
         "#CE193A",
-        "Cubierta con copos en relieve"
+        "Cubierta y cinta del regalo"
       ],
       [
         "Oro",
         "#FFC53F",
-        "Casquillo y aro"
+        "Casquillo, aro, estrella, bolas y lazo"
       ],
       [
         "Verde pino",
         "#19834B",
-        "Árbol interior"
+        "Ramas del abeto interior"
       ],
       [
         "Nieve",
         "#FFF6E4",
-        "Escena interior"
+        "Copos, animales, caja del regalo y nieve"
       ]
     ],
     "name": "Bosque nevado",
@@ -593,12 +593,12 @@
       [
         "Pino",
         "#148050",
-        "Fondo de la placa"
+        "Fondo y cantos de la placa"
       ],
       [
         "Marfil",
         "#FFF2DC",
-        "Letras y copos"
+        "Letras, copos y ribete del gorro"
       ],
       [
         "Rojo",
@@ -608,7 +608,7 @@
       [
         "Oro",
         "#FFC43E",
-        "Marco y anillas"
+        "Marco y ojales"
       ]
     ],
     "name": "Postal de invierno",
@@ -700,17 +700,17 @@
       [
         "Rojo cereza",
         "#DB2E42",
-        "Gorro y bufanda"
+        "Gorro, bufanda, botones y franjas del bastón"
       ],
       [
         "Glaseado",
         "#FFF5E0",
-        "Ribetes y nieve"
+        "Ribetes, nieve y franjas claras del bastón"
       ],
       [
         "Chocolate",
         "#4E2B24",
-        "Ojos y nariz del cachorro"
+        "Ojos, boca y nariz"
       ]
     ],
     "name": "Pan de jengibre",
@@ -997,7 +997,7 @@
       [
         "Pino",
         "#168353",
-        "Navidad"
+        "Letras de «Natal»"
       ],
       [
         "Rojo acebo",
@@ -1012,7 +1012,7 @@
       [
         "Dorado",
         "#FFBE26",
-        "Feliz"
+        "Letras de «Feliz»"
       ]
     ],
     "name": "Letras de Noel",
@@ -1320,7 +1320,7 @@
       [
         "Nieve",
         "#FFF6E7",
-        "Cara, barriga y pompón"
+        "Cara, barriga, borde del gorro, pompón y brillos de los ojos"
       ],
       [
         "Escarlata",
@@ -1330,7 +1330,7 @@
       [
         "Mandarina",
         "#FF9528",
-        "Pico y patas"
+        "Pico, patas y conectores"
       ]
     ],
     "name": "Invierno escarlata"
@@ -1345,17 +1345,17 @@
       [
         "Nieve",
         "#FFF7E8",
-        "Puntas"
+        "Puntas nevadas de las ramas"
       ],
       [
         "Oro",
         "#FFBE2A",
-        "Guirnalda"
+        "Guirnaldas, ganchos y punta del árbol"
       ],
       [
         "Granada",
         "#D32645",
-        "Adornos"
+        "Bolas navideñas"
       ]
     ],
     "name": "Pino de solsticio",
@@ -1366,7 +1366,7 @@
       [
         "Canela",
         "#CD8751",
-        "Reno y astas"
+        "Reno, astas y tronco"
       ],
       [
         "Pino",
