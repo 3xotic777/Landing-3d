@@ -2,6 +2,14 @@
 const columns = 6;
 const frames = 24;
 const sheetPath = /^(?:giro|despiece)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+// Orient the faces, book cover and illustrated lid toward the visitor on entry.
+const openingFrames = new Map([
+  ['giro/maceta-plantosaurio', 8],
+  ['giro/maceta-lectora', 19],
+  ['despiece/joyero-sardinas', 21],
+  ['giro/arbol-joyero-gato', 21],
+  ['giro/gato-cola-alta', 3],
+]);
 
 export function isTurntable(model) {
   return sheetPath.test(model);
@@ -45,6 +53,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   label.append(slider);
   host.classList.add('turntable');
   host.replaceChildren(canvas, label);
+  const firstFrame = openingFrames.get(model) ?? 0;
   let frame = pose?.frame ?? 0;
   let palette;
   function setColors(next) {
@@ -57,8 +66,9 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     slider.value = String(frame);
     slider.setAttribute('aria-valuetext', (frame * 360 / frames) + ' grados');
     const w = canvas.width, h = canvas.height;
+    const sourceFrame = (firstFrame + frame) % frames;
     ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(sheet, (frame % columns) * w, Math.floor(frame / columns) * h, w, h, 0, 0, w, h);
+    ctx.drawImage(sheet, (sourceFrame % columns) * w, Math.floor(sourceFrame / columns) * h, w, h, 0, 0, w, h);
     if (palette) {
       // The raster stores light in red and the surface's physical height in green.
       const pixels = ctx.getImageData(0, 0, w, h);

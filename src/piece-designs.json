@@ -27,27 +27,27 @@
   "arbol-joyero-gato": {
     "inks": [
       [
-        "Nogal",
-        "#7A432D",
-        "Tronco y peana"
+        "Jade",
+        "#087C70",
+        "Árbol, cuenco e iris"
       ],
       [
-        "Ámbar",
-        "#FFB445",
-        "Gato"
+        "Azafrán",
+        "#F6A638",
+        "Pelaje, flores y filetes"
       ],
       [
-        "Salvia",
-        "#49B997",
-        "Cuenco y brotes"
+        "Marfil cálido",
+        "#FFF0CD",
+        "Pecho, hocico e interior del cuenco"
       ],
       [
-        "Grafito",
-        "#232530",
-        "Mirada y bigotes"
+        "Ciruela",
+        "#512849",
+        "Rosetas, pupilas y pedestal"
       ]
     ],
-    "name": "Gato del avellano"
+    "name": "Bengalí del jardín de jade"
   },
   "arbol-portada": {
     "inks": [
@@ -693,27 +693,27 @@
   "gato-cola-alta": {
     "inks": [
       [
-        "Caramelo",
-        "#D58A43",
-        "Manto"
+        "Porcelana",
+        "#FFF0D4",
+        "Pelaje claro, hocico y patas"
       ],
       [
-        "Vainilla",
-        "#FFE9C6",
-        "Patas y hocico"
+        "Bermellón",
+        "#F45336",
+        "Manchas cálidas, nariz y orejas"
       ],
       [
-        "Chocolate",
-        "#4D3028",
-        "Manchas y bigotes"
+        "Azul noche",
+        "#203853",
+        "Manchas oscuras, ojos y bigotes"
       ],
       [
-        "Rosa",
-        "#FF859E",
-        "Nariz y oreja"
+        "Turquesa",
+        "#22B8AA",
+        "Ondas del lomo y la cola"
       ]
     ],
-    "name": "Gato carey"
+    "name": "Gato koi de porcelana"
   },
   "gato-mago": {
     "inks": [
@@ -888,27 +888,27 @@
   "joyero-sardinas": {
     "inks": [
       [
-        "Azul océano",
-        "#127397",
-        "Caja y ojos de las sardinas"
+        "Azul marino",
+        "#173E55",
+        "Interior de la lata, letras, olas y contorno del pez"
       ],
       [
-        "Coral",
-        "#FA7757",
-        "Tapa esmaltada"
+        "Bermellón",
+        "#F56850",
+        "Franja exterior, fondo de la caja y escamas"
+      ],
+      [
+        "Azafrán",
+        "#FFC650",
+        "Esmalte de la tapa, filetes y aro del ojo"
       ],
       [
         "Plata",
-        "#DBDBDC",
-        "Espina, anilla y bordes"
-      ],
-      [
-        "Marfil",
-        "#FFF0D3",
-        "Sardinas de la tapa"
+        "#DCE9E7",
+        "Anilla, espina, cantos y vientre de la sardina"
       ]
     ],
-    "name": "Conserva de la costa"
+    "name": "Sardinas del puerto"
   },
   "juventus-portada": {
     "inks": [
@@ -990,27 +990,27 @@
   "maceta-barista": {
     "inks": [
       [
-        "Terracota",
-        "#DC784A",
-        "Maceta"
+        "Turquesa menta",
+        "#0EB1A6",
+        "Cerámica esmaltada y bolsillo"
       ],
       [
-        "Marfil",
-        "#FFF0D0",
-        "Manos, pies y plato"
+        "Crema de leche",
+        "#FFF0CF",
+        "Delantal, brazos, plato y roseta"
       ],
       [
-        "Verde jade",
-        "#23AD7F",
-        "Taza"
+        "Mandarina",
+        "#FF862E",
+        "Taza, zapatos y cerezas de café"
       ],
       [
-        "Café",
-        "#4C3024",
-        "Espresso y sonrisa"
+        "Espresso",
+        "#482C34",
+        "Café y rasgos del rostro"
       ]
     ],
-    "name": "Café de la mañana"
+    "name": "Cafetería Mandarina"
   },
   "maceta-gatito": {
     "inks": [
@@ -1040,27 +1040,27 @@
   "maceta-lectora": {
     "inks": [
       [
-        "Salvia",
-        "#55B68B",
-        "Cabeza y cuerpo"
+        "Porcelana",
+        "#FFF0CE",
+        "Rostro, manos y páginas ilustradas"
       ],
       [
-        "Marfil",
-        "#FFF0D0",
-        "Brazos y páginas"
+        "Azul cobalto",
+        "#264BC7",
+        "Gafas, jersey y cielo nocturno"
       ],
       [
-        "Teja",
-        "#D95A3D",
-        "Tapa del libro"
+        "Coral amapola",
+        "#FF6352",
+        "Tapas del libro, mejillas y botas"
       ],
       [
-        "Azul tinta",
-        "#24485E",
-        "Zapatos y lomo"
+        "Miel dorada",
+        "#F5BE49",
+        "Luna, estrellas y filetes de la encuadernación"
       ]
     ],
-    "name": "Una tarde de lectura"
+    "name": "Lectura bajo las estrellas"
   },
   "maceta-nina-floral": {
     "inks": [
@@ -1090,27 +1090,27 @@
   "maceta-plantosaurio": {
     "inks": [
       [
-        "Jade",
-        "#49B98C",
-        "Cuerpo"
+        "Jade tropical",
+        "#20BCA6",
+        "Piel del dinosaurio e interior de la maceta"
       ],
       [
         "Vainilla",
-        "#FFE9BB",
-        "Cuello y puntas de los dedos"
+        "#FFF0C9",
+        "Garganta, uñas y destellos de los ojos"
       ],
       [
-        "Ocre",
-        "#E6A035",
-        "Motas"
+        "Mango",
+        "#FFB63B",
+        "Marcas del cuello, los flancos y la cola, mejillas e iris"
       ],
       [
-        "Pizarra",
-        "#293D51",
-        "Ojos y nariz"
+        "Azul petróleo",
+        "#193D57",
+        "Pupilas y trazos interiores de las marcas"
       ]
     ],
-    "name": "Saurio del jardín"
+    "name": "Helecho de jade"
   },
   "mano-anillos": {
     "inks": [
