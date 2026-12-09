@@ -205,27 +205,27 @@
   "calavera": {
     "inks": [
       [
-        "Marfil",
-        "#FFEBD2",
-        "Hueso"
+        "Hueso ahumado",
+        "#D9C8AD",
+        "Cráneo, mandíbula y dientes"
       ],
       [
-        "Azul cobalto",
-        "#1759C8",
-        "Ornamentos"
+        "Carbón",
+        "#322B2C",
+        "Cuencas, cavidad nasal y grietas"
       ],
       [
-        "Terracota",
-        "#ED644C",
-        "Pétalos"
+        "Naranja calabaza",
+        "#F76C24",
+        "Brasas y fracturas del hueso"
       ],
       [
-        "Tinta",
-        "#241B34",
-        "Cavidades"
+        "Ámbar encendido",
+        "#FFD05A",
+        "Núcleos de las ascuas"
       ]
     ],
-    "name": "Talavera de medianoche",
+    "name": "Calavera de la cripta",
     "paintedMesh": true
   },
   "calavera-con-audifonos": {
