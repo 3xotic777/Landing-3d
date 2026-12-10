@@ -1115,27 +1115,27 @@
   "mano-anillos": {
     "inks": [
       [
-        "Porcelana",
-        "#FFF0D1",
-        "Plato e incrustaciones"
+        "Marfil cálido",
+        "#EFE7DA",
+        "Palma y dorso satinados"
       ],
       [
-        "Lapislázuli",
-        "#3549A9",
-        "Mano, esmalte del brazalete y abanicos del plato"
+        "Ónix",
+        "#202126",
+        "Bandeja con acabado lacado"
       ],
       [
         "Oro champán",
-        "#F0C46E",
-        "Brazalete, cadenas, anillos y filetes"
+        "#CAB18B",
+        "Brazalete abierto y filete del borde"
       ],
       [
-        "Coral rojo",
-        "#ED635B",
-        "Uñas, iris y centro de la roseta"
+        "Rosa nude",
+        "#DFC9C0",
+        "Uñas satinadas"
       ]
     ],
-    "name": "Ojo de lapislázuli"
+    "name": "Marfil y ónix"
   },
   "manos-portada": {
     "inks": [
