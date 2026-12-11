@@ -910,7 +910,7 @@
       [
         "Plata",
         "#DCE9E7",
-        "Anilla, espina, cantos y vientre de la sardina"
+        "Anilla, espinas, cantos y vientre de la sardina"
       ]
     ],
     "name": "Sardinas del puerto"
@@ -945,23 +945,18 @@
     "inks": [
       [
         "Negro mora",
-        "#261C32",
-        "Capucha"
+        "#211D30",
+        "Capucha, ojos, boca y cuello"
       ],
       [
-        "Rosa frambuesa",
-        "#FF68A3",
-        "Calavera y lazos"
+        "Rosa chicle",
+        "#FF75AF",
+        "Calavera, nariz y pompones"
       ],
       [
-        "Marfil",
-        "#FFF7E9",
+        "Blanco perla",
+        "#FFF9F5",
         "Cara y cuerpo"
-      ],
-      [
-        "Violeta",
-        "#A65BE4",
-        "Corona"
       ]
     ],
     "name": "Capucha traviesa"
@@ -1299,7 +1294,7 @@
       [
         "Mandarina",
         "#FF9528",
-        "Pico, patas y conectores"
+        "Pico y patas"
       ]
     ],
     "name": "Invierno escarlata"
@@ -1409,22 +1404,22 @@
     "inks": [
       [
         "Verde hoja",
-        "#4DCB65",
-        "Cabeza, cuerpo y anillos del iris"
+        "#12D963",
+        "Cabeza, cuerpo, iris y manchas del huevo"
       ],
       [
         "Marfil",
-        "#FFF2D5",
-        "Huevo, cara y ojos"
+        "#FFFAEE",
+        "Cascarón, mejillas, pecho y ojos"
       ],
       [
-        "Naranja",
-        "#FA9040",
-        "Silla y espinas"
+        "Rojo coral",
+        "#FF532E",
+        "Caparazón y cresta"
       ],
       [
         "Carbón",
-        "#23242D",
+        "#171A31",
         "Pupilas"
       ]
     ],
