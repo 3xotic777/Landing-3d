@@ -50,6 +50,12 @@
 #stage-view.loading-model { visibility: hidden; pointer-events: none; }
 #stage-view canvas { cursor: grab; }
 #stage-view canvas:active { cursor: grabbing; }
+/* Keep the drag hint clear of engraved plinths, including on narrow screens. */
+#stage-view:has(.model-canvas:not(.turntable)) {
+  padding-bottom: 36px;
+  background: var(--studio);
+}
+#stage-view:not([hidden]):has(.model-canvas:not(.turntable)) ~ .figure-hint { bottom: 9px; }
 #stage-view .turntable { padding: 37px 0 6px; }
 #stage-view .turntable label {
   justify-self: center;
