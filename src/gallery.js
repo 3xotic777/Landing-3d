@@ -8,6 +8,7 @@ import { photoDesign } from './photo-design.js';
 // Edited covers and new collections use the images chosen in the panel.
 const portraits = [
   ['marea', 'marea', 'marea'],
+  ['giro/escudo-millonarios', 'escudo-millonarios', 'futbol'],
   ['dragon-cristal', 'dragon-cristal', 'cristal'],
   ['giro/mano-anillos', 'mano-anillos', 'joyas'],
   ['coleccion/figura-anime', 'figura-anime', 'personajes'],
@@ -153,7 +154,7 @@ export function mountGallery(openDetail) {
     const piece = results[index];
     const design = designFor(piece);
     photoIndex = 0;
-    finish = finishByPiece.get(piece.id) || white();
+    finish = finishByPiece.get(piece.id) ?? (design?.defaultDesign ? { ...white(), design } : white());
     paintControls(finish, design);
     $('figure-order').href = orderLink(piece.title, finish);
     $('feature-title').textContent = piece.title;

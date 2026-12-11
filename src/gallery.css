@@ -166,6 +166,16 @@
   --glow: #39716a;
   --letter: #f0e9d9;
 }
+.collection-poster[data-art='futbol'] {
+  --room: #16243c;
+  --glow: #475e85;
+  --letter: #fff4dd;
+}
+.collection-poster[data-art='futbol'] .poster-art {
+  width: 50%;
+  height: calc(100% - 88px);
+  top: 68px;
+}
 .collection-poster[data-art='joyas'] {
   --room: #363332;
   --glow: #66574c;
@@ -378,6 +388,12 @@
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+  .collection-wall .collection-poster[data-art='futbol']:not(:nth-child(7n + 1)) .poster-art {
+    width: 74%;
+    height: calc(100% - 94px);
+    right: 0;
+    top: 44px;
   }
   .collection-poster:not(:nth-child(7n + 1)) .poster-caption {
     width: 100%;

@@ -516,6 +516,185 @@
     "name": "Bosque nevado",
     "paintedMesh": true
   },
+  "escudo-millonarios": {
+    "inks": [
+      [
+        "Negro",
+        "#131112",
+        "Contorno"
+      ],
+      [
+        "Azul albiazul",
+        "#273479",
+        "Diagonal, letra M y base"
+      ],
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Aros, campo inferior y letras"
+      ]
+    ],
+    "name": "El embajador",
+    "defaultDesign": true
+  },
+  "escudo-atletico-nacional": {
+    "inks": [
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Franjas, filetes y letras"
+      ],
+      [
+        "Verde",
+        "#00953B",
+        "Torreón, monograma y base"
+      ]
+    ],
+    "name": "Verdolaga",
+    "defaultDesign": true
+  },
+  "escudo-santa-fe": {
+    "inks": [
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Fondo y letras"
+      ],
+      [
+        "Rojo cardenal",
+        "#FF0000",
+        "Punto, borde y base"
+      ]
+    ],
+    "name": "Cardenal",
+    "defaultDesign": true
+  },
+  "escudo-america-de-cali": {
+    "inks": [
+      [
+        "Rojo escarlata",
+        "#D22630",
+        "Diablo, balón, contorno y base"
+      ],
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Fondo y letras de la base"
+      ]
+    ],
+    "name": "Escarlata",
+    "defaultDesign": true
+  },
+  "escudo-junior": {
+    "inks": [
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Estrellas y franjas"
+      ],
+      [
+        "Rojo",
+        "#D32011",
+        "Barras verticales"
+      ],
+      [
+        "Azul",
+        "#00309B",
+        "Nombre, marco y base"
+      ]
+    ],
+    "name": "Tiburón",
+    "defaultDesign": true
+  },
+  "escudo-deportivo-cali": {
+    "inks": [
+      [
+        "Verde",
+        "#129839",
+        "Diagonal, borde y base"
+      ],
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Fondo y letras"
+      ]
+    ],
+    "name": "Azucarero",
+    "defaultDesign": true
+  },
+  "escudo-independiente-medellin": {
+    "inks": [
+      [
+        "Dorado",
+        "#DBB66F",
+        "Contorno y medallón"
+      ],
+      [
+        "Azul marino",
+        "#182C4D",
+        "Banda y base"
+      ],
+      [
+        "Rojo",
+        "#E12935",
+        "Campo superior y medallón"
+      ],
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Letras y campo inferior"
+      ]
+    ],
+    "name": "El poderoso",
+    "defaultDesign": true
+  },
+  "escudo-deportes-tolima": {
+    "inks": [
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Filete interior"
+      ],
+      [
+        "Vinotinto",
+        "#8C2F30",
+        "Contorno, iniciales y base"
+      ],
+      [
+        "Oro",
+        "#E7BE2B",
+        "Iniciales y campo derecho"
+      ]
+    ],
+    "name": "Vinotinto y oro",
+    "defaultDesign": true
+  },
+  "escudo-once-caldas": {
+    "inks": [
+      [
+        "Blanco",
+        "#FFFFFF",
+        "Fondo y cuatro estrellas"
+      ],
+      [
+        "Azul",
+        "#292E6E",
+        "Iniciales y base"
+      ],
+      [
+        "Verde",
+        "#409941",
+        "Franja izquierda"
+      ],
+      [
+        "Rojo",
+        "#CA0717",
+        "Franja derecha"
+      ]
+    ],
+    "name": "Blanco Blanco con estrella dorada",
+    "defaultDesign": true
+  },
   "esfinge": {
     "inks": [
       [
