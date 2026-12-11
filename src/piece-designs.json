@@ -893,27 +893,27 @@
   "joyero-sardinas": {
     "inks": [
       [
-        "Azul marino",
-        "#173E55",
-        "Interior de la lata, letras, olas y contorno del pez"
+        "Frambuesa",
+        "#8E174A",
+        "Letras, contornos e interior"
       ],
       [
-        "Bermellón",
-        "#F56850",
-        "Franja exterior, fondo de la caja y escamas"
+        "Rosa peonía",
+        "#FF84AD",
+        "Lazo, corazones y sardina central"
       ],
       [
-        "Azafrán",
-        "#FFC650",
-        "Esmalte de la tapa, filetes y aro del ojo"
+        "Marfil",
+        "#FFF4DF",
+        "Tapa, perlas y sardinas laterales"
       ],
       [
-        "Plata",
-        "#DCE9E7",
-        "Anilla, espinas, cantos y vientre de la sardina"
+        "Oro champán",
+        "#E6AE50",
+        "Anilla, bordes y destellos"
       ]
     ],
-    "name": "Sardinas del puerto"
+    "name": "Mis joyas"
   },
   "juventus-portada": {
     "inks": [
