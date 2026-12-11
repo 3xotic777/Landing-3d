@@ -15,11 +15,12 @@
     }</style
   ><canvas aria-label="Simulación de impresión del dragón de cristal"></canvas>
   <script type="module">
-    import { makePrinter } from '../src/printer.js';
+    import { duration, makePrinter } from '../src/printer.js';
     const paint = await makePrinter(document.querySelector('canvas'));
-    const started = performance.now();
+    let started;
     function frame(now) {
-      paint(((now - started) / 18000 + 0.88) % 1);
+      started ??= now;
+      paint(((now - started) / (duration * 1000)) % 1);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

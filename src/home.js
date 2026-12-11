@@ -20,12 +20,39 @@ const filmLabel = () => {
 };
 film.addEventListener('play', filmLabel);
 film.addEventListener('pause', filmLabel);
-toggle.onclick = () =>
-  film.paused ? film.play().catch(filmLabel) : film.pause();
+let playRequested = !motion.matches;
+let inView = false;
+function syncFilm() {
+  if (playRequested && inView && !document.hidden) film.play().catch(filmLabel);
+  else film.pause();
+}
+function rewindFilm() {
+  film.pause();
+  if (film.currentTime > 0) film.currentTime = 0;
+}
+toggle.onclick = () => {
+  playRequested = film.paused;
+  if (playRequested) film.play().catch(filmLabel);
+  else film.pause();
+};
 motion.addEventListener('change', () => {
-  if (motion.matches) film.pause();
+  playRequested = !motion.matches;
+  syncFilm();
 });
-if (!motion.matches) film.play().catch(filmLabel);
+// A visit via #catalogo should still start with an empty bed when scrolling up.
+// Preserve a frame the visitor explicitly paused to look at.
+const visibleFraction = 0.35;
+new IntersectionObserver(
+  ([entry]) => {
+    inView = entry.intersectionRatio >= visibleFraction;
+    if (!inView && playRequested) rewindFilm();
+    else syncFilm();
+  },
+  { threshold: visibleFraction },
+).observe(film);
+document.addEventListener('visibilitychange', syncFilm);
+window.addEventListener('pagehide', rewindFilm);
+window.addEventListener('pageshow', syncFilm);
 let current, currentFinish;
 const display = createModelDisplay();
 const dialog = $('piece-dialog');
