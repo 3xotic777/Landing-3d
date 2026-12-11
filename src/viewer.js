@@ -44,10 +44,16 @@ export async function showModel(host, id, { still = false, colors, design, pose 
       light.color.set(0xffffff);
       if (light.isHemisphereLight) {
         light.groundColor.set(0xffffff);
-        light.intensity = 1.5;
+        light.intensity = design.satin ? 1.12 : 1.5;
       } else if (light.isDirectionalLight) {
-        light.intensity *= 0.72;
+        light.intensity *= design.satin ? 0.91 : 0.72;
       }
+    }
+    if (design.satin) {
+      // Light the raised scales across the shadow side as the camera turns.
+      const rim = new THREE.DirectionalLight(0xffffff, 0.9);
+      rim.position.set(5, 0.6, 1.2);
+      scene.add(rim);
     }
   }
   const ground = new THREE.Mesh(
@@ -67,7 +73,7 @@ export async function showModel(host, id, { still = false, colors, design, pose 
     const filament = new THREE.MeshStandardMaterial({ roughness: 0.68, side: THREE.DoubleSide });
     if (painting) {
       filament.map = painting.texture;
-      filament.roughness = 0.9;
+      filament.roughness = design.satin ? 0.48 : 0.9;
       filament.toneMapped = false;
       filament.fog = false;
     }

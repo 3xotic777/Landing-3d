@@ -307,80 +307,83 @@
   "dragon-antiguo": {
     "inks": [
       [
-        "Verde jade",
-        "#16AB78",
-        "Escamas"
+        "Rojo laca",
+        "#EC2441",
+        "Cuerpo y lengua"
       ],
       [
-        "Ocre dorado",
-        "#F6AF15",
-        "Cresta y penacho de la cola"
+        "Oro imperial",
+        "#FFBF16",
+        "Bigotes, melena y escamas"
       ],
       [
         "Marfil",
-        "#FFF3D0",
-        "Dientes"
+        "#FFF2CA",
+        "Vientre, dientes y puntas de los cuernos"
       ],
       [
-        "Carbón",
-        "#182421",
-        "Ojos"
+        "Azul tinta",
+        "#191636",
+        "Pupilas, fosas nasales y boca"
       ]
     ],
-    "name": "Jade imperial",
-    "paintedMesh": true
+    "name": "Fuego imperial",
+    "paintedMesh": true,
+    "satin": true
   },
   "dragon-cristal": {
     "inks": [
       [
-        "Perla",
+        "Blanco perla",
         "#F6F6FF",
-        "Escamas y destellos"
+        "Escamas y placa"
       ],
       [
-        "Lavanda",
-        "#BA99FF",
-        "Alas y cristales"
+        "Amatista",
+        "#9454FF",
+        "Alas, cuernos y garras"
       ],
       [
         "Azul glaciar",
-        "#687FE6",
-        "Roca e iris"
+        "#24CDFF",
+        "Cristales y reflejos"
       ],
       [
-        "Violeta noche",
-        "#31214D",
-        "Pupilas y pestañas"
+        "Índigo",
+        "#20194D",
+        "Mirada, peana y letras"
       ]
     ],
-    "name": "Cristal de luna",
-    "paintedMesh": true
+    "name": "Prisma boreal",
+    "paintedMesh": true,
+    "satin": true
   },
   "dragon-de-las-mareas": {
     "inks": [
       [
-        "Jade marino",
-        "#0BAF9F",
-        "Escamas"
+        "Azul eléctrico",
+        "#009EE6",
+        "Escamas y cola"
       ],
       [
-        "Coral",
-        "#FF8750",
-        "Aletas y cresta"
+        "Rojo coral",
+        "#FF4C32",
+        "Aletas, lengua y cofre"
       ],
       [
-        "Marfil",
-        "#FFF0CF",
-        "Placas del vientre y brillo"
+        "Oro claro",
+        "#FFE19A",
+        "Pecho, colmillos y garras"
       ],
       [
-        "Azul noche",
-        "#173758",
-        "Peana y ojos"
+        "Azul abisal",
+        "#193968",
+        "Rocas, pupilas y nervaduras"
       ]
     ],
-    "name": "Arrecife abisal",
-    "paintedMesh": true
+    "name": "Tesoro del arrecife",
+    "paintedMesh": true,
+    "satin": true
   },
   "dragon-de-navidad": {
     "inks": [
@@ -411,79 +414,81 @@
   "dragon-del-cascaron": {
     "inks": [
       [
-        "Verde jade",
-        "#16B88A",
-        "Escamas"
+        "Jade tropical",
+        "#00C59C",
+        "Escamas y nervaduras"
       ],
       [
-        "Porcelana",
-        "#FFF1CF",
-        "Cascarón y brillo"
+        "Marfil",
+        "#FFF2CC",
+        "Cascarón, pecho y garras"
       ],
       [
         "Ámbar",
-        "#FFAD24",
-        "Alas y ojos"
+        "#FFAA0A",
+        "Alas, cuernos e iris"
       ],
       [
-        "Petróleo",
-        "#093C51",
-        "Pupilas y vetas"
+        "Azul tinta",
+        "#091837",
+        "Pupilas, nariz y sonrisa"
       ]
     ],
     "name": "Primer vuelo",
-    "paintedMesh": true
+    "paintedMesh": true,
+    "satin": true
   },
   "dragon-luna": {
     "inks": [
       [
-        "Marfil",
-        "#FFF0D4",
-        "Luna y nubes"
+        "Oro solar",
+        "#FFBA12",
+        "Luna, cuernos y cresta"
       ],
       [
-        "Azul noche",
-        "#3349A3",
-        "Cuerpo del dragón"
+        "Violeta",
+        "#8043FA",
+        "Cuerpo y bordes de las alas"
       ],
       [
-        "Lavanda",
-        "#B487F0",
-        "Alas"
+        "Perla",
+        "#FFFAEA",
+        "Nubes, hocico, garras y estrellas"
       ],
       [
-        "Oro pálido",
-        "#FFBE35",
-        "Cuernos"
+        "Índigo",
+        "#211856",
+        "Alas, mirada y aleta caudal"
       ]
     ],
-    "name": "Sueño lunar"
+    "name": "Arrullo de estrellas"
   },
   "dragon-obsidiana": {
     "inks": [
       [
-        "Carbón",
-        "#23212B",
+        "Obsidiana",
+        "#2D2843",
         "Escamas y pupilas"
       ],
       [
-        "Cobre",
-        "#D27A36",
-        "Membranas y vientre"
+        "Bermellón",
+        "#FF3927",
+        "Lengua y alas"
       ],
       [
         "Ámbar",
-        "#FFC223",
-        "Iris y cresta"
+        "#FFB609",
+        "Vientre, cresta e iris"
       ],
       [
-        "Hueso",
-        "#FFE3B2",
-        "Cuerno, garras y reflejos"
+        "Marfil",
+        "#FFF2C5",
+        "Cuerno, garras y colmillos"
       ]
     ],
-    "name": "Guardián de obsidiana",
-    "paintedMesh": true
+    "name": "Fuego de obsidiana",
+    "paintedMesh": true,
+    "satin": true
   },
   "esfera-navidena": {
     "inks": [
