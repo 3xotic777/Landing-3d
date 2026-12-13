@@ -61,3 +61,44 @@ test('Cotización por encargo e imágenes sin alterar el texto del panel', () =>
   assert.match(graph[0].image[0], /\/catalogo\/uploads\/dragon.webp$/);
   assert.equal(graph.find(x => x['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, url);
 });
+
+test('Videojuegos e Ingeniería tienen portadas y fichas enlazadas desde el HTML y el mapa', () => {
+  const sample = withPaths({
+    sections: [{ id: 'v', name: 'Videojuegos' }, { id: 'i', name: 'Ingeniería' }],
+    pieces: [
+      { id: 'k', section_id: 'v', model: null, title: 'Kratos · God of War', images: ['/media/kratos.webp'] },
+      { id: 'e', section_id: 'i', model: 'giro/escuadra-ranurada', title: 'Escuadra de montaje ranurada',
+        images: ['/media/escuadra-ranurada.webp'] },
+    ],
+  });
+  const home = load(homeWithLinks(html, sample));
+  const map = load(sitemap(sample), { xmlMode: true });
+  const urls = map('loc').toArray().map(el => map(el).text());
+  for (const [i, path] of ['/videojuegos/kratos-god-of-war/', '/ingenieria/escuadra-de-montaje-ranurada/'].entries()) {
+    const s = sample.sections[i];
+    const page = load(catalogPage(html, sample, s, sample.pieces[i]));
+    const url = 'https://capaco3d.com' + path;
+    assert.equal(home('#collection-wall a').eq(i).attr('data-art'), s.slug);
+    assert.equal(home('#collection-wall a').eq(i).attr('href'), sectionPath(s));
+    assert.equal(page('link[rel=canonical]').attr('href'), url);
+    assert.equal(page('.piece-tile').attr('href'), path);
+    assert.equal(page('.drawing-quote[href="/cotizar/"]').length, i);
+    assert.ok(urls.includes(url));
+    assert.ok(urls.includes('https://capaco3d.com' + sectionPath(s)));
+  }
+});
+
+test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por imagen', () => {
+  const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
+  const studio = Object.entries(styles).filter(([, style]) => style.studio);
+  assert.ok(studio.length >= 6);
+  for (const [slug, style] of studio) {
+    assert.ok(style.defaultDesign && style.inks.length <= 4);
+    for (const suffix of ['', '-perfil', '-reverso', '-detalle']) {
+      for (const folder of ['media', 'filamentos/fotos']) {
+        const file = new URL('../public/' + folder + '/' + slug + suffix + '.webp', import.meta.url);
+        assert.equal(readFileSync(file).toString('ascii', 8, 12), 'WEBP', file.href);
+      }
+    }
+  }
+});

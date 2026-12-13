@@ -12,6 +12,12 @@ La portada incluye las colecciones al compilar y las actualiza en el navegador d
 
 Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragones/` y `/dragones/dragon-de-cristal/` con el mismo renderizado. El servidor debe devolver 404 para piezas inexistentes. Una carpeta estática por sí sola no ejecuta la función.
 
+## Piezas de ingeniería y videojuegos
+
+Las secciones `/ingenieria/` y `/videojuegos/` se administran en el mismo panel que el resto del catálogo. Cada ficha tiene una dirección propia. En ingeniería las dimensiones del ejemplo ayudan a solicitar un encargo y el enlace al formulario permite adjuntar el croquis. Las carcasas se muestran sobre un control de referencia. El taller debe confirmar el ajuste antes de fabricarlas.
+
+Los soportes, carcasas y ejemplos técnicos usan atlas de 24 vistas. Las seis esculturas tienen cuatro fotografías digitales por pieza, con mapas de iluminación y altura en `public/filamentos/fotos/`. El selector reconoce estas fotos mediante la clave de la primera imagen en `src/piece-designs.json` y la propiedad `studio`. Si cambias la foto inicial por otra subida al panel, se muestra como una foto convencional. Los archivos de fabricación y las fuentes CAD quedan en las carpetas de trabajo del taller, fuera de los recursos públicos.
+
 Conserva la etiqueta pública de verificación de Google en `index.html`. En [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Fcapaco3d.com%2F) puedes consultar qué búsquedas llevan visitas, revisar la indexación e inspeccionar una URL. Analytics también muestra las consultas y el tráfico orgánico en **Informes → Search Console**. Las fichas describen un servicio de impresión por encargo con la figura como resultado. Los precios se acuerdan por cotización, por eso no declaran ofertas, precios ni valoraciones.
 
 Ejecuta `npm test` para comprobar las rutas y el HTML con un catálogo de prueba sin conexión.
