@@ -6,6 +6,14 @@ Galería de colecciones de impresión 3D con búsqueda por pieza o categoría. E
 
 Usa Node.js 24. Instala las dependencias con `npm ci` y arranca el sitio con `npm run dev`. `npm run build` genera el sitio público y el panel en `dist/`. Vercel publica la rama `main` con el preset Vite.
 
+## Google Analytics 4
+
+La cuenta del taller contiene la propiedad **Capa a Capa 3D · capaco3d.com**. Su flujo web usa el ID público `G-Q6FDSK52RM` en `src/analytics.js`. La etiqueta solo se carga tras aceptar cookies en el dominio de producción, tanto en la portada como en `/cotizar/`. El panel, los entornos de desarrollo y las vistas previas de Vercel quedan excluidos. El botón **Privacidad** del pie permite cambiar la elección.
+
+En **Informes → Tiempo real** se pueden comprobar las visitas. Cada página envía una sola vista al cargar la etiqueta. `view_item_list` identifica la colección y `view_item` la figura mostrada. `contact_click` identifica el canal mediante `method` (`whatsapp`, `instagram` o `email`). `generate_lead` solo se registra cuando el servidor confirma la cotización.
+
+La medición mejorada del flujo conserva las cargas de página y los desplazamientos. Mantén desactivados el historial de navegación, los clics salientes y la detección de búsquedas y formularios para evitar eventos duplicados y el envío de enlaces con mensajes de WhatsApp. No añadas otra etiqueta de Analytics o Tag Manager a estas páginas.
+
 ## Cotizaciones personalizadas
 
 El formulario de `/cotizar/` envía el nombre, el celular y una imagen opcional a `/api/cotizaciones`. La función manda un correo a `capa3d@capaco3d.com` por SMTP de Hostinger y confirma la solicitud cuando el servidor de correo la acepta. Envía la imagen como adjunto WebP y mantiene los datos de contacto y la imagen fuera del catálogo y de su base de datos.

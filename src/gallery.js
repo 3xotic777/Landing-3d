@@ -3,6 +3,7 @@ import { designFor, hexColors, mountFilaments, orderLink, pieceKey, white } from
 import { filamentSheet } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
+import { track } from './analytics.js';
 
 // Each studio portrait belongs to a specific model and its original cover.
 // Edited covers and new collections use the images chosen in the panel.
@@ -149,7 +150,30 @@ export function mountGallery(openDetail) {
     }
   }
 
-  function showPiece(index, reveal = false) {
+  let viewedPiece;
+  function measurePiece(piece) {
+    if (viewedPiece === piece.id) return;
+    viewedPiece = piece.id;
+    track('view_item', {
+      items: [{ item_id: piece.id, item_name: piece.title, item_category: names.get(piece.section_id) }],
+    });
+  }
+  function measureCollection(heading) {
+    track('view_item_list', {
+      item_list_name: heading,
+      items: results.slice(0, 20).map((piece, index) => ({
+        item_id: piece.id, item_name: piece.title, index,
+      })),
+    });
+  }
+  // A visitor may open a shared piece link, then accept while viewing it.
+  document.addEventListener('analytics-ready', () => {
+    if (exhibit.hidden || search.value.trim() || !results[selection]) return;
+    viewedPiece = null;
+    measureCollection(section?.name || 'Todas las piezas');
+    measurePiece(results[selection]);
+  }, { once: true });
+  function showPiece(index, reveal = false, measure = true) {
     selection = index;
     const piece = results[index];
     const design = designFor(piece);
@@ -178,6 +202,7 @@ export function mountGallery(openDetail) {
       strip.scrollLeft = tile.offsetLeft - (strip.clientWidth - tile.clientWidth) / 2;
     }
     showViewer(piece);
+    if (measure) measurePiece(piece);
   }
   const step = (offset) => showPiece((selection + results.length + offset) % results.length, true);
   $('open-piece').onclick = () => {
@@ -215,6 +240,7 @@ export function mountGallery(openDetail) {
     skipPhotoClick = false;
   };
   function render() {
+    viewedPiece = null;
     const query = normalize(search.value.trim());
     const [scope, requestedKey] = location.hash.slice('#catalogo/'.length).split('/');
     section =
@@ -297,12 +323,14 @@ export function mountGallery(openDetail) {
     const requested = section && !query && requestedKey
       ? results.findIndex((piece) => pieceKey(piece) === requestedKey)
       : -1;
+    // Typing rerenders results on every keystroke. Only measure actual browsing.
+    if (!query) measureCollection(heading);
     if (requested >= 0) {
       const piece = results[requested];
       const design = designFor(piece);
       if (design) finishByPiece.set(piece.id, { ...white(), design });
       showPiece(requested, true);
-    } else showPiece(0);
+    } else showPiece(0, false, !query);
   }
 
   function focusHeading() {

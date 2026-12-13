@@ -1,6 +1,7 @@
 import { icons, whatsapp } from './shared.js';
 import { imageLimit, imageTypes, imageHint, phoneHint, validPhone } from './quote-rules.js';
 import './quote.css';
+import { track } from './analytics.js';
 
 icons();
 const form = document.getElementById('quote');
@@ -78,6 +79,7 @@ form.addEventListener('submit', async (event) => {
     form.hidden = true;
     document.getElementById('sent').hidden = false;
     document.getElementById('sent-title').focus();
+    track('generate_lead');
   } catch {
     error.textContent = 'No pudimos confirmar el envío. Revisa tu conexión e inténtalo de nuevo.';
     fallbackLink.hidden = false;
