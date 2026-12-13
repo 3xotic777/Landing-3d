@@ -14,6 +14,8 @@ Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragone
 
 ## Piezas de ingeniería y videojuegos
 
+Las variantes de Tripo en Videojuegos usan la ruta interna `giro/` con los identificadores `link-bosque`, `kratos-guerrero`, `mario-aventura`, `link-accion` y `kratos-mini`. Cada una se abre con el acabado de cuatro colores. Al cambiar de nombre una ficha en el panel, conserva la clave del visor y sus imágenes para que sigan funcionando los tres modos de acabado.
+
 Las secciones `/ingenieria/` y `/videojuegos/` se administran en el mismo panel que el resto del catálogo. Cada ficha tiene una dirección propia. En ingeniería las dimensiones del ejemplo ayudan a solicitar un encargo y el enlace al formulario permite adjuntar el croquis. Las carcasas se muestran sobre un control de referencia. El taller debe confirmar el ajuste antes de fabricarlas.
 
 Los soportes, carcasas y ejemplos técnicos usan atlas de 24 vistas. Las seis esculturas tienen cuatro fotografías digitales por pieza, con mapas de iluminación y altura en `public/filamentos/fotos/`. El selector reconoce estas fotos mediante la clave de la primera imagen en `src/piece-designs.json` y la propiedad `studio`. Si cambias la foto inicial por otra subida al panel, se muestra como una foto convencional. Los archivos de fabricación y las fuentes CAD quedan en las carpetas de trabajo del taller, fuera de los recursos públicos.

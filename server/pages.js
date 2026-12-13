@@ -11,7 +11,7 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const inCollection = (data, section) => data.pieces.filter(p => p.section_id === section.id);
 
 const collections = {
-  videojuegos: ['Figuras de videojuegos y soportes para controles en 3D', 'Elige una figura de Kratos, Link o el Jefe Maestro para tu colección. También personalizamos soportes y carcasas para controles en Bogotá, con envíos a toda Colombia.'],
+  videojuegos: ['Figuras de videojuegos y soportes para controles en 3D', 'Gira las figuras de Kratos, Mario y Link con Navi para ver sus detalles. Elige hasta cuatro colores o pide un soporte o una carcasa para tu control. Imprimimos en Bogotá y enviamos a toda Colombia.'],
   ingenieria: ['Impresión 3D para ingeniería en Bogotá', 'Cotiza soportes, adaptadores y piezas de máquina a medida. Envíanos una foto o un croquis con las medidas, el uso de la pieza y los puntos de fijación. Hacemos envíos a toda Colombia.'],
   dragones: ['Dragones impresos en 3D', 'Desde el Dragón de cristal hasta una cría que sale del cascarón. Gira cada figura, prueba los colores y cotiza tu dragón a medida.'],
   'hogar-decoracion-y-plantas': ['Macetas y decoración impresas en 3D', 'Busca una maceta para tu planta favorita, un jarrón o un organizador para tu escritorio. Elige el color que mejor combine con tu espacio.'],

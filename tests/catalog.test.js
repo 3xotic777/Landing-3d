@@ -102,3 +102,16 @@ test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por im
     }
   }
 });
+
+test('Las variantes de Tripo abren con cuatro colores y recursos para los tres modos del visor', () => {
+  const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
+  for (const slug of ['link-bosque', 'kratos-guerrero', 'mario-aventura', 'link-accion', 'kratos-mini']) {
+    const design = styles[slug];
+    assert.equal(design.defaultDesign, true);
+    assert.equal(new Set(design.inks.map(ink => ink[1])).size, 4);
+    for (const folder of ['disenos', 'giros', 'filamentos', 'filamentos/vistas', 'media']) {
+      const file = new URL('../public/' + folder + '/' + slug + '.webp', import.meta.url);
+      assert.equal(readFileSync(file).toString('ascii', 8, 12), 'WEBP', file.href);
+    }
+  }
+});
