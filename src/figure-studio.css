@@ -134,6 +134,80 @@
 #design-legend i { grid-row: span 2; width: 17px; height: 17px; margin-top: 2px; border-radius: 50%; border: 1px solid #ffffff55; }
 #design-legend strong { color: var(--ivory); font-size: .8rem; }
 #design-legend span { grid-column: 2; font-size: .75rem; line-height: 1.25; color: #c5bdad; }
+#filaments:has(#design-choice:not([hidden])) { container: painted-options / inline-size; }
+#design-choice:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+#design-choice button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ivory);
+  font-size: .81rem;
+  line-height: 1.18;
+  font-weight: 600;
+  text-align: left;
+}
+#design-choice button[aria-pressed='true'] {
+  background: #00c2b511;
+  border-color: var(--turq);
+}
+#design-choice button:hover { color: var(--turq); }
+#design-choice button:focus-visible, .inspect-finish:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
+#painted-view img { border-radius: 6px; object-fit: cover; }
+#filament-view span { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 4px; }
+#filament-view i { width: 15px; height: 15px; border-radius: 50%; border: 1px solid #ffffff44; }
+@container painted-options (max-width: 298px) {
+  .finish-modes { display: flex; gap: 0; }
+  .finish-modes button { flex: 1; padding: 8px 4px; font-size: clamp(.7rem, 4.9cqi, .81rem); }
+  #design-choice:not([hidden]) { grid-template-columns: 1fr 1fr; }
+  #design-choice button {
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px 4px;
+    font-size: .78rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  #painted-view img { width: 32px; height: 32px; }
+  #filament-view span { padding: 0; }
+}
+.turntable:has(.inspect-finish) { position: relative; }
+.inspect-finish {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 24px;
+  padding: 8px 12px;
+  font-size: .78rem;
+  font-weight: 650;
+  color: var(--ink);
+  background: #f8f3e8eb;
+  border: 1px solid #aaa493;
+}
+.inspect-finish svg { width: 16px; height: 16px; }
+.inspect-finish:hover { background: white; }
+.turntable.close-up canvas { object-fit: cover; object-position: center top; }
+.figure-stage:has(.close-up) .nearby-figure { visibility: hidden; }
+#detail-picture .inspect-finish { bottom: 48px; right: 10px; }
+@media (max-width: 940px) {
+  #stage-view .turntable:has(.inspect-finish) label {
+    justify-self: start;
+    width: min(250px, calc(100% - 108px));
+  }
+  #stage-view .inspect-finish { right: 10px; bottom: 8px; }
+}
 #swatches, #color-presets, .figure-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 #swatches { margin: 14px 0 6px; gap: 6px; }
 .filament-chip {
@@ -177,6 +251,7 @@
 @media (max-width: 760px) {
   .figure-studio { grid-template-columns: minmax(0,1fr); }
   .figure-stage { min-height: clamp(260px, 70vw, 420px); }
+  .figure-stage.has-painting { min-height: clamp(324px, 95vw, 480px); }
   .figure-spec { padding: 21px; }
   .figure-spec h3 { font-size: clamp(36px, 8vw, 51px); }
   #feature-description, .figure-note { margin-top: 7px; }

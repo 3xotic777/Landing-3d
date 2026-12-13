@@ -71,7 +71,8 @@ export function mountGallery(openDetail) {
   let finish = white();
   let photoIndex = 0;
   const paintControls = mountFilaments($('filaments'), (next) => {
-    const changeView = next.design?.key !== finish.design?.key;
+    const changeView = next.design?.key !== finish.design?.key ||
+      Boolean(next.design?.painted) !== Boolean(finish.design?.painted);
     finish = next;
     finishByPiece.set(results[selection].id, next);
     if (changeView || !results[selection].model) showViewer(results[selection], display.getPose());
@@ -115,6 +116,11 @@ export function mountGallery(openDetail) {
     stagePhoto.setAttribute('aria-label', 'Siguiente fotografía de ' + piece.title);
     $('stage-category').textContent = 'Foto ' + (photoIndex + 1) + ' / ' + piece.images.length;
     $('figure-hint').textContent = hasAngles ? 'Toca o desliza para recorrer las fotos' : 'Fotografía del taller';
+    if (designFor(piece)?.painted) {
+      $('stage-category').textContent = 'Referencia · ' + (photoIndex + 1) + ' / ' + piece.images.length;
+      $('figure-note').textContent = 'Referencia digital. La impresión puede combinar hasta 4 colores.';
+      return;
+    }
     $('figure-note').textContent = 'La foto muestra el acabado original. Puedes elegir tus colores para cotizar.';
   }
 
@@ -145,7 +151,7 @@ export function mountGallery(openDetail) {
       } else showPhoto(piece);
       return;
     }
-    const portrait = portraitOf(piece);
+    const portrait = finish.design?.painted ? null : portraitOf(piece);
     picture.src = portrait ? portraitUrl(portrait) : imageUrl(piece.images[0]);
     picture.alt = piece.title;
     stagePhoto.disabled = true;
@@ -153,15 +159,18 @@ export function mountGallery(openDetail) {
     stageView.hidden = false;
     stageView.classList.add('loading-model');
     $('figure-hint').textContent = '';
-    $('figure-note').textContent = finish.design
-      ? 'Simulación del acabado. El tono puede variar con el filamento.'
-      : 'Vista aproximada del filamento y sus capas de color.';
+    $('figure-note').textContent = finish.design?.painted
+      ? 'Referencia digital con texturas. Elige «4 filamentos» para ver cómo se vería la impresión.'
+      : finish.design
+        ? 'Simulación del acabado. El tono puede variar con el filamento.'
+        : 'Vista aproximada del filamento y sus capas de color.';
     $('stage-category').textContent = 'Cargando la figura…';
     try {
       if (!(await display.open(stageView, piece.model, { colors: hexColors(finish), design: finish.design, pose }))) return;
       stagePhoto.hidden = true;
       stageView.classList.remove('loading-model');
-      $('stage-category').textContent = piece.model.startsWith('despiece/') ? 'Despiece · 360°' : 'Vista 360°';
+      $('stage-category').textContent = finish.design?.painted ? 'Referencia · 360°'
+        : piece.model.startsWith('despiece/') ? 'Despiece · 360°' : 'Vista 360°';
       $('figure-hint').textContent = 'Arrastra para girar';
     } catch {
       showPhoto(piece, true);
@@ -195,6 +204,7 @@ export function mountGallery(openDetail) {
     selection = index;
     const piece = results[index];
     const design = designFor(piece);
+    stageView.closest('.figure-stage').classList.toggle('has-painting', Boolean(design?.painted));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? (design?.defaultDesign ? { ...white(), design } : white());
     paintControls(finish, design);

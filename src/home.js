@@ -4,7 +4,7 @@ import './gallery.css';
 import './figure-studio.css';
 import { createModelDisplay } from './model-display.js';
 import { studioPrint, viewLabel } from './turntable.js';
-import { hexColors, isStudioPhoto, orderLink } from './filaments.js';
+import { designFor, hexColors, isStudioPhoto, orderLink } from './filaments.js';
 import { photoDesign } from './photo-design.js';
 icons();
 const $ = (id) => document.getElementById(id);
@@ -55,11 +55,20 @@ if ($('print-film')) {
   window.addEventListener('pagehide', rewindFilm);
   window.addEventListener('pageshow', syncFilm);
 }
-let current, currentFinish;
+let current, currentFinish, currentCategory;
+function describeDetail(photo) {
+  let label = currentCategory;
+  if (designFor(current)?.painted) {
+    if (photo || currentFinish.design?.painted) label += ' · Referencia pintada';
+    else if (currentFinish.design) label += ' · 4 filamentos';
+  }
+  $('detail-category').textContent = label;
+}
 const display = createModelDisplay();
 const dialog = $('piece-dialog');
 function showPhoto(path) {
   display.close();
+  describeDetail(true);
   const painted = $('detail-design');
   if (painted) {
     painted.textContent = 'Ver diseño';
@@ -93,6 +102,7 @@ async function rotateModel(button) {
   button.textContent = 'Cargando modelo…';
   try {
     if (!(await display.open($('detail-picture'), current.model, { colors: hexColors(currentFinish), design: currentFinish.design }))) return;
+    describeDetail(false);
     button.disabled = false;
     button.textContent = 'Volver a la foto';
     button.setAttribute('aria-pressed', 'true');
@@ -107,8 +117,8 @@ async function rotateModel(button) {
 function detail(piece, category, finish) {
   current = piece;
   currentFinish = finish;
+  currentCategory = category;
   $('detail-title').textContent = piece.title;
-  $('detail-category').textContent = category;
   $('detail-description').textContent = piece.description;
   $('detail-credit').textContent = piece.credit
     ? 'Modelo de ' + piece.credit

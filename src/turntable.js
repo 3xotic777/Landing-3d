@@ -1,3 +1,5 @@
+import { icon } from './icons.js';
+
 // Each sheet contains one revolution in six columns and four rows.
 const columns = 6;
 const frames = 24;
@@ -64,15 +66,23 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   const path = colors ? filamentSheet(model) : slug;
   if (!path) throw new Error('Vista no disponible');
   const sheet = new Image();
-  sheet.src = design ? '/disenos/' + design.key + '.webp' : (colors ? '/filamentos/' : '/giros/') + path + '.webp';
+  const zoom = design?.painted?.zoom;
+  if (zoom) {
+    const suffix = matchMedia('(max-width: 760px)').matches ? '-movil' : '';
+    sheet.src = '/disenos/pintados/' + design.key + suffix + '.webp';
+  } else {
+    sheet.src = design ? '/disenos/' + design.key + '.webp' : (colors ? '/filamentos/' : '/giros/') + path + '.webp';
+  }
   await sheet.decode();
 
   const canvas = document.createElement('canvas');
-  canvas.width = sheet.naturalWidth / columns;
-  canvas.height = sheet.naturalHeight / (frames / columns);
+  const w = sheet.naturalWidth / columns;
+  const h = sheet.naturalHeight / (frames / columns);
+  canvas.width = w;
+  canvas.height = h;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Vista giratoria de la pieza');
-  const ctx = canvas.getContext('2d', { willReadFrequently: Boolean(colors) });
+  canvas.setAttribute('aria-label', zoom ? 'Vista giratoria de la referencia pintada' : 'Vista giratoria de la pieza');
+  const ctx = canvas.getContext('2d', { willReadFrequently: Boolean(colors && !design) });
   if (!ctx) throw new Error('Vista no disponible');
 
   const label = document.createElement('label');
@@ -86,6 +96,22 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   host.replaceChildren(canvas, label);
   const firstFrame = openingFrames.get(model) ?? 0;
   let frame = pose?.frame ?? 0;
+  let closeup = false;
+  if (zoom) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'inspect-finish';
+    button.innerHTML = icon('search') + '<span>Acercar</span>';
+    button.setAttribute('aria-expanded', 'false');
+    button.onclick = () => {
+      closeup = !closeup;
+      host.classList.toggle('close-up', closeup);
+      button.lastElementChild.textContent = closeup ? 'Alejar' : 'Acercar';
+      button.setAttribute('aria-expanded', String(closeup));
+      draw(frame);
+    };
+    host.append(button);
+  }
   let palette;
   function setColors(next) {
     if (design) return;
@@ -96,10 +122,11 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     frame = ((value % frames) + frames) % frames;
     slider.value = String(frame);
     slider.setAttribute('aria-valuetext', (frame * 360 / frames) + ' grados');
-    const w = canvas.width, h = canvas.height;
     const sourceFrame = (firstFrame + frame) % frames;
-    ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(sheet, (sourceFrame % columns) * w, Math.floor(sourceFrame / columns) * h, w, h, 0, 0, w, h);
+    const height = closeup ? Math.round(h / zoom) : h;
+    if (canvas.height !== height) canvas.height = height;
+    ctx.clearRect(0, 0, w, height);
+    ctx.drawImage(sheet, (sourceFrame % columns) * w, Math.floor(sourceFrame / columns) * h, w, height, 0, 0, w, height);
     if (palette) applyInks(ctx, palette);
   }
   slider.oninput = () => draw(Number(slider.value));
@@ -118,5 +145,5 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   canvas.onlostpointercapture = () => { drag = null; };
   if (colors && !design) setColors(colors);
   else draw(frame);
-  return { setColors, getPose: () => ({ frame }), dispose() { canvas.remove(); label.remove(); } };
+  return { setColors, getPose: () => ({ frame }), dispose() { host.replaceChildren(); } };
 }

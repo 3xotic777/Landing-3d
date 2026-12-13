@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from 'cheerio/slim';
+import sharp from 'sharp';
 import { withPaths, piecePath, sectionPath } from '../src/catalog-paths.js';
 import { matchPath } from '../server/catalog.js';
 import { catalogPage, homeWithLinks, sitemap } from '../server/pages.js';
@@ -103,7 +104,7 @@ test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por im
   }
 });
 
-test('Las variantes de Tripo abren con cuatro colores y recursos para los tres modos del visor', () => {
+test('Las variantes de Tripo incluyen cuatro colores y recursos para los tres modos del visor', () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   for (const slug of ['link-bosque', 'kratos-guerrero', 'mario-aventura', 'link-accion', 'kratos-mini']) {
     const design = styles[slug];
@@ -112,6 +113,31 @@ test('Las variantes de Tripo abren con cuatro colores y recursos para los tres m
     for (const folder of ['disenos', 'giros', 'filamentos', 'filamentos/vistas', 'media']) {
       const file = new URL('../public/' + folder + '/' + slug + '.webp', import.meta.url);
       assert.equal(readFileSync(file).toString('ascii', 8, 12), 'WEBP', file.href);
+    }
+  }
+});
+
+test('Kratos y los dos Link tienen referencias pintadas, giros y fotos de detalle', async () => {
+  const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
+  const image = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url)));
+  const $ = render(section);
+  assert.equal($('#design-choice[hidden] button').length, 2);
+  for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion']) {
+    assert.ok(styles[id].painted.zoom > 1);
+    const paths = ['disenos/pintados/' + id, 'disenos/pintados/' + id + '-movil', 'disenos/' + id];
+    const sheets = await Promise.all(paths.map(path => image(path).metadata()));
+    const [desktop, mobile] = sheets;
+    assert.ok(desktop.width > mobile.width && mobile.height >= 4 * 720);
+    for (const sheet of sheets) {
+      assert.equal(sheet.format, 'webp');
+      assert.ok(sheet.hasAlpha);
+      assert.equal(sheet.width % 6, 0);
+      assert.equal(sheet.height % 4, 0);
+      assert.equal(sheet.width * desktop.height, desktop.width * sheet.height);
+    }
+    for (const angle of ['', '-detalle', '-perfil', '-reverso']) {
+      const photo = await image('media/' + id + angle).metadata();
+      assert.ok(photo.width >= 1200 && photo.height >= 900);
     }
   }
 });

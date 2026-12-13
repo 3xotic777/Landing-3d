@@ -2079,52 +2079,58 @@
     "defaultDesign": true
   },
   "link-bosque": {
+    "painted": {
+      "zoom": 1.7
+    },
     "inks": [
       [
-        "Cacao oscuro",
-        "#48232B",
-        "Botas, correas y tronco"
+        "Avellana",
+        "#9B4F1D",
+        "Cabello, botas y tronco"
       ],
       [
-        "Verde esmeralda",
-        "#069E57",
-        "Túnica, gorro y césped"
+        "Verde bosque",
+        "#006A42",
+        "Gorro, túnica y follaje"
       ],
       [
-        "Dorado",
-        "#FFBA1F",
-        "Cabello, hebillas y estrellas"
+        "Azul cielo",
+        "#34BEFF",
+        "Navi y ojos"
       ],
       [
-        "Crema cálido",
-        "#FFE2BE",
-        "Piel y hada"
+        "Vainilla",
+        "#FFE0BB",
+        "Piel y bordados"
       ]
     ],
     "name": "El bosque de Kokiri",
     "defaultDesign": true
   },
   "kratos-guerrero": {
+    "painted": {
+      "zoom": 2.35
+    },
     "inks": [
       [
         "Ceniza",
-        "#F5DFCB",
-        "Piel y filos"
+        "#F1E4D9",
+        "Piel y remates claros"
       ],
       [
-        "Obsidiana",
-        "#30232B",
-        "Barba y cuero"
+        "Café profundo",
+        "#302021",
+        "Barba, cuero y botas"
       ],
       [
         "Carmesí",
-        "#ED112A",
+        "#E72031",
         "Tatuaje y faldón"
       ],
       [
-        "Bronce",
-        "#CF833D",
-        "Armadura y brazales"
+        "Cobre",
+        "#B06735",
+        "Correas, armadura y brazales"
       ]
     ],
     "name": "Ceniza de Esparta",
@@ -2157,26 +2163,29 @@
     "defaultDesign": true
   },
   "link-accion": {
+    "painted": {
+      "zoom": 2.4
+    },
     "inks": [
       [
         "Verde Hyrule",
-        "#108947",
+        "#098A45",
         "Túnica y gorro"
       ],
       [
-        "Tinta azul",
-        "#262038",
-        "Botas, guantes, correas y escudo"
+        "Cuero",
+        "#4C271B",
+        "Guantes, botas, correas y escudo"
       ],
       [
-        "Oro solar",
-        "#FFB518",
+        "Miel",
+        "#F5AE33",
         "Cabello, hebillas y emblemas"
       ],
       [
-        "Crema melocotón",
-        "#FFDFBF",
-        "Rostro, pantalón y camiseta"
+        "Marfil",
+        "#FFEAD2",
+        "Piel, pantalón y camiseta"
       ]
     ],
     "name": "Guardián de Hyrule",

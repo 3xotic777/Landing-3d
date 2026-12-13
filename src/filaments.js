@@ -31,7 +31,11 @@ export const colorLabel = ({ slots }) => slots.length === 1 && slots[0] === 0
 export function orderLink(title, finish) {
   const link = new URL(whatsapp);
   if (finish.design) {
-    const { name, inks } = finish.design;
+    const { name, inks, painted } = finish.design;
+    if (painted) {
+      link.searchParams.set('text', 'Hola, vi la referencia pintada «' + name + '» de «' + title + '». ¿Qué detalles y colores se pueden lograr en mi figura y cuánto costaría?');
+      return link.href;
+    }
     const details = inks.map(([ink, , zone]) => ink + ' (' + zone + ')').join(', ');
     link.searchParams.set('text', 'Hola, quiero cotizar «' + title + '» con el acabado Con diseño «' + name + '». Filamentos: ' + details + '.');
     return link.href;
@@ -49,6 +53,9 @@ export function mountFilaments(container, onChange) {
   const help = container.querySelector('#color-help');
   const designed = container.querySelector('#piece-design');
   const legend = container.querySelector('#design-legend');
+  const variants = container.querySelector('#design-choice');
+  const painted = container.querySelector('#painted-view');
+  const printed = container.querySelector('#filament-view');
   let available;
   let finish = white();
 
@@ -92,16 +99,36 @@ export function mountFilaments(container, onChange) {
   mix.onclick = () => select({ mix: true, slots: [...finish.slots] });
 
   designed.onclick = () => {
-    if (available) select({ mix: false, slots: finish.slots, design: available });
+    if (available && !finish.design) select({ mix: false, slots: finish.slots, design: available });
+  };
+  painted.onclick = () => {
+    if (available?.painted && !finish.design?.painted) select({ ...finish, design: available });
+  };
+  printed.onclick = () => {
+    if (finish.design?.painted) select({ ...finish, design: { ...available, painted: null } });
   };
   function show(next, design = available) {
     available = design;
     designed.hidden = !available;
     designed.setAttribute('aria-pressed', String(Boolean(next.design)));
     palette.hidden = Boolean(next.design);
-    legend.hidden = !next.design;
+    variants.hidden = !next.design || !available?.painted;
+    if (!variants.hidden) {
+      painted.setAttribute('aria-pressed', String(Boolean(next.design.painted)));
+      printed.setAttribute('aria-pressed', String(!next.design.painted));
+      const preview = '/media/' + available.key + '-detalle.webp';
+      const img = painted.querySelector('img');
+      if (img.getAttribute('src') !== preview) img.src = preview;
+      printed.querySelector('span').replaceChildren(...available.inks.map(([, hex]) => {
+        const dot = el('i');
+        dot.style.backgroundColor = hex;
+        return dot;
+      }));
+    }
+    container.querySelector('h4').textContent = available?.painted ? 'Color y acabado' : 'Color de impresión';
+    legend.hidden = !next.design || Boolean(next.design.painted);
     legend.replaceChildren();
-    if (next.design) {
+    if (!legend.hidden) {
       for (const [ink, hex, zone] of next.design.inks) {
         const entry = el('li');
         const chip = el('i');
