@@ -70,9 +70,15 @@ test('Videojuegos e Ingeniería tienen portadas y fichas enlazadas desde el HTML
       { id: 'k', section_id: 'v', model: null, title: 'Kratos · God of War', images: ['/media/kratos.webp'] },
       { id: 'e', section_id: 'i', model: 'giro/escuadra-ranurada', title: 'Escuadra de montaje ranurada',
         images: ['/media/escuadra-ranurada.webp'] },
+      { id: 'l', section_id: 'v', model: 'giro/link-bosque', title: 'Link y Navi en el bosque',
+        images: ['/media/link-bosque.webp'] },
     ],
   });
   const home = load(homeWithLinks(html, sample));
+  const games = home('#collection-wall a[data-art="videojuegos"]');
+  assert.equal(games.find('.poster-art').attr('src'), '/colecciones/videojuegos.webp');
+  assert.equal(games.find('.poster-credit').text(), 'Link y Navi en el bosque');
+  assert.equal(games.find('.poster-count').text(), '2 piezas');
   const map = load(sitemap(sample), { xmlMode: true });
   const urls = map('loc').toArray().map(el => map(el).text());
   for (const [i, path] of ['/videojuegos/kratos-god-of-war/', '/ingenieria/escuadra-de-montaje-ranurada/'].entries()) {
