@@ -9,50 +9,52 @@ import { photoDesign } from './photo-design.js';
 icons();
 const $ = (id) => document.getElementById(id);
 document.querySelectorAll('[data-wa]').forEach((a) => (a.href = whatsapp));
-const film = $('print-film'),
-  toggle = $('movie-toggle'),
-  motion = matchMedia('(prefers-reduced-motion: reduce)');
-const filmLabel = () => {
-  const label = film.paused ? 'Reproducir animación' : 'Pausar animación';
-  toggle.title = label;
-  toggle.setAttribute('aria-label', label);
-  toggle.innerHTML = icon(film.paused ? 'play' : 'pause');
-};
-film.addEventListener('play', filmLabel);
-film.addEventListener('pause', filmLabel);
-let playRequested = !motion.matches;
-let inView = false;
-function syncFilm() {
-  if (playRequested && inView && !document.hidden) film.play().catch(filmLabel);
-  else film.pause();
+if ($('print-film')) {
+  const film = $('print-film'),
+    toggle = $('movie-toggle'),
+    motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const filmLabel = () => {
+    const label = film.paused ? 'Reproducir animación' : 'Pausar animación';
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+    toggle.innerHTML = icon(film.paused ? 'play' : 'pause');
+  };
+  film.addEventListener('play', filmLabel);
+  film.addEventListener('pause', filmLabel);
+  let playRequested = !motion.matches;
+  let inView = false;
+  function syncFilm() {
+    if (playRequested && inView && !document.hidden) film.play().catch(filmLabel);
+    else film.pause();
+  }
+  function rewindFilm() {
+    film.pause();
+    if (film.currentTime > 0) film.currentTime = 0;
+  }
+  toggle.onclick = () => {
+    playRequested = film.paused;
+    if (playRequested) film.play().catch(filmLabel);
+    else film.pause();
+  };
+  motion.addEventListener('change', () => {
+    playRequested = !motion.matches;
+    syncFilm();
+  });
+  // A visit via #catalogo should still start with an empty bed when scrolling up.
+  // Preserve a frame the visitor explicitly paused to look at.
+  const visibleFraction = 0.35;
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.intersectionRatio >= visibleFraction;
+      if (!inView && playRequested) rewindFilm();
+      else syncFilm();
+    },
+    { threshold: visibleFraction },
+  ).observe(film);
+  document.addEventListener('visibilitychange', syncFilm);
+  window.addEventListener('pagehide', rewindFilm);
+  window.addEventListener('pageshow', syncFilm);
 }
-function rewindFilm() {
-  film.pause();
-  if (film.currentTime > 0) film.currentTime = 0;
-}
-toggle.onclick = () => {
-  playRequested = film.paused;
-  if (playRequested) film.play().catch(filmLabel);
-  else film.pause();
-};
-motion.addEventListener('change', () => {
-  playRequested = !motion.matches;
-  syncFilm();
-});
-// A visit via #catalogo should still start with an empty bed when scrolling up.
-// Preserve a frame the visitor explicitly paused to look at.
-const visibleFraction = 0.35;
-new IntersectionObserver(
-  ([entry]) => {
-    inView = entry.intersectionRatio >= visibleFraction;
-    if (!inView && playRequested) rewindFilm();
-    else syncFilm();
-  },
-  { threshold: visibleFraction },
-).observe(film);
-document.addEventListener('visibilitychange', syncFilm);
-window.addEventListener('pagehide', rewindFilm);
-window.addEventListener('pageshow', syncFilm);
 let current, currentFinish;
 const display = createModelDisplay();
 const dialog = $('piece-dialog');

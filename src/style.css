@@ -454,6 +454,43 @@ footer {
 .contact p:not(.eyebrow) {
   color: #c7d0c6;
 }
+.contact .text-link {
+  margin-top: 12px;
+}
+.catalogue[data-section-id] {
+  padding-top: clamp(22px, 2.6vw, 44px);
+}
+.catalog-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--turq);
+  font-size: .88rem;
+  font-weight: 700;
+}
+.catalog-trail a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.collection-description {
+  max-width: 68ch;
+  line-height: 1.55;
+  margin: -8px 0 20px;
+  color: #d0c6b5;
+}
+.catalogue:has(#piece-search:not(:placeholder-shown)) .collection-description {
+  display: none;
+}
+@media (scripting: none) {
+  .gallery-search, .figure-arrow, #open-piece, #filaments, #movie-toggle,
+  #figure-note, .stage-readout, .film-controls, #catalog-status:empty {
+    display: none !important;
+  }
+  .study-photo {
+    pointer-events: none;
+  }
+}
 .footer-inner {
   justify-content: space-between;
   padding-block: 24px;

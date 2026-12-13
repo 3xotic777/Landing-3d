@@ -1,22 +1,14 @@
 import { catalog, el, icon, imageUrl } from './shared.js';
+import { sectionPath, piecePath } from './catalog-paths.js';
 import { designFor, hexColors, mountFilaments, orderLink, pieceKey, white } from './filaments.js';
 import { filamentSheet } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
+import { portraitOf, portraitUrl } from './portraits.js';
 
-// Each studio portrait belongs to a specific model and its original cover.
-// Edited covers and new collections use the images chosen in the panel.
-const portraits = [
-  ['marea', 'marea', 'marea'],
-  ['giro/escudo-millonarios', 'escudo-millonarios', 'futbol'],
-  ['dragon-cristal', 'dragon-cristal', 'cristal'],
-  ['giro/mano-anillos', 'mano-anillos', 'joyas'],
-  ['coleccion/figura-anime', 'figura-anime', 'personajes'],
-  ['coleccion/esfera-navidena', 'esfera-navidena', 'navidad'],
-  ['calavera', 'calavera', 'halloween'],
-];
 const $ = (id) => document.getElementById(id);
+const modified = (event) => event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
 const pieceCount = (n) => n + (n === 1 ? ' pieza' : ' piezas');
 const normalize = (value) =>
   value
@@ -24,16 +16,10 @@ const normalize = (value) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 const pad = (n) => String(n).padStart(2, '0');
-const portraitOf = (piece) =>
-  portraits.find(
-    ([model, source]) =>
-      piece.model === model && piece.images[0] === '/media/' + source + '.webp',
-  )?.[2];
-const portraitUrl = (name) => '/colecciones/' + name + '.webp';
 
 function collectionPoster(section, pieces) {
   const card = el('a', 'collection-poster');
-  card.href = '#catalogo/' + section.id;
+  card.href = sectionPath(section);
   card.setAttribute(
     'aria-label',
     section.name + ', ' + pieceCount(pieces.length),
@@ -62,6 +48,7 @@ function collectionPoster(section, pieces) {
 }
 
 export function mountGallery(openDetail) {
+  const page = $('catalogo').dataset;
   const search = $('piece-search');
   const wall = $('collection-wall');
   const exhibit = $('exhibit');
@@ -71,7 +58,11 @@ export function mountGallery(openDetail) {
   let results = [],
     selection = 0,
     section = null;
-  const names = new Map();
+  const sectionsById = new Map();
+  const categoryOf = (piece) => sectionsById.get(piece.section_id);
+  const linkTo = (piece) => piecePath(categoryOf(piece), piece);
+  const hasLegacyRoute = () => location.hash.startsWith('#catalogo/');
+  const onPiecePage = () => page.pieceId && !search.value.trim() && !hasLegacyRoute();
   const display = createModelDisplay();
   const stagePhoto = $('stage-photo');
   const stageView = $('stage-view');
@@ -155,7 +146,7 @@ export function mountGallery(openDetail) {
     if (viewedPiece === piece.id) return;
     viewedPiece = piece.id;
     track('view_item', {
-      items: [{ item_id: piece.id, item_name: piece.title, item_category: names.get(piece.section_id) }],
+      items: [{ item_id: piece.id, item_name: piece.title, item_category: categoryOf(piece)?.name }],
     });
   }
   function measureCollection(heading) {
@@ -181,7 +172,15 @@ export function mountGallery(openDetail) {
     finish = finishByPiece.get(piece.id) ?? (design?.defaultDesign ? { ...white(), design } : white());
     paintControls(finish, design);
     $('figure-order').href = orderLink(piece.title, finish);
-    $('feature-title').textContent = piece.title;
+    const title = $('feature-title');
+    if (page.pieceId === piece.id) title.textContent = piece.title;
+    else {
+      const link = el('a', 'piece-permalink', piece.title);
+      link.href = linkTo(piece);
+      link.title = 'Abrir página de ' + piece.title;
+      link.insertAdjacentHTML('beforeend', icon('upRight'));
+      title.replaceChildren(link);
+    }
     $('feature-description').textContent = piece.description;
     $('stage-page').textContent = pad(index + 1) + ' / ' + pad(results.length);
     for (const [direction, offset] of [['prev', -1], ['next', 1]]) {
@@ -194,9 +193,10 @@ export function mountGallery(openDetail) {
       preview.hidden = !sheet || results.length < 3 || (!piece.model && !design);
       if (!preview.hidden) preview.src = '/filamentos/vistas/' + sheet + '.webp';
     }
-    Array.from(strip.children).forEach((button, i) =>
-      button.setAttribute('aria-pressed', String(i === index)),
-    );
+    Array.from(strip.children).forEach((tile, i) => {
+      if (i === index) tile.setAttribute('aria-current', 'true');
+      else tile.removeAttribute('aria-current');
+    });
     if (reveal) {
       const tile = strip.children[index];
       strip.scrollLeft = tile.offsetLeft - (strip.clientWidth - tile.clientWidth) / 2;
@@ -204,10 +204,32 @@ export function mountGallery(openDetail) {
     showViewer(piece);
     if (measure) measurePiece(piece);
   }
-  const step = (offset) => showPiece((selection + results.length + offset) % results.length, true);
+  // Keep a dedicated page's URL, breadcrumb and product heading in sync.
+  // Collections and search results allow in-place browsing without history entries.
+  function step(offset) {
+    const index = (selection + results.length + offset) % results.length;
+    if (onPiecePage()) location.assign(linkTo(results[index]));
+    else showPiece(index, true);
+  }
+  strip.addEventListener('keydown', (event) => {
+    if (modified(event)) return;
+    const tile = event.target.closest('.piece-tile');
+    if (!tile) return;
+    if (event.key === ' ') {
+      event.preventDefault();
+      tile.click();
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      const offset = event.key === 'ArrowLeft' ? -1 : 1;
+      const index = Array.from(strip.children).indexOf(tile);
+      const next = (index + results.length + offset) % results.length;
+      strip.children[next].focus();
+      if (!onPiecePage() && next !== selection) showPiece(next, true);
+    }
+  });
   $('open-piece').onclick = () => {
     const piece = results[selection];
-    openDetail(piece, names.get(piece.section_id) || '', finish);
+    openDetail(piece, categoryOf(piece)?.name || '', finish);
   };
   $('retry-figure').onclick = () => showViewer(results[selection]);
   $('piece-prev').onclick = () => step(-1);
@@ -242,11 +264,12 @@ export function mountGallery(openDetail) {
   function render() {
     viewedPiece = null;
     const query = normalize(search.value.trim());
-    const [scope, requestedKey] = location.hash.slice('#catalogo/'.length).split('/');
-    section =
-      location.hash.startsWith('#catalogo/') &&
-      sections.find((s) => s.id === scope);
-    const all = location.hash === '#catalogo/todas';
+    const legacy = hasLegacyRoute();
+    const [scope, requestedKey] = legacy
+      ? location.hash.slice('#catalogo/'.length).split('/')
+      : [page.sectionId, page.pieceId];
+    section = sectionsById.get(scope);
+    const all = scope === 'todas';
     const overview = !query && !section && !all;
     wall.hidden = $('gallery-foot').hidden = !overview;
     $('back-collections').hidden = overview;
@@ -264,12 +287,14 @@ export function mountGallery(openDetail) {
       display.close();
       if (!sections.length)
         status.textContent = 'El taller está preparando sus colecciones.';
+      else if (scope)
+        status.textContent = 'Esta colección ya no está disponible. Explora las demás colecciones.';
       $('see-all').hidden = !pieces.length;
       return;
     }
     results = query
       ? pieces.filter((p) =>
-          normalize(p.title + ' ' + (names.get(p.section_id) || '')).includes(
+          normalize(p.title + ' ' + (categoryOf(p)?.name || '')).includes(
             query,
           ),
         )
@@ -282,6 +307,22 @@ export function mountGallery(openDetail) {
         ? 'Índice de piezas'
         : 'Piezas de la colección';
     $('index-count').textContent = String(results.length);
+    const hasRequest = section && !query && requestedKey;
+    const requested = hasRequest
+      ? results.findIndex((piece) =>
+          piece.id === requestedKey || (legacy && pieceKey(piece) === requestedKey),
+        )
+      : -1;
+    // A shared link can outlive the piece or a move to another collection.
+    if (hasRequest && requested < 0) {
+      display.close();
+      exhibit.hidden = true;
+      const moved = pieces.find((piece) => piece.id === requestedKey);
+      const link = el('a', 'gallery-link', 'Ver ' + (moved?.title || section.name));
+      link.href = moved ? linkTo(moved) : sectionPath(section);
+      status.append('Esta pieza ya no está en la colección. ', link);
+      return;
+    }
     if (!results.length) {
       display.close();
       exhibit.hidden = true;
@@ -308,27 +349,32 @@ export function mountGallery(openDetail) {
       return;
     }
     const thumbs = results.map((p, i) => {
-      const b = el('button', 'piece-tile');
+      const tile = el('a', 'piece-tile');
+      tile.href = linkTo(p);
       const img = el('img');
       img.alt = '';
       img.src = imageUrl(p.images[0]);
       img.loading = 'lazy';
       img.decoding = 'async';
-      b.append(img, el('span', '', p.title));
-      b.onclick = () => showPiece(i);
-      return b;
+      tile.append(img, el('span', '', p.title));
+      // Preserve normal link behavior on product pages and for new tabs.
+      tile.onclick = (event) => {
+        if (event.button !== 0 || modified(event)) return;
+        if (onPiecePage() && i !== selection) return;
+        event.preventDefault();
+        if (i !== selection) showPiece(i);
+      };
+      return tile;
     });
     strip.replaceChildren(...thumbs);
     strip.scrollTo(0, 0);
-    const requested = section && !query && requestedKey
-      ? results.findIndex((piece) => pieceKey(piece) === requestedKey)
-      : -1;
     // Typing rerenders results on every keystroke. Only measure actual browsing.
     if (!query) measureCollection(heading);
     if (requested >= 0) {
       const piece = results[requested];
-      const design = designFor(piece);
-      if (design) finishByPiece.set(piece.id, { ...white(), design });
+      const design = legacy && designFor(piece);
+      if (design && !finishByPiece.has(piece.id))
+        finishByPiece.set(piece.id, { ...white(), design });
       showPiece(requested, true);
     } else showPiece(0, false, !query);
   }
@@ -339,19 +385,27 @@ export function mountGallery(openDetail) {
   }
   function back() {
     search.value = '';
-    if (location.hash !== '#catalogo') location.hash = 'catalogo';
+    if (page.sectionId) location.assign('/#catalogo');
+    else if (location.hash !== '#catalogo') location.hash = 'catalogo';
     else {
       render();
       focusHeading();
     }
   }
-  $('back-collections').onclick = back;
+  const backLink = $('back-collections');
+  if (!page.sectionId || !backLink.matches('a[href]')) {
+    backLink.onclick = (event) => {
+      if (modified(event)) return;
+      event.preventDefault();
+      back();
+    };
+  }
 
   async function load() {
-    status.textContent = 'Cargando las colecciones…';
+    if (!wall.childElementCount && exhibit.hidden) status.textContent = 'Cargando las colecciones…';
     try {
       ({ sections, pieces } = await catalog());
-      for (const s of sections) names.set(s.id, s.name);
+      for (const s of sections) sectionsById.set(s.id, s);
       wall.replaceChildren(
         ...sections.map((s) =>
           collectionPoster(
@@ -366,7 +420,7 @@ export function mountGallery(openDetail) {
         ' · ' +
         pieceCount(pieces.length);
       render();
-      if (location.hash.startsWith('#catalogo/')) focusHeading();
+      if (hasLegacyRoute()) focusHeading();
     } catch {
       const retry = el('button', 'gallery-link', 'Volver a intentar');
       retry.onclick = load;
@@ -379,8 +433,10 @@ export function mountGallery(openDetail) {
   search.addEventListener('input', () => {
     if (pieces) render();
   });
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', (event) => {
     if (!pieces) return;
+    if (page.sectionId && !hasLegacyRoute() &&
+        !new URL(event.oldURL).hash.startsWith('#catalogo/')) return;
     search.value = '';
     render();
     if (location.hash.startsWith('#catalogo')) focusHeading();

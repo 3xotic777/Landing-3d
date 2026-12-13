@@ -6,6 +6,14 @@ Galería de colecciones de impresión 3D con búsqueda por pieza o categoría. E
 
 Usa Node.js 24. Instala las dependencias con `npm ci` y arranca el sitio con `npm run dev`. `npm run build` genera el sitio público y el panel en `dist/`. Vercel publica la rama `main` con el preset Vite.
 
+## Búsqueda y catálogo
+
+La portada incluye las colecciones al compilar y las actualiza en el navegador desde Supabase. La función `api/catalogo.js` genera el mapa del sitio, las colecciones y las fichas con el catálogo público y la plantilla de Vite. No necesita claves privadas. Los cambios en el panel aparecen en las páginas y en el mapa al renovarse la caché de Vercel. Al renombrar una pieza o colección, verifica sus enlaces compartidos porque su dirección deriva del nombre.
+
+Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragones/` y `/dragones/dragon-de-cristal/` con el mismo renderizado. El servidor debe devolver 404 para piezas inexistentes. Una carpeta estática por sí sola no ejecuta la función.
+
+Conserva la etiqueta pública de verificación de Google en `index.html`. En [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Fcapaco3d.com%2F) puedes consultar qué búsquedas llevan visitas, revisar la indexación e inspeccionar una URL. Los precios se acuerdan por cotización, por eso las fichas no declaran ofertas, precios ni valoraciones.
+
 ## Google Analytics 4
 
 La cuenta del taller contiene la propiedad **Capa a Capa 3D · capaco3d.com**. Su flujo web usa el ID público `G-Q6FDSK52RM` en `src/analytics.js`. La etiqueta solo se carga tras aceptar cookies en el dominio de producción, tanto en la portada como en `/cotizar/`. El panel, los entornos de desarrollo y las vistas previas de Vercel quedan excluidos. El botón **Privacidad** del pie permite cambiar la elección.

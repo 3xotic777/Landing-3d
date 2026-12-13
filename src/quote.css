@@ -1,6 +1,6 @@
 .quote-page [hidden] { display: none !important; }
 .quote-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); align-items: start; gap: clamp(32px,7vw,110px); padding-block: clamp(42px,6vw,96px); }
-.quote-intro h1 { font-size: clamp(3.5rem,6vw,6rem); }
+.quote-intro h1 { font-size: clamp(2.5rem,5.45vw,4.75rem); }
 .quote-intro h1 em { display: block; color: var(--turq); }
 .quote-intro p, #sent p { margin-block: 20px; line-height: 1.55; }
 .quote-intro p { max-width: 45ch; }
@@ -24,9 +24,19 @@
 .quote-card .button { margin-top: 20px; border-radius: 40px; }
 .quote-card .mint:hover { color: var(--ink); }
 .quote-check { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 50%; background: var(--turq); font-size: 24px; }
+.quote-faq { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; row-gap: 20px; padding-top: clamp(28px,4vw,54px); border-top: 1px solid var(--line); }
+.quote-faq h2 { font-size: clamp(2.2rem,4.3vw,4.2rem); }
+.quote-faq details { border-bottom: 1px solid var(--line); }
+.quote-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 18px; list-style: none; font-weight: 700; cursor: pointer; }
+.quote-faq summary::-webkit-details-marker { display: none; }
+.quote-faq summary::after { content: '+'; color: var(--turq); font-size: 1.5rem; line-height: 1; }
+.quote-faq details[open] summary::after { content: '−'; }
+.quote-faq summary:focus-visible { outline: 2px solid var(--turq); outline-offset: 3px; }
+.quote-faq p { padding-bottom: 20px; line-height: 1.55; color: var(--muted); }
+.quote-faq a { color: var(--turq); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 @media(max-width:720px) {
   .quote-layout { grid-template-columns: minmax(0,1fr); gap: 22px; padding-block: 30px; }
-  .quote-intro h1 { font-size: clamp(2.9rem,9.5vw,4rem); }
-  .quote-intro p { margin-bottom: 0; }
+  .quote-intro h1 { font-size: clamp(2.15rem,10.6vw,4rem); }
+  .quote-intro p { margin-block: 16px 0; }
   .quote-sculpture { display: none; }
 }

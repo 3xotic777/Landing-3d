@@ -1,0 +1,53 @@
+import { createClient } from '@supabase/supabase-js';
+import { publishableKey, queryCatalog, supabaseUrl } from '../src/catalog-data.js';
+import { catalogPage, sitemap } from './pages.js';
+
+const db = createClient(supabaseUrl, publishableKey, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+});
+
+export const publicCatalog = () => queryCatalog(db);
+
+// Only accept catalog paths. Keep /admin, /cotizar, files and API functions separate.
+export function matchPath(pathname) {
+  if (pathname === '/sitemap.xml') return { map: true };
+  const parts = /^\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(pathname);
+  if (!parts || ['api', 'admin', 'cotizar'].includes(parts[1])) return null;
+  return { section: parts[1], piece: parts[2] };
+}
+
+export async function respond(req, res, route, template) {
+  res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+  function fail(code, message) {
+    res.statusCode = code;
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end('<!doctype html><html lang="es-CO"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
+      message + ' | Capa a Capa 3D</title><h1>' + message + '</h1><a href="/#catalogo">Ver colecciones</a></html>');
+  }
+  if (!['GET', 'HEAD'].includes(req.method)) {
+    res.setHeader('Allow', 'GET, HEAD');
+    return fail(405, 'Método no permitido');
+  }
+  if (!route) return fail(404, 'Página no encontrada');
+  try {
+    const data = await publicCatalog();
+    let body;
+    if (route.map) {
+      body = sitemap(data);
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    } else {
+      const section = data.sections.find(s => s.slug === route.section);
+      const piece = route.piece && data.pieces.find(p => p.section_id === section?.id && p.slug === route.piece);
+      if (!section || (route.piece && !piece)) return fail(404, 'Página no encontrada');
+      body = catalogPage(await template(), data, section, piece);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    }
+    res.setHeader('Vercel-CDN-Cache-Control', 'public, s-maxage=120, stale-while-revalidate=300');
+    res.end(req.method === 'HEAD' ? undefined : body);
+  } catch (err) {
+    console.error('No se pudo mostrar el catálogo', err.message);
+    res.setHeader('Retry-After', '60');
+    fail(503, 'El catálogo no está disponible en este momento');
+  }
+}

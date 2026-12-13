@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/catalogo.js": { "includeFiles": "dist/index.html" }
+  },
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "^/sitemap\\.xml$", "dest": "/api/catalogo?path=/sitemap.xml" },
+    { "src": "^/([a-z0-9-]+(?:/[a-z0-9-]+)?)/?$", "dest": "/api/catalogo?path=/$1" }
+  ]
+}
