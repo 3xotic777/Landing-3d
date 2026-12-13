@@ -217,6 +217,40 @@
   --room: #322f2f;
   --glow: #645848;
 }
+.collection-poster[data-art='videojuegos'] {
+  --room: #301f31;
+  --glow: #934133;
+  --letter: #ffedd1;
+}
+.collection-poster[data-art='ingenieria'] {
+  --room: #102537;
+  --glow: #256079;
+  --letter: #ecf8fa;
+}
+.collection-poster[data-art='ingenieria']::before {
+  background:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.collection-wall .collection-poster:is([data-art='videojuegos'],[data-art='ingenieria']) .poster-caption h3 {
+  font-size: min(var(--title-size), 19cqi);
+  overflow-wrap: normal;
+}
+.collection-wall .collection-poster[data-art='ingenieria'] .poster-art {
+  width: 48%;
+  right: 2%;
+  top: 16%;
+  height: 71%;
+}
+.drawing-quote {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: .88rem;
+  color: var(--turq);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .poster-art {
   position: absolute;
   z-index: -1;
@@ -400,6 +434,10 @@
     width: 49%;
     right: 0;
   }
+  .collection-wall .collection-poster[data-art='videojuegos']:nth-child(7n + 1) .poster-art {
+    width: 46%;
+    right: 3%;
+  }
   .collection-wall .collection-poster:nth-child(7n + 1) h3 {
     --title-size: clamp(43px, 8vw, 58px);
   }
@@ -432,6 +470,24 @@
   }
   .collection-poster:not(:nth-child(7n + 1)) .poster-credit {
     display: none;
+  }
+  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) .poster-caption {
+    width: 55%;
+  }
+  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) h3 {
+    --title-size: clamp(43px, 8vw, 58px);
+  }
+  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) .poster-art {
+    width: 48%;
+    right: 1%;
+    top: 20%;
+    height: 67%;
+  }
+  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) .poster-credit {
+    display: block;
   }
   .poster-top {
     align-items: flex-start;

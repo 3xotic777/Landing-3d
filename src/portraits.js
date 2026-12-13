@@ -8,6 +8,8 @@ const portraits = [
   ['coleccion/figura-anime', 'figura-anime', 'personajes'],
   ['coleccion/esfera-navidena', 'esfera-navidena', 'navidad'],
   ['calavera', 'calavera', 'halloween'],
+  [null, 'kratos', 'videojuegos'],
+  ['giro/escuadra-ranurada', 'escuadra-ranurada', 'ingenieria'],
 ];
 export const portraitOf = (piece) =>
   portraits.find(

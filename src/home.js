@@ -3,8 +3,8 @@ import { mountGallery } from './gallery.js';
 import './gallery.css';
 import './figure-studio.css';
 import { createModelDisplay } from './model-display.js';
-import { viewLabel } from './turntable.js';
-import { hexColors, orderLink } from './filaments.js';
+import { studioPrint, viewLabel } from './turntable.js';
+import { hexColors, isStudioPhoto, orderLink } from './filaments.js';
 import { photoDesign } from './photo-design.js';
 icons();
 const $ = (id) => document.getElementById(id);
@@ -67,6 +67,9 @@ function showPhoto(path) {
   }
   const img = el('img');
   img.src = imageUrl(path);
+  if (!currentFinish.design && isStudioPhoto(current, path)) {
+    studioPrint(path, hexColors(currentFinish)).then(src => { img.src = src; }).catch(() => {});
+  }
   img.alt = current.title;
   $('detail-picture').replaceChildren(img);
   $('detail-thumbs')

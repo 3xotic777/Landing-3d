@@ -1,7 +1,7 @@
 import { catalog, el, icon, imageUrl } from './shared.js';
 import { sectionPath, piecePath } from './catalog-paths.js';
-import { designFor, hexColors, mountFilaments, orderLink, pieceKey, white } from './filaments.js';
-import { filamentSheet } from './turntable.js';
+import { designFor, hexColors, isStudioPhoto, mountFilaments, orderLink, pieceKey, white } from './filaments.js';
+import { filamentSheet, studioPrint } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
@@ -74,27 +74,54 @@ export function mountGallery(openDetail) {
     const changeView = next.design?.key !== finish.design?.key;
     finish = next;
     finishByPiece.set(results[selection].id, next);
-    if (changeView) showViewer(results[selection], display.getPose());
+    if (changeView || !results[selection].model) showViewer(results[selection], display.getPose());
     else display.setColors(hexColors(next));
     $('figure-order').href = orderLink(results[selection].title, next);
   });
 
-  function showPhoto(piece, failed = false) {
+  let photoRequest = 0;
+  async function showPhoto(piece, failed = false) {
+    const request = ++photoRequest;
+    const path = piece.images[photoIndex];
+    const studio = isStudioPhoto(piece, path);
     const hasAngles = piece.images.length > 1;
     stageView.hidden = true;
     stagePhoto.hidden = false;
     stagePhoto.disabled = !hasAngles;
-    picture.src = imageUrl(piece.images[photoIndex]);
+    stagePhoto.classList.toggle('sculpture', Boolean(studio));
+    $('retry-figure').hidden = !failed;
+    if (studio) {
+      const view = (photoIndex + 1) + ' / ' + piece.images.length;
+      picture.alt = piece.title + ', vista ' + view;
+      stagePhoto.setAttribute('aria-label', 'Ver otro ángulo de ' + piece.title);
+      $('stage-category').textContent = 'Diseño 3D · ' + view;
+      $('figure-hint').textContent = hasAngles ? 'Toca o desliza para cambiar de vista' : '';
+      $('figure-note').textContent = 'Vista digital de la figura. El tono puede variar con el filamento.';
+      if (!finish.design) {
+        try {
+          const preview = await studioPrint(path, hexColors(finish));
+          if (request === photoRequest) picture.src = preview;
+          return;
+        } catch {
+          if (request !== photoRequest) return;
+          $('figure-note').textContent = 'Vista del diseño original. Los colores elegidos se incluirán en tu cotización.';
+        }
+      }
+      picture.src = imageUrl(path);
+      return;
+    }
+    picture.src = imageUrl(path);
     picture.alt = piece.title + ', foto ' + (photoIndex + 1);
     stagePhoto.setAttribute('aria-label', 'Siguiente fotografía de ' + piece.title);
     $('stage-category').textContent = 'Foto ' + (photoIndex + 1) + ' / ' + piece.images.length;
     $('figure-hint').textContent = hasAngles ? 'Toca o desliza para recorrer las fotos' : 'Fotografía del taller';
     $('figure-note').textContent = 'La foto muestra el acabado original. Puedes elegir tus colores para cotizar.';
-    $('retry-figure').hidden = !failed;
   }
 
   async function showViewer(piece, pose) {
+    ++photoRequest;
     display.close();
+    stagePhoto.classList.remove('sculpture');
     $('retry-figure').hidden = true;
     if (!piece.model) {
       if (finish.design?.photo) {
@@ -182,13 +209,15 @@ export function mountGallery(openDetail) {
       title.replaceChildren(link);
     }
     $('feature-description').textContent = piece.description;
+    const drawing = document.querySelector('.drawing-quote');
+    if (drawing) drawing.hidden = categoryOf(piece)?.slug !== 'ingenieria';
     $('stage-page').textContent = pad(index + 1) + ' / ' + pad(results.length);
     for (const [direction, offset] of [['prev', -1], ['next', 1]]) {
       const button = $('piece-' + direction);
       const neighbor = results[(index + results.length + offset) % results.length];
       button.disabled = results.length < 2;
       button.title = neighbor.title;
-      const sheet = filamentSheet(neighbor.model);
+      const sheet = filamentSheet(neighbor.model) || (designFor(neighbor)?.studio && pieceKey(neighbor));
       const preview = button.querySelector('img');
       preview.hidden = !sheet || results.length < 3 || (!piece.model && !design);
       if (!preview.hidden) preview.src = '/filamentos/vistas/' + sheet + '.webp';
@@ -354,6 +383,7 @@ export function mountGallery(openDetail) {
       const img = el('img');
       img.alt = '';
       img.src = imageUrl(p.images[0]);
+      if (designFor(p)?.studio) img.className = 'sculpture-thumb';
       img.loading = 'lazy';
       img.decoding = 'async';
       tile.append(img, el('span', '', p.title));

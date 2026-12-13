@@ -46,6 +46,10 @@
 .study-photo, #stage-view { position: absolute; inset: 0; width: 100%; height: 100%; }
 .study-photo { padding: 0; background: transparent; touch-action: pan-y pinch-zoom; }
 .study-photo:disabled { opacity: 1; cursor: default; }
+.study-photo.sculpture { padding: 28px 6% 39px; }
+.drawing-quote[hidden] { display: none; }
+.study-photo.sculpture img { filter: drop-shadow(0 10px 7px #31271025); }
+.piece-tile img.sculpture-thumb { object-fit: contain; background: #e5dfd2; }
 .study-photo img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 #stage-view.loading-model { visibility: hidden; pointer-events: none; }
 #stage-view canvas { cursor: grab; }

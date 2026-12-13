@@ -29,6 +29,36 @@ export function viewLabel(model) {
   return model.startsWith('despiece/') ? 'Ver las piezas en 360°' : 'Girar en 360°';
 }
 
+// Both studio photos and turntables encode the same physical surface data.
+// Red records lighting and green records the height above the print bed.
+function applyInks(ctx, colors) {
+  const palette = colors.map(hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
+  const pixels = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height);
+  const data = pixels.data;
+  for (let i = 0; i < data.length; i += 4) {
+    if (!data[i + 3]) continue;
+    const shade = data[i] / 255;
+    const ink = palette[Math.floor(data[i + 1] * palette.length / 256)];
+    data[i] = ink[0] * shade;
+    data[i + 1] = ink[1] * shade;
+    data[i + 2] = ink[2] * shade;
+  }
+  ctx.putImageData(pixels, 0, 0);
+}
+
+export async function studioPrint(path, colors) {
+  const map = new Image();
+  map.src = path.replace('/media/', '/filamentos/fotos/');
+  await map.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = map.naturalWidth;
+  canvas.height = map.naturalHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(map, 0, 0);
+  applyInks(ctx, colors);
+  return canvas.toDataURL();
+}
+
 export async function showTurntable(host, model, { colors, design, pose } = {}) {
   const slug = sheetPath.exec(model)?.[1];
   const path = colors ? filamentSheet(model) : slug;
@@ -59,7 +89,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   let palette;
   function setColors(next) {
     if (design) return;
-    palette = next.map((hex) => [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)));
+    palette = next;
     draw(frame);
   }
   function draw(value) {
@@ -70,20 +100,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     const sourceFrame = (firstFrame + frame) % frames;
     ctx.clearRect(0, 0, w, h);
     ctx.drawImage(sheet, (sourceFrame % columns) * w, Math.floor(sourceFrame / columns) * h, w, h, 0, 0, w, h);
-    if (palette) {
-      // The raster stores light in red and the surface's physical height in green.
-      const pixels = ctx.getImageData(0, 0, w, h);
-      const data = pixels.data;
-      for (let i = 0; i < data.length; i += 4) {
-        if (!data[i + 3]) continue;
-        const shade = data[i] / 255;
-        const ink = palette[Math.floor(data[i + 1] * palette.length / 256)];
-        data[i] = ink[0] * shade;
-        data[i + 1] = ink[1] * shade;
-        data[i + 2] = ink[2] * shade;
-      }
-      ctx.putImageData(pixels, 0, 0);
-    }
+    if (palette) applyInks(ctx, palette);
   }
   slider.oninput = () => draw(Number(slider.value));
   let drag;

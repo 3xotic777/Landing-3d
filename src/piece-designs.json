@@ -1603,5 +1603,479 @@
       ]
     ],
     "name": "Recién salido del huevo"
+  },
+  "kratos": {
+    "inks": [
+      [
+        "Ceniza",
+        "#F2DFCC",
+        "Piel y mirada"
+      ],
+      [
+        "Obsidiana",
+        "#261E22",
+        "Barba, cuero y base"
+      ],
+      [
+        "Carmesí",
+        "#DB1222",
+        "Tatuaje y esmalte"
+      ],
+      [
+        "Bronce",
+        "#CF8636",
+        "Hombrera y emblema"
+      ]
+    ],
+    "name": "Ceniza y carmesí",
+    "defaultDesign": true,
+    "studio": true
+  },
+  "link-hyrule": {
+    "inks": [
+      [
+        "Café oscuro",
+        "#34191C",
+        "Botas, cinturón y mirada"
+      ],
+      [
+        "Dorado",
+        "#FFBE10",
+        "Cabello, hebilla y relieves"
+      ],
+      [
+        "Verde esmeralda",
+        "#00AC5B",
+        "Gorro, túnica y olas"
+      ],
+      [
+        "Marfil cálido",
+        "#FFE1B6",
+        "Rostro, manos y pantalón"
+      ]
+    ],
+    "name": "Héroe de los vientos",
+    "defaultDesign": true,
+    "studio": true
+  },
+  "jefe-maestro": {
+    "inks": [
+      [
+        "Verde armadura",
+        "#5D882F",
+        "Casco, hombreras y placas"
+      ],
+      [
+        "Negro grafito",
+        "#19212A",
+        "Juntas, rejillas y base"
+      ],
+      [
+        "Oro solar",
+        "#FF9D0B",
+        "Visor y acentos de la peana"
+      ],
+      [
+        "Plata clara",
+        "#EAF1EB",
+        "Insignias y luces"
+      ]
+    ],
+    "name": "Spartan 117",
+    "defaultDesign": true,
+    "studio": true
+  },
+  "sonic-clasico": {
+    "inks": [
+      [
+        "Azul eléctrico",
+        "#154AF6",
+        "Púas, cuerpo y piernas"
+      ],
+      [
+        "Marfil cálido",
+        "#FFF1D2",
+        "Hocico, guantes y bandas"
+      ],
+      [
+        "Negro tinta",
+        "#111323",
+        "Pupilas, nariz y suelas"
+      ],
+      [
+        "Rojo carrera",
+        "#FF142E",
+        "Zapatillas y peana"
+      ]
+    ],
+    "name": "Velocidad azul",
+    "defaultDesign": true,
+    "studio": true
+  },
+  "mario-clasico": {
+    "inks": [
+      [
+        "Azul real",
+        "#154AF6",
+        "Peto, pantalón e iris"
+      ],
+      [
+        "Crema",
+        "#FFE7BF",
+        "Rostro, guantes y botones"
+      ],
+      [
+        "Negro tinta",
+        "#111323",
+        "Bigote, pelo y botas"
+      ],
+      [
+        "Rojo cereza",
+        "#F30A23",
+        "Gorra, camisa y ladrillos"
+      ]
+    ],
+    "name": "Reino Champiñón",
+    "defaultDesign": true,
+    "studio": true
+  },
+  "kirby": {
+    "inks": [
+      [
+        "Rosa chicle",
+        "#FF90C3",
+        "Cuerpo y brazos"
+      ],
+      [
+        "Rojo cereza",
+        "#ED1540",
+        "Zapatos, mejillas y lengua"
+      ],
+      [
+        "Azul noche",
+        "#111842",
+        "Ojos, sonrisa y peana"
+      ],
+      [
+        "Marfil",
+        "#FFF6D5",
+        "Nubes, estrellas y brillos"
+      ]
+    ],
+    "name": "Estrellas de Dream Land",
+    "defaultDesign": true,
+    "studio": true
+  },
+  "carcasa-brisa-tropical": {
+    "inks": [
+      [
+        "Grafito",
+        "#17182A",
+        "Mando de muestra"
+      ],
+      [
+        "Agua marina",
+        "#94F0F4",
+        "Paneles y detalles"
+      ],
+      [
+        "Coral intenso",
+        "#FC3459",
+        "Palmeras y tipografía"
+      ],
+      [
+        "Mango",
+        "#FFAE17",
+        "Sol y destellos"
+      ]
+    ],
+    "name": "Palmeras de Miami",
+    "defaultDesign": true
+  },
+  "soporte-costa-neon": {
+    "inks": [
+      [
+        "Ciruela",
+        "#241438",
+        "Base y apoyos"
+      ],
+      [
+        "Turquesa",
+        "#29F4D4",
+        "Palmeras y letras"
+      ],
+      [
+        "Coral neón",
+        "#FF395D",
+        "Atardecer y siluetas"
+      ],
+      [
+        "Oro solar",
+        "#FFBC27",
+        "Estrellas y troncos"
+      ]
+    ],
+    "name": "Atardecer en la costa",
+    "defaultDesign": true
+  },
+  "carcasa-pixel-rush": {
+    "inks": [
+      [
+        "Azul medianoche",
+        "#171935",
+        "Mando de muestra y bordes"
+      ],
+      [
+        "Fucsia",
+        "#FC2586",
+        "Paneles y símbolos"
+      ],
+      [
+        "Cian eléctrico",
+        "#00ECF0",
+        "Nave e invasor"
+      ],
+      [
+        "Amarillo solar",
+        "#FFCF18",
+        "Corazones, ojos y propulsores"
+      ]
+    ],
+    "name": "Invasión de píxeles",
+    "defaultDesign": true
+  },
+  "soporte-portal-arcade": {
+    "inks": [
+      [
+        "Azul medianoche",
+        "#171935",
+        "Base y apoyos"
+      ],
+      [
+        "Cian eléctrico",
+        "#00ECF0",
+        "Aros y contornos"
+      ],
+      [
+        "Fucsia",
+        "#FC2586",
+        "Invasor y portal"
+      ],
+      [
+        "Amarillo solar",
+        "#FFCF18",
+        "Ojos, estrellas y placa"
+      ]
+    ],
+    "name": "Portal de neón",
+    "defaultDesign": true
+  },
+  "escuadra-ranurada": {
+    "inks": [
+      [
+        "Azul petróleo",
+        "#103451",
+        "Placas"
+      ],
+      [
+        "Turquesa",
+        "#00C6B6",
+        "Nervios laterales"
+      ],
+      [
+        "Ámbar",
+        "#FFB11B",
+        "Marcas y asientos"
+      ],
+      [
+        "Grafito",
+        "#243044",
+        "Interior de las ranuras"
+      ]
+    ],
+    "name": "Escala de precisión",
+    "defaultDesign": true
+  },
+  "engranaje-recto": {
+    "inks": [
+      [
+        "Violeta",
+        "#7025DA",
+        "Dentado exterior"
+      ],
+      [
+        "Oro solar",
+        "#FFB300",
+        "Cubo y aros"
+      ],
+      [
+        "Azul índigo",
+        "#253CBF",
+        "Radios"
+      ],
+      [
+        "Azul oscuro",
+        "#132052",
+        "Ventanas y paso de eje"
+      ]
+    ],
+    "name": "Corona violeta",
+    "defaultDesign": true
+  },
+  "soporte-de-rodamiento": {
+    "inks": [
+      [
+        "Antracita",
+        "#202C40",
+        "Base"
+      ],
+      [
+        "Escarlata",
+        "#F52F31",
+        "Cuerpo y refuerzos"
+      ],
+      [
+        "Dorado",
+        "#FFBC17",
+        "Corona frontal"
+      ],
+      [
+        "Azul acero",
+        "#6388B8",
+        "Asiento y anclajes"
+      ]
+    ],
+    "name": "Aro de contraste",
+    "defaultDesign": true
+  },
+  "perilla-lobulada": {
+    "inks": [
+      [
+        "Mandarina",
+        "#FF6012",
+        "Empuñadura"
+      ],
+      [
+        "Amarillo sol",
+        "#FFCB14",
+        "Marcas e indicadores"
+      ],
+      [
+        "Azul noche",
+        "#18294F",
+        "Rebaje central"
+      ],
+      [
+        "Grafito",
+        "#303946",
+        "Cuello y alojamiento"
+      ]
+    ],
+    "name": "Naranja industrial",
+    "defaultDesign": true
+  },
+  "caja-para-electronica": {
+    "inks": [
+      [
+        "Verde esmeralda",
+        "#00896D",
+        "Carcasa"
+      ],
+      [
+        "Cian",
+        "#16F4DD",
+        "Reborde"
+      ],
+      [
+        "Ámbar",
+        "#FFB900",
+        "Separadores"
+      ],
+      [
+        "Verde oscuro",
+        "#103D45",
+        "Puertos y ranuras"
+      ]
+    ],
+    "name": "Circuito esmeralda",
+    "defaultDesign": true
+  },
+  "peine-pasacables": {
+    "inks": [
+      [
+        "Índigo",
+        "#3031BB",
+        "Cuerpo y orejas"
+      ],
+      [
+        "Verde lima",
+        "#BCF41E",
+        "Bocas de entrada"
+      ],
+      [
+        "Turquesa",
+        "#00D6CD",
+        "Guía y asientos"
+      ],
+      [
+        "Azul profundo",
+        "#151654",
+        "Canales"
+      ]
+    ],
+    "name": "Guía lima",
+    "defaultDesign": true
+  },
+  "brazo-para-sensor": {
+    "inks": [
+      [
+        "Azul eléctrico",
+        "#1540DD",
+        "Brazo"
+      ],
+      [
+        "Naranja",
+        "#FF690F",
+        "Aro del sensor"
+      ],
+      [
+        "Grafito",
+        "#263954",
+        "Guías y paso central"
+      ],
+      [
+        "Blanco",
+        "#F9FCFF",
+        "Escala e indicador"
+      ]
+    ],
+    "name": "Medición en azul",
+    "defaultDesign": true
+  },
+  "adaptador-de-manguera": {
+    "inks": [
+      [
+        "Grafito",
+        "#20304D",
+        "Cuellos"
+      ],
+      [
+        "Naranja intenso",
+        "#FF551A",
+        "Aros exteriores"
+      ],
+      [
+        "Azul Caribe",
+        "#00B9C6",
+        "Cono y estrías"
+      ],
+      [
+        "Azul noche",
+        "#112345",
+        "Conducto interior"
+      ]
+    ],
+    "name": "Conexión Caribe",
+    "defaultDesign": true
   }
 }

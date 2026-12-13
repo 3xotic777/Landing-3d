@@ -11,7 +11,12 @@ const combinations = [
 ];
 export const white = () => ({ mix: false, slots: [0] });
 export function pieceKey(piece) {
-  return piece.model ? piece.model.split('/').pop() : piece.images[0]?.match(/^\/media\/([a-z-]+)\.webp$/)?.[1];
+  return piece.model ? piece.model.split('/').pop() : piece.images[0]?.match(/^\/media\/([a-z0-9-]+)\.webp$/)?.[1];
+}
+export function isStudioPhoto(piece, path) {
+  const design = designFor(piece);
+  return design?.studio && ['/media/' + design.key + '.webp', ...['perfil', 'reverso', 'detalle']
+    .map(angle => '/media/' + design.key + '-' + angle + '.webp')].includes(path);
 }
 export function designFor(piece) {
   const key = pieceKey(piece);
