@@ -6,7 +6,8 @@ function slug(title) {
 
 function uniqueSlug(name, id, used) {
   const value = slug(name);
-  const path = !value || used.has(value) ? (value || 'pieza') + '-' + id : value;
+  let path = value || 'pieza-' + id;
+  while (used.has(path)) path += '-' + id;
   used.add(path);
   return path;
 }

@@ -12,7 +12,9 @@ La portada incluye las colecciones al compilar y las actualiza en el navegador d
 
 Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragones/` y `/dragones/dragon-de-cristal/` con el mismo renderizado. El servidor debe devolver 404 para piezas inexistentes. Una carpeta estática por sí sola no ejecuta la función.
 
-Conserva la etiqueta pública de verificación de Google en `index.html`. En [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Fcapaco3d.com%2F) puedes consultar qué búsquedas llevan visitas, revisar la indexación e inspeccionar una URL. Los precios se acuerdan por cotización, por eso las fichas no declaran ofertas, precios ni valoraciones.
+Conserva la etiqueta pública de verificación de Google en `index.html`. En [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Fcapaco3d.com%2F) puedes consultar qué búsquedas llevan visitas, revisar la indexación e inspeccionar una URL. Analytics también muestra las consultas y el tráfico orgánico en **Informes → Search Console**. Las fichas describen un servicio de impresión por encargo con la figura como resultado. Los precios se acuerdan por cotización, por eso no declaran ofertas, precios ni valoraciones.
+
+Ejecuta `npm test` para comprobar las rutas y el HTML con un catálogo de prueba sin conexión.
 
 ## Google Analytics 4
 

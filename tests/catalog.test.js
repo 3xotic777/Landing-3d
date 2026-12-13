@@ -1,0 +1,63 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { load } from 'cheerio/slim';
+import { withPaths, piecePath, sectionPath } from '../src/catalog-paths.js';
+import { matchPath } from '../server/catalog.js';
+import { catalogPage, homeWithLinks, sitemap } from '../server/pages.js';
+
+const data = withPaths({
+  sections: [{ id: 'a', name: 'Dragones' }, { id: 'b', name: 'Admin' }],
+  pieces: [
+    { id: '1', title: 'Dragón de cristal', section_id: 'a', images: ['/media/dragon-cristal.webp'] },
+    { id: '2', title: 'Dragon de cristal', section_id: 'a', images: ['uploads/dragon.webp'],
+      description: 'Ver <escamas> & alas </script> en color.' },
+  ],
+});
+const [section, empty] = data.sections;
+const [one, two] = data.pieces;
+const html = homeWithLinks(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), data);
+const render = (s, p) => load(catalogPage(html, data, s, p));
+
+test('Direcciones únicas, sin colisiones con rutas reservadas', () => {
+  assert.equal(sectionPath(section), '/dragones/');
+  assert.equal(piecePath(section, one), '/dragones/dragon-de-cristal/');
+  assert.notEqual(piecePath(section, one), piecePath(section, two));
+  assert.notEqual(sectionPath(empty), '/admin/');
+  assert.equal(matchPath('/admin/'), null);
+  assert.equal(matchPath('/api/cotizaciones'), null);
+  assert.equal(matchPath('/cotizar/'), null);
+  assert.equal(matchPath('/media/dragon.webp'), null);
+  assert.equal(matchPath(piecePath(section, two)).piece, two.slug);
+});
+
+test('El mapa solo enlaza direcciones públicas y colecciones con piezas', () => {
+  const xml = load(sitemap(data), { xmlMode: true });
+  const pages = xml('loc').toArray().map(el => new URL(xml(el).text()).pathname);
+  assert.deepEqual(pages, ['/', '/cotizar/', '/dragones/', piecePath(section, one), piecePath(section, two)]);
+  assert.equal(render(empty)('meta[name=robots]').attr('content'), 'noindex, follow');
+});
+
+test('Enlaces rastreables y títulos antes de iniciar el visor', () => {
+  assert.equal(load(html)('#collection-wall a').attr('href'), '/dragones/');
+  const $ = render(section);
+  assert.equal($('h1').length, 1);
+  assert.equal($('#piece-strip a').length, 2);
+  assert.equal($('#piece-strip a').last().attr('href'), piecePath(section, two));
+  assert.equal($('#print-film').length, 0);
+});
+
+test('Cotización por encargo e imágenes sin alterar el texto del panel', () => {
+  const $ = render(section, two);
+  const url = 'https://capaco3d.com' + piecePath(section, two);
+  assert.equal($('h1').text(), two.title);
+  assert.equal($('#feature-description').text(), two.description);
+  assert.equal($('link[rel=canonical]').attr('href'), url);
+  assert.equal(JSON.parse($('#catalog-data').text()).pieces[1].description, two.description);
+  const graph = JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
+  assert.equal(graph[0]['@type'], 'Service');
+  assert.equal(graph[0].serviceOutput.name, two.title);
+  assert.equal(graph[0].offers, undefined);
+  assert.match(graph[0].image[0], /\/catalogo\/uploads\/dragon.webp$/);
+  assert.equal(graph.find(x => x['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, url);
+});

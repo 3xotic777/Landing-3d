@@ -73,10 +73,14 @@ function metadata($, section, pieces, piece, title, description) {
   if (!pieces.length) $('meta[name=robots]').attr('content', 'noindex, follow');
   const crumbs = [['Inicio', '/'], [section.name, sectionPath(section)]];
   if (piece) crumbs.push([piece.title, path]);
+  // These are made to order. The workshop quotes size and finish individually.
   const main = piece ? {
-    '@type': 'Product', name: piece.title, url, sku: piece.id, category: section.name,
-    description: piece.description || description, image: photos,
-    manufacturer: { '@id': site + '/#taller' },
+    '@type': 'Service', name: 'Impresión 3D de ' + piece.title, url,
+    category: section.name, description, image: photos,
+    serviceType: 'Impresión 3D por encargo',
+    serviceOutput: { '@type': 'Thing', name: piece.title, identifier: piece.id, image: photos },
+    areaServed: { '@type': 'Country', name: 'Colombia' },
+    provider: { '@id': site + '/#taller' },
   } : {
     '@type': 'CollectionPage', name: title, url, inLanguage: 'es-CO', description,
     mainEntity: { '@type': 'ItemList', numberOfItems: pieces.length,
@@ -97,7 +101,7 @@ function metadata($, section, pieces, piece, title, description) {
 
 export function catalogPage(html, data, section, piece) {
   const pieces = inCollection(data, section);
-  const [name, lead] = collections[section.slug] ?? [
+  const [name, lead] = Object.hasOwn(collections, section.slug) ? collections[section.slug] : [
     section.name + ' en 3D', 'Explora la colección y cotiza tu pieza en línea. Imprimimos en Bogotá y enviamos a toda Colombia.',
   ];
   const $ = load(html);
