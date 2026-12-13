@@ -2077,5 +2077,135 @@
     ],
     "name": "Conexión Caribe",
     "defaultDesign": true
+  },
+  "link-bosque": {
+    "inks": [
+      [
+        "Cacao oscuro",
+        "#48232B",
+        "Botas, correas y tronco"
+      ],
+      [
+        "Verde esmeralda",
+        "#069E57",
+        "Túnica, gorro y césped"
+      ],
+      [
+        "Dorado",
+        "#FFBA1F",
+        "Cabello, hebillas y estrellas"
+      ],
+      [
+        "Crema cálido",
+        "#FFE2BE",
+        "Piel y hada"
+      ]
+    ],
+    "name": "El bosque de Kokiri",
+    "defaultDesign": true
+  },
+  "kratos-guerrero": {
+    "inks": [
+      [
+        "Ceniza",
+        "#F5DFCB",
+        "Piel y filos"
+      ],
+      [
+        "Obsidiana",
+        "#30232B",
+        "Barba y cuero"
+      ],
+      [
+        "Carmesí",
+        "#ED112A",
+        "Tatuaje y faldón"
+      ],
+      [
+        "Bronce",
+        "#CF833D",
+        "Armadura y brazales"
+      ]
+    ],
+    "name": "Ceniza de Esparta",
+    "defaultDesign": true
+  },
+  "mario-aventura": {
+    "inks": [
+      [
+        "Rojo cereza",
+        "#F70B24",
+        "Gorra, camiseta y ladrillos"
+      ],
+      [
+        "Azul eléctrico",
+        "#0856FD",
+        "Peto, iris y peana"
+      ],
+      [
+        "Negro tinta",
+        "#160F1C",
+        "Pelo, bigote, pupilas y botas"
+      ],
+      [
+        "Crema",
+        "#FFECC8",
+        "Rostro, guantes, botones y letras"
+      ]
+    ],
+    "name": "Saludo del Reino Champiñón",
+    "defaultDesign": true
+  },
+  "link-accion": {
+    "inks": [
+      [
+        "Verde Hyrule",
+        "#108947",
+        "Túnica y gorro"
+      ],
+      [
+        "Tinta azul",
+        "#262038",
+        "Botas, guantes, correas y escudo"
+      ],
+      [
+        "Oro solar",
+        "#FFB518",
+        "Cabello, hebillas y emblemas"
+      ],
+      [
+        "Crema melocotón",
+        "#FFDFBF",
+        "Rostro, pantalón y camiseta"
+      ]
+    ],
+    "name": "Guardián de Hyrule",
+    "defaultDesign": true
+  },
+  "kratos-mini": {
+    "inks": [
+      [
+        "Marfil",
+        "#FCE6C9",
+        "Rostro y piel"
+      ],
+      [
+        "Negro ónix",
+        "#201C26",
+        "Barba, ojos y botas"
+      ],
+      [
+        "Rojo fuego",
+        "#EB1229",
+        "Marca, faldón y peana"
+      ],
+      [
+        "Oro antiguo",
+        "#EBA236",
+        "Armadura y hebilla"
+      ]
+    ],
+    "name": "Esparta en miniatura",
+    "defaultDesign": true
   }
 }
