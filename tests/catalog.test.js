@@ -124,12 +124,12 @@ test('Las variantes de Tripo incluyen cuatro colores y recursos para los tres mo
   }
 });
 
-test('Kratos y los dos Link tienen referencias pintadas, giros y fotos de detalle', async () => {
+test('Ambos Kratos y los dos Link tienen referencias pintadas, giros y fotos de detalle', async () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   const image = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url)));
   const $ = render(section);
   assert.equal($('#design-choice[hidden] button').length, 2);
-  for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion']) {
+  for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion', 'kratos-mini']) {
     assert.ok(styles[id].painted.zoom > 1);
     const paths = ['disenos/pintados/' + id, 'disenos/pintados/' + id + '-movil', 'disenos/' + id];
     const sheets = await Promise.all(paths.map(path => image(path).metadata()));

@@ -2192,6 +2192,9 @@
     "defaultDesign": true
   },
   "kratos-mini": {
+    "painted": {
+      "zoom": 1.62
+    },
     "inks": [
       [
         "Marfil",
