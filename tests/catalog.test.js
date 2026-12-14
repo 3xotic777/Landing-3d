@@ -113,7 +113,7 @@ test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por im
 
 test('Las variantes de Tripo incluyen cuatro colores y recursos para los tres modos del visor', () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
-  for (const slug of ['link-bosque', 'kratos-guerrero', 'mario-aventura', 'link-accion', 'kratos-mini']) {
+  for (const slug of ['link-bosque', 'kratos-guerrero', 'mario-aventura', 'link-accion', 'kratos-mini', 'link-hyrule']) {
     const design = styles[slug];
     assert.equal(design.defaultDesign, true);
     assert.equal(new Set(design.inks.map(ink => ink[1])).size, 4);
@@ -124,12 +124,13 @@ test('Las variantes de Tripo incluyen cuatro colores y recursos para los tres mo
   }
 });
 
-test('Ambos Kratos, los dos Link y Sonic tienen referencias pintadas, giros y fotos de detalle', async () => {
+test('Ambos Kratos, los tres Link y Sonic tienen referencias pintadas, giros y fotos de detalle', async () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   const image = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url)));
   const $ = render(section);
   assert.equal($('#design-choice[hidden] button').length, 2);
-  for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion', 'kratos-mini', 'sonic-clasico']) {
+  for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion', 'kratos-mini', 'sonic-clasico', 'link-hyrule']) {
+    assert.ok(!styles[id].studio);
     assert.ok(styles[id].painted.zoom > 1);
     assert.equal(styles[id].inks.length, 4);
     const paths = ['disenos/pintados/' + id, 'disenos/pintados/' + id + '-movil', 'disenos/' + id];

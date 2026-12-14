@@ -1635,28 +1635,30 @@
     "inks": [
       [
         "Café oscuro",
-        "#34191C",
-        "Botas, cinturón y mirada"
+        "#3D211B",
+        "Botas, cinturón y ojos"
       ],
       [
         "Dorado",
-        "#FFBE10",
-        "Cabello, hebilla y relieves"
+        "#FFB419",
+        "Cabello, hebillas y emblema"
       ],
       [
         "Verde esmeralda",
-        "#00AC5B",
-        "Gorro, túnica y olas"
+        "#009A4C",
+        "Gorro y túnica"
       ],
       [
         "Marfil cálido",
-        "#FFE1B6",
-        "Rostro, manos y pantalón"
+        "#FFE3BF",
+        "Rostro, pantalón y borde del escudo"
       ]
     ],
-    "name": "Héroe de los vientos",
+    "name": "Guardián de Hyrule",
     "defaultDesign": true,
-    "studio": true
+    "painted": {
+      "zoom": 1.65
+    }
   },
   "jefe-maestro": {
     "inks": [

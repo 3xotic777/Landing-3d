@@ -14,7 +14,7 @@ Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragone
 
 ## Piezas de ingeniería y videojuegos
 
-Las variantes de Tripo en Videojuegos usan la ruta interna `giro/`. Los dos Link (`link-bosque` y `link-accion`) y los dos Kratos (`kratos-guerrero` y `kratos-mini`) se abren con la referencia pintada y permiten pasar a la simulación de cuatro filamentos. Mario (`mario-aventura`) se abre con el acabado de cuatro colores. Al cambiar de nombre una ficha en el panel, conserva la clave del visor y sus imágenes para que sigan funcionando los modos de acabado.
+Las variantes de Tripo en Videojuegos usan la ruta interna `giro/`. Los tres Link (`link-bosque`, `link-accion` y `link-hyrule`) y los dos Kratos (`kratos-guerrero` y `kratos-mini`) se abren con la referencia pintada y permiten pasar a la simulación de cuatro filamentos. Mario (`mario-aventura`) se abre con el acabado de cuatro colores. Al cambiar de nombre una ficha en el panel, conserva la clave del visor y sus imágenes para que sigan funcionando los modos de acabado.
 
 Las secciones `/ingenieria/` y `/videojuegos/` se administran en el mismo panel que el resto del catálogo. Cada ficha tiene una dirección propia. En Ingeniería se ofrecen «Un color» y «Combinar», incluso al abrir una pieza desde el buscador o un enlace compartido. Las dimensiones del ejemplo ayudan a solicitar un encargo y el enlace al formulario permite adjuntar el croquis. Las carcasas se muestran sobre un control de referencia. El taller debe confirmar el ajuste antes de fabricarlas.
 
