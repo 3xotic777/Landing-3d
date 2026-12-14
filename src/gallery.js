@@ -60,6 +60,9 @@ export function mountGallery(openDetail) {
     section = null;
   const sectionsById = new Map();
   const categoryOf = (piece) => sectionsById.get(piece.section_id);
+  // Use the piece's own collection, including search results and shared links.
+  const selectableDesign = (piece) =>
+    categoryOf(piece)?.slug === 'ingenieria' ? null : designFor(piece);
   const linkTo = (piece) => piecePath(categoryOf(piece), piece);
   const hasLegacyRoute = () => location.hash.startsWith('#catalogo/');
   const onPiecePage = () => page.pieceId && !search.value.trim() && !hasLegacyRoute();
@@ -203,7 +206,7 @@ export function mountGallery(openDetail) {
   function showPiece(index, reveal = false, measure = true) {
     selection = index;
     const piece = results[index];
-    const design = designFor(piece);
+    const design = selectableDesign(piece);
     stageView.closest('.figure-stage').classList.toggle('has-painting', Boolean(design?.painted));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? (design?.defaultDesign ? { ...white(), design } : white());
@@ -412,7 +415,7 @@ export function mountGallery(openDetail) {
     if (!query) measureCollection(heading);
     if (requested >= 0) {
       const piece = results[requested];
-      const design = legacy && designFor(piece);
+      const design = legacy && selectableDesign(piece);
       if (design && !finishByPiece.has(piece.id))
         finishByPiece.set(piece.id, { ...white(), design });
       showPiece(requested, true);
