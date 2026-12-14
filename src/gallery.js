@@ -163,7 +163,7 @@ export function mountGallery(openDetail) {
     stageView.classList.add('loading-model');
     $('figure-hint').textContent = '';
     $('figure-note').textContent = finish.design?.painted
-      ? 'Referencia digital con texturas. Elige «4 filamentos» para ver cómo se vería la impresión.'
+      ? finish.design.painted.note || 'Referencia digital con texturas. Elige «4 filamentos» para ver cómo se vería la impresión.'
       : finish.design
         ? 'Simulación del acabado. El tono puede variar con el filamento.'
         : 'Vista aproximada del filamento y sus capas de color.';

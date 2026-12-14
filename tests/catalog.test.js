@@ -98,9 +98,9 @@ test('Videojuegos e Ingeniería tienen portadas y fichas enlazadas desde el HTML
 
 test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por imagen', () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
-  const studio = Object.entries(styles).filter(([, style]) => style.studio);
-  assert.ok(studio.length >= 6);
-  for (const [slug, style] of studio) {
+  for (const slug of ['kratos', 'link-hyrule', 'jefe-maestro', 'sonic-clasico', 'mario-clasico', 'kirby']) {
+    const style = styles[slug];
+    assert.ok(style.studio || style.painted);
     assert.ok(style.defaultDesign && style.inks.length <= 4);
     for (const suffix of ['', '-perfil', '-reverso', '-detalle']) {
       for (const folder of ['media', 'filamentos/fotos']) {
@@ -124,13 +124,14 @@ test('Las variantes de Tripo incluyen cuatro colores y recursos para los tres mo
   }
 });
 
-test('Ambos Kratos y los dos Link tienen referencias pintadas, giros y fotos de detalle', async () => {
+test('Ambos Kratos, los dos Link y Sonic tienen referencias pintadas, giros y fotos de detalle', async () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   const image = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url)));
   const $ = render(section);
   assert.equal($('#design-choice[hidden] button').length, 2);
-  for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion', 'kratos-mini']) {
+  for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion', 'kratos-mini', 'sonic-clasico']) {
     assert.ok(styles[id].painted.zoom > 1);
+    assert.equal(styles[id].inks.length, 4);
     const paths = ['disenos/pintados/' + id, 'disenos/pintados/' + id + '-movil', 'disenos/' + id];
     const sheets = await Promise.all(paths.map(path => image(path).metadata()));
     const [desktop, mobile] = sheets;

@@ -1686,6 +1686,10 @@
     "studio": true
   },
   "sonic-clasico": {
+    "painted": {
+      "zoom": 1.68,
+      "note": "La referencia incluye un quinto tono para la piel. En «4 filamentos», la piel y los guantes comparten el tono marfil."
+    },
     "inks": [
       [
         "Azul eléctrico",
@@ -1709,8 +1713,7 @@
       ]
     ],
     "name": "Velocidad azul",
-    "defaultDesign": true,
-    "studio": true
+    "defaultDesign": true
   },
   "mario-clasico": {
     "inks": [
