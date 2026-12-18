@@ -93,19 +93,41 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   slider.max = String(frames - 1);
   label.append(slider);
   host.classList.add('turntable');
+  host.classList.toggle('monochrome', Boolean(design?.monochrome));
   host.replaceChildren(canvas, label);
   const firstFrame = openingFrames.get(model) ?? 0;
   let frame = pose?.frame ?? 0;
   let closeup = false;
-  if (zoom) {
+  let detail;
+  if (zoom || design?.detailView) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'inspect-finish';
     button.innerHTML = icon('search') + '<span>Acercar</span>';
     button.setAttribute('aria-expanded', 'false');
-    button.onclick = () => {
+    if (design.detailView) button.title = design.detailView;
+    button.onclick = async () => {
+      // A second camera orbits the sculpted detail at the same 24 angles.
+      // Only fetch it on demand and keep the normal viewer usable on failure.
+      if (design.detailView && !detail) {
+        const image = new Image();
+        button.disabled = true;
+        button.lastElementChild.textContent = 'Cargando…';
+        image.src = '/disenos/detalle/' + design.key + '.webp';
+        try {
+          await image.decode();
+          detail = image;
+        } catch {
+          button.lastElementChild.textContent = 'Reintentar';
+          return;
+        } finally {
+          button.disabled = false;
+        }
+        if (!host.contains(button)) return;
+      }
       closeup = !closeup;
-      host.classList.toggle('close-up', closeup);
+      host.classList.toggle(detail ? 'detail-view' : 'close-up', closeup);
+      if (detail) canvas.setAttribute('aria-label', closeup ? design.detailView : 'Vista giratoria de la pieza');
       button.lastElementChild.textContent = closeup ? 'Alejar' : 'Acercar';
       button.setAttribute('aria-expanded', String(closeup));
       draw(frame);
@@ -123,10 +145,11 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     slider.value = String(frame);
     slider.setAttribute('aria-valuetext', (frame * 360 / frames) + ' grados');
     const sourceFrame = (firstFrame + frame) % frames;
-    const height = closeup ? Math.round(h / zoom) : h;
+    const source = closeup && detail ? detail : sheet;
+    const height = closeup && zoom ? Math.round(h / zoom) : h;
     if (canvas.height !== height) canvas.height = height;
     ctx.clearRect(0, 0, w, height);
-    ctx.drawImage(sheet, (sourceFrame % columns) * w, Math.floor(sourceFrame / columns) * h, w, height, 0, 0, w, height);
+    ctx.drawImage(source, (sourceFrame % columns) * w, Math.floor(sourceFrame / columns) * h, w, height, 0, 0, w, height);
     if (palette) applyInks(ctx, palette);
   }
   slider.oninput = () => draw(Number(slider.value));

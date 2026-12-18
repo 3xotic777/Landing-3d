@@ -5,7 +5,7 @@ import { filamentSheet, studioPrint } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
-import { portraitOf, portraitUrl } from './portraits.js';
+import { collectionPanorama, portraitOf, portraitUrl } from './portraits.js';
 
 const $ = (id) => document.getElementById(id);
 const modified = (event) => event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
@@ -26,6 +26,7 @@ function collectionPoster(section, pieces) {
   );
   const cover = pieces.find(portraitOf) || pieces[0];
   const portrait = cover && portraitOf(cover);
+  const panorama = collectionPanorama(portrait, pieces);
   card.dataset.art = portrait || (cover ? 'photo' : 'empty');
   if (cover) {
     const art = el('img', 'poster-art');
@@ -33,7 +34,14 @@ function collectionPoster(section, pieces) {
     art.loading = 'lazy';
     art.decoding = 'async';
     art.alt = '';
-    card.append(art);
+    if (panorama) {
+      const picture = el('picture');
+      const source = el('source');
+      source.media = panorama.media;
+      source.srcset = panorama.src;
+      picture.append(source, art);
+      card.append(picture);
+    } else card.append(art);
   }
   const top = el('div', 'poster-top');
   top.append(el('span', 'poster-count', pieceCount(pieces.length)));
@@ -42,7 +50,7 @@ function collectionPoster(section, pieces) {
   top.append(arrow);
   const caption = el('div', 'poster-caption');
   caption.append(el('h3', '', section.name));
-  if (cover) caption.append(el('span', 'poster-credit', cover.title));
+  if (cover) caption.append(el('span', 'poster-credit', panorama?.caption || cover.title));
   card.append(top, caption);
   return card;
 }
@@ -207,7 +215,9 @@ export function mountGallery(openDetail) {
     selection = index;
     const piece = results[index];
     const design = selectableDesign(piece);
-    stageView.closest('.figure-stage').classList.toggle('has-painting', Boolean(design?.painted));
+    const stage = stageView.closest('.figure-stage');
+    stage.classList.toggle('has-painting', Boolean(design?.painted));
+    stage.classList.toggle('has-monochrome', Boolean(design?.monochrome));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? (design?.defaultDesign ? { ...white(), design } : white());
     paintControls(finish, design);

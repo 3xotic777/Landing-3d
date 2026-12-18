@@ -233,6 +233,29 @@
     linear-gradient(90deg, currentColor 1px, transparent 1px);
   background-size: 22px 22px;
 }
+.collection-poster[data-art='blanco-y-negro'] {
+  --room: #e8e6df;
+  --glow: #91979e;
+  --letter: #202125;
+}
+.collection-poster[data-art='blanco-y-negro'] picture { position: absolute; inset: 0; z-index: -1; }
+@media (min-width: 721px) {
+  .collection-wall .collection-poster[data-art='blanco-y-negro']:last-child:nth-child(7n + 3) {
+    grid-column: 1 / -1;
+    min-height: clamp(225px, 22vw, 322px);
+  }
+  .collection-poster[data-art='blanco-y-negro'] .poster-caption { width: 36%; }
+  .collection-poster[data-art='blanco-y-negro'] .poster-caption h3 {
+    --title-size: clamp(44px, 5vw, 76px);
+    overflow-wrap: normal;
+  }
+  .collection-poster[data-art='blanco-y-negro'] .poster-art {
+    right: 6%;
+    width: 58%;
+    height: 83%;
+    top: 9%;
+  }
+}
 .collection-wall .collection-poster:is([data-art='videojuegos'],[data-art='ingenieria']) .poster-caption h3 {
   font-size: min(var(--title-size), 19cqi);
   overflow-wrap: normal;
@@ -461,6 +484,16 @@
     height: calc(100% - 94px);
     right: 0;
     top: 44px;
+  }
+  .collection-wall .collection-poster[data-art='blanco-y-negro']:not(:nth-child(7n + 1)) .poster-art {
+    width: 88%;
+    height: 57%;
+    top: 20%;
+    right: 6%;
+  }
+  .collection-poster[data-art='blanco-y-negro'] .poster-caption h3 {
+    font-size: min(var(--title-size), 17.5cqi);
+    overflow-wrap: normal;
   }
   .collection-poster:not(:nth-child(7n + 1)) .poster-caption {
     width: 100%;

@@ -1,7 +1,7 @@
 import { load } from 'cheerio/slim';
 import { imageUrl } from '../src/catalog-data.js';
 import { piecePath, sectionPath } from '../src/catalog-paths.js';
-import { portraitOf, portraitUrl } from '../src/portraits.js';
+import { collectionPanorama, portraitOf, portraitUrl } from '../src/portraits.js';
 import { icon } from '../src/icons.js';
 
 const site = 'https://capaco3d.com';
@@ -11,6 +11,7 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const inCollection = (data, section) => data.pieces.filter(p => p.section_id === section.id);
 
 const collections = {
+  'blanco-y-negro': ['Esculturas en blanco y negro impresas en 3D', 'Un gato que se sostiene sobre la cola, una taza en el aire, un ramo de tulipanes y tres corazones bajo un farol. Gira cada pieza y cotízala por separado.'],
   videojuegos: ['Figuras de videojuegos y soportes para controles en 3D', 'Gira las figuras de Kratos, Mario y Link con Navi para ver sus detalles. Elige hasta cuatro colores o pide un soporte o una carcasa para tu control. Imprimimos en Bogotá y enviamos a toda Colombia.'],
   ingenieria: ['Impresión 3D para ingeniería en Bogotá', 'Cotiza soportes, adaptadores y piezas de máquina a medida. Envíanos una foto o un croquis con las medidas, el uso de la pieza y los puntos de fijación. Hacemos envíos a toda Colombia.'],
   dragones: ['Dragones impresos en 3D', 'Desde el Dragón de cristal hasta una cría que sale del cascarón. Gira cada figura, prueba los colores y cotiza tu dragón a medida.'],
@@ -45,12 +46,17 @@ export function homeWithLinks(html, data) {
     const art = portraitOf(cover);
     const card = $('<a class="collection-poster"></a>')
       .attr('href', sectionPath(section)).attr('data-art', art || 'photo');
-    card.append($('<img class="poster-art" alt="" loading="lazy">')
-      .attr('src', art ? portraitUrl(art) : imageUrl(cover.images[0])));
+    const panorama = collectionPanorama(art, pieces);
+    const image = $('<img class="poster-art" alt="" loading="lazy">')
+      .attr('src', art ? portraitUrl(art) : imageUrl(cover.images[0]));
+    if (panorama) {
+      const source = $('<source>').attr('media', panorama.media).attr('srcset', panorama.src);
+      card.append($('<picture></picture>').append(source, image));
+    } else card.append(image);
     const top = $('<div class="poster-top"><span class="poster-count"></span><span class="poster-arrow" data-icon="upRight"></span></div>');
     top.find('.poster-count').text(pieces.length + (pieces.length === 1 ? ' pieza' : ' piezas'));
     const caption = $('<div class="poster-caption"></div>')
-      .append($('<h3></h3>').text(section.name), $('<span class="poster-credit"></span>').text(cover.title));
+      .append($('<h3></h3>').text(section.name), $('<span class="poster-credit"></span>').text(panorama?.caption || cover.title));
     wall.append(card.append(top, caption));
   }
   $('[data-icon]').each((_, el) => $(el).html(icon($(el).attr('data-icon'))));

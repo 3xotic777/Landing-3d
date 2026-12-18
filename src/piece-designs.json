@@ -2224,5 +2224,49 @@
     ],
     "name": "Esparta en miniatura",
     "defaultDesign": true
+  },
+  "gato-de-schrodinger": {
+    "name": "Dos estados",
+    "monochrome": true,
+    "detailView": "Ojos y bigotes del gato",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Silueta, cola y pedestal"],
+      ["Blanco porcelana", "#FFFDF6", "Esqueleto, ojos, hocico, bigotes y letras"]
+    ]
+  },
+  "taza-flotante": {
+    "name": "Leche al vuelo",
+    "monochrome": true,
+    "detailView": "Unión de la taza y el chorro de leche",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Taza y asa"],
+      ["Blanco porcelana", "#FFFDF6", "Chorro y corona de gotas"]
+    ]
+  },
+  "jarron-de-tulipanes": {
+    "name": "Tulipanes de invierno",
+    "monochrome": true,
+    "detailView": "Pétalos y tallos de los tulipanes",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Jarrón, tallos y hojas"],
+      ["Blanco porcelana", "#FFFDF6", "Pétalos y centros de las flores"]
+    ]
+  },
+  "banca-de-corazones-con-farol": {
+    "name": "Siempre juntos",
+    "monochrome": true,
+    "detailView": "Corazones y letrero de la banca",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Estructura, farol y corazón central"],
+      ["Blanco porcelana", "#FFFDF6", "Listones, corazones laterales, paneles y letras"]
+    ]
   }
 }
