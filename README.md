@@ -12,6 +12,14 @@ La portada incluye las colecciones al compilar y las actualiza en el navegador d
 
 Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragones/` y `/dragones/dragon-de-cristal/` con el mismo renderizado. El servidor debe devolver 404 para piezas inexistentes. Una carpeta estática por sí sola no ejecuta la función.
 
+## Blanco y negro
+
+La colección `/blanco-y-negro/` incluye el gato de Schrödinger, la taza flotante, el jarrón de tulipanes y la banca de corazones con farol. Cada escultura tiene una ficha independiente, cuatro vistas de estudio y una clave `giro/` que se conserva al editar la ficha. Los originales editables y de impresión se guardan en la carpeta del taller `Blanco-y-negro/`, fuera del sitio público.
+
+En `src/piece-designs.json`, la opción `monochrome` elige el fondo gris y `detailView` describe el detalle para lectores de pantalla. Al pulsar **Acercar** se carga una segunda vista desde `public/disenos/detalle/`. Esta debe conservar las dimensiones, el orden y los 24 ángulos de la vista de `public/disenos/`. La cámara puede cambiar de altura y enfocar otra zona de la pieza.
+
+Antes de dar de alta una figura nueva, publica y comprueba las imágenes. Después del alta, vuelve a compilar para que el HTML inicial incluya el enlace de la colección. Ejecuta `npm test` para verificar el mapa, las direcciones canónicas y las imágenes de cada acabado.
+
 ## Piezas de ingeniería y videojuegos
 
 Las variantes de Tripo en Videojuegos usan la ruta interna `giro/`. Los tres Link (`link-bosque`, `link-accion` y `link-hyrule`) y los dos Kratos (`kratos-guerrero` y `kratos-mini`) se abren con la referencia pintada y permiten pasar a la simulación de cuatro filamentos. Mario (`mario-aventura`) se abre con el acabado de cuatro colores. Al cambiar de nombre una ficha en el panel, conserva la clave del visor y sus imágenes para que sigan funcionando los modos de acabado.

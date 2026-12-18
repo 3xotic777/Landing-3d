@@ -96,6 +96,72 @@ test('Videojuegos e Ingeniería tienen portadas y fichas enlazadas desde el HTML
   }
 });
 
+const monochrome = withPaths({
+  sections: [{ id: 'bn', name: 'Blanco y negro' }],
+  pieces: [
+    ['gato-de-schrodinger', 'Gato de Schrödinger'],
+    ['taza-flotante', 'Taza flotante'],
+    ['jarron-de-tulipanes', 'Jarrón de tulipanes'],
+    ['banca-de-corazones-con-farol', 'Banca de corazones con farol'],
+  ].map(([key, title]) => ({
+    id: key, title, section_id: 'bn', model: 'giro/' + key,
+    images: ['', '-perfil', '-reverso', '-detalle'].map(tag => '/media/' + key + tag + '.webp'),
+  })),
+});
+
+test('Blanco y negro tiene una portada adaptable y cuatro fichas rastreables por separado', () => {
+  const [collection] = monochrome.sections;
+  const home = load(homeWithLinks(html, monochrome));
+  const card = home('#collection-wall a[data-art="blanco-y-negro"]');
+  assert.equal(card.attr('href'), '/blanco-y-negro/');
+  assert.equal(card.find('.poster-count').text(), '4 piezas');
+  assert.equal(card.find('picture source').attr('srcset'), '/colecciones/blanco-y-negro-panorama.webp');
+  assert.equal(card.find('img').attr('src'), '/colecciones/blanco-y-negro.webp');
+  const onlyCat = load(homeWithLinks(html, { ...monochrome, pieces: monochrome.pieces.slice(0, 1) }));
+  assert.equal(onlyCat('#collection-wall picture').length, 0);
+  assert.equal(onlyCat('.poster-credit').text(), 'Gato de Schrödinger');
+  const list = load(catalogPage(html, monochrome, collection));
+  const map = load(sitemap(monochrome), { xmlMode: true });
+  const urls = map('loc').toArray().map(el => map(el).text());
+  const base = 'https://capaco3d.com/blanco-y-negro/';
+  assert.equal(list('link[rel=canonical]').attr('href'), base);
+  assert.ok(urls.includes(base));
+  assert.equal(list('.piece-tile').length, 4);
+  for (const item of monochrome.pieces) {
+    const path = '/blanco-y-negro/' + item.id + '/';
+    const page = load(catalogPage(html, monochrome, collection, item));
+    assert.equal(list('.piece-tile[href="' + path + '"]').length, 1);
+    assert.equal(page('link[rel=canonical]').attr('href'), 'https://capaco3d.com' + path);
+    assert.doesNotMatch(page('meta[name=robots]').attr('content') || '', /noindex/);
+    assert.equal(urls.filter(url => url === 'https://capaco3d.com' + path).length, 1);
+  }
+});
+
+test('Los cuatro diseños bicolor tienen 24 ángulos en cada acabado y cuatro fotos de estudio', async () => {
+  const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
+  const meta = file => sharp(readFileSync(new URL('../public' + file, import.meta.url))).metadata();
+  for (const item of monochrome.pieces) {
+    const style = styles[item.id];
+    assert.ok(style.defaultDesign && style.studio && style.monochrome && style.detailView);
+    assert.deepEqual(style.inks.map(ink => ink[1]), ['#18191F', '#FFFDF6']);
+    for (const folder of ['disenos', 'filamentos', 'giros']) {
+      const image = await meta('/' + folder + '/' + item.id + '.webp');
+      assert.ok(image.hasAlpha && image.width % 6 === 0 && image.height % 4 === 0);
+      assert.equal((image.width / 6) * 9, (image.height / 4) * 10);
+    }
+    const main = await meta('/disenos/' + item.id + '.webp');
+    const detail = await meta('/disenos/detalle/' + item.id + '.webp');
+    assert.deepEqual([detail.width, detail.height], [main.width, main.height]);
+    assert.ok((await meta('/filamentos/vistas/' + item.id + '.webp')).hasAlpha);
+    for (const photo of item.images) {
+      const view = await meta(photo);
+      const mask = await meta(photo.replace('/media/', '/filamentos/fotos/'));
+      assert.ok(mask.hasAlpha);
+      assert.equal(view.width * mask.height, view.height * mask.width);
+    }
+  }
+});
+
 test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por imagen', () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   for (const slug of ['kratos', 'link-hyrule', 'jefe-maestro', 'sonic-clasico', 'mario-clasico', 'kirby']) {
