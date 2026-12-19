@@ -1,6 +1,7 @@
 import { catalog, el, icon, imageUrl } from './shared.js';
 import { sectionPath, piecePath } from './catalog-paths.js';
-import { designFor, hexColors, isStudioPhoto, mountFilaments, orderLink, pieceKey, white } from './filaments.js';
+import { hexColors, isStudioPhoto, mountFilaments, showQuote } from './filaments.js';
+import { designFor, initialFinish, pieceKey, white } from './finishes.js';
 import { filamentSheet, studioPrint } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
@@ -68,9 +69,6 @@ export function mountGallery(openDetail) {
     section = null;
   const sectionsById = new Map();
   const categoryOf = (piece) => sectionsById.get(piece.section_id);
-  // Use the piece's own collection, including search results and shared links.
-  const selectableDesign = (piece) =>
-    categoryOf(piece)?.slug === 'ingenieria' ? null : designFor(piece);
   const linkTo = (piece) => piecePath(categoryOf(piece), piece);
   const hasLegacyRoute = () => location.hash.startsWith('#catalogo/');
   const onPiecePage = () => page.pieceId && !search.value.trim() && !hasLegacyRoute();
@@ -82,13 +80,13 @@ export function mountGallery(openDetail) {
   let finish = white();
   let photoIndex = 0;
   const paintControls = mountFilaments($('filaments'), (next) => {
-    const changeView = next.design?.key !== finish.design?.key ||
-      Boolean(next.design?.painted) !== Boolean(finish.design?.painted);
+    const piece = results[selection];
+    const changeView = next.design?.key !== finish.design?.key;
     finish = next;
-    finishByPiece.set(results[selection].id, next);
-    if (changeView || !results[selection].model) showViewer(results[selection], display.getPose());
+    finishByPiece.set(piece.id, next);
+    showQuote('figure', piece, next);
+    if (changeView || !piece.model) showViewer(piece, display.getPose());
     else display.setColors(hexColors(next));
-    $('figure-order').href = orderLink(results[selection].title, next);
   });
 
   let photoRequest = 0;
@@ -129,7 +127,7 @@ export function mountGallery(openDetail) {
     $('figure-hint').textContent = hasAngles ? 'Toca o desliza para recorrer las fotos' : 'Fotografía del taller';
     if (designFor(piece)?.painted) {
       $('stage-category').textContent = 'Referencia · ' + (photoIndex + 1) + ' / ' + piece.images.length;
-      $('figure-note').textContent = 'Referencia digital. La impresión puede combinar hasta 4 colores.';
+      $('figure-note').textContent = 'La foto muestra la referencia pintada. Los tonos y detalles pueden variar.';
       return;
     }
     $('figure-note').textContent = 'La foto muestra el acabado original. Puedes elegir tus colores para cotizar.';
@@ -171,10 +169,12 @@ export function mountGallery(openDetail) {
     stageView.classList.add('loading-model');
     $('figure-hint').textContent = '';
     $('figure-note').textContent = finish.design?.painted
-      ? finish.design.painted.note || 'Referencia digital con texturas. Elige «4 filamentos» para ver cómo se vería la impresión.'
+      ? 'Incluye impresión y pintura a mano. Los tonos y detalles pueden variar frente a la referencia digital.'
       : finish.design
         ? 'Simulación del acabado. El tono puede variar con el filamento.'
         : 'Vista aproximada del filamento y sus capas de color.';
+    if (categoryOf(piece)?.slug === 'ingenieria' && finish.design)
+      $('figure-note').textContent = 'Diseño multicolor bajo pedido. Confirma el material, las medidas y las tolerancias al cotizar.';
     $('stage-category').textContent = 'Cargando la figura…';
     try {
       if (!(await display.open(stageView, piece.model, { colors: hexColors(finish), design: finish.design, pose }))) return;
@@ -214,14 +214,14 @@ export function mountGallery(openDetail) {
   function showPiece(index, reveal = false, measure = true) {
     selection = index;
     const piece = results[index];
-    const design = selectableDesign(piece);
+    const design = designFor(piece);
     const stage = stageView.closest('.figure-stage');
     stage.classList.toggle('has-painting', Boolean(design?.painted));
     stage.classList.toggle('has-monochrome', Boolean(design?.monochrome));
     photoIndex = 0;
-    finish = finishByPiece.get(piece.id) ?? (design?.defaultDesign ? { ...white(), design } : white());
+    finish = finishByPiece.get(piece.id) ?? initialFinish(design);
     paintControls(finish, design);
-    $('figure-order').href = orderLink(piece.title, finish);
+    showQuote('figure', piece, finish);
     const title = $('feature-title');
     if (page.pieceId === piece.id) title.textContent = piece.title;
     else {
@@ -425,7 +425,7 @@ export function mountGallery(openDetail) {
     if (!query) measureCollection(heading);
     if (requested >= 0) {
       const piece = results[requested];
-      const design = legacy && selectableDesign(piece);
+      const design = legacy && designFor(piece);
       if (design && !finishByPiece.has(piece.id))
         finishByPiece.set(piece.id, { ...white(), design });
       showPiece(requested, true);

@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { load } from 'cheerio/slim';
 import sharp from 'sharp';
 import { withPaths, piecePath, sectionPath } from '../src/catalog-paths.js';
+import { designFor, initialFinish, quoteFor, white } from '../src/finishes.js';
+import prices from '../src/piece-prices.json' with { type: 'json' };
 import { matchPath } from '../server/catalog.js';
 import { catalogPage, homeWithLinks, sitemap } from '../server/pages.js';
 
@@ -46,6 +48,65 @@ test('Enlaces rastreables y títulos antes de iniciar el visor', () => {
   assert.equal($('#piece-strip a').length, 2);
   assert.equal($('#piece-strip a').last().attr('href'), piecePath(section, two));
   assert.equal($('#print-film').length, 0);
+});
+
+test('La colección y su ficha muestran el mismo precio inicial antes de iniciar el visor', () => {
+  for (const $ of [render(section), render(section, one)]) {
+    assert.equal($('#figure-price .price-amount').text(), '$63.000 COP');
+    assert.equal($('#figure-price .price-size').text(), '12,4 × 11,1 × 15 cm');
+    assert.equal($('#single-color').attr('aria-pressed'), 'true');
+    assert.equal($('#piece-design').text(), 'Con diseño');
+    assert.match(new URL($('#figure-order').attr('href')).searchParams.get('text'), /\$63\.000 COP/);
+  }
+  const design = designFor(one);
+  const next = quoteFor(one, { ...white(), design });
+  assert.equal(next.amount, '$86.000 COP');
+  assert.match(new URL(next.href).searchParams.get('text'), /Prisma boreal.*\$86\.000 COP/);
+  assert.equal(quoteFor(one, { mix: false, slots: [3] }).amount, '$63.000 COP');
+});
+
+test('Las combinaciones y piezas sin tarifa se cotizan sin arrastrar un importe', () => {
+  for (const slots of [[0], [1, 3, 2, 0]]) {
+    const quote = quoteFor(one, { mix: true, slots });
+    assert.equal(quote.amount, 'A cotizar');
+    const text = new URL(quote.href).searchParams.get('text');
+    assert.doesNotMatch(text, /\$/);
+    if (slots.length > 1) assert.match(text, /Negro · Azul · Turquesa · Blanco/);
+  }
+  const $ = render(section, two);
+  assert.equal($('#figure-price .price-amount').text(), 'A cotizar');
+  assert.equal($('#figure-price .price-size').text(), '');
+  assert.equal($('#piece-design[hidden]').length, 1);
+});
+
+test('Las 100 piezas del catálogo tienen precio en un color y en su acabado correspondiente', () => {
+  assert.equal(Object.keys(prices).length, 100);
+  let painted = 0;
+  for (const [key, rates] of Object.entries(prices)) {
+    const piece = { model: 'giro/' + key, title: key };
+    const design = designFor(piece);
+    assert.ok(design, key);
+    assert.match(rates.size, /cm$/);
+    const other = design.painted ? rates.painted : rates.design;
+    if (design.painted) painted++;
+    assert.ok(Number.isInteger(rates.single) && rates.single > 0, key);
+    assert.ok(Number.isInteger(other) && other > 0, key);
+    assert.equal(quoteFor(piece, white()).amount, '$' + rates.single.toLocaleString('es-CO') + ' COP');
+    assert.equal(quoteFor(piece, { ...white(), design }).amount, '$' + other.toLocaleString('es-CO') + ' COP');
+  }
+  assert.equal(painted, 6);
+});
+
+test('Dos Link con el mismo nombre de acabado conservan sus tarifas por modelo', () => {
+  for (const [key, expected] of [['link-accion', '$119.000 COP'], ['link-hyrule', '$122.000 COP']]) {
+    const piece = { model: 'giro/' + key, title: 'Título actualizado' };
+    const quote = quoteFor(piece, initialFinish(designFor(piece)));
+    assert.equal(quote.label, 'Pintada a mano · Guardián de Hyrule');
+    assert.equal(quote.amount, expected);
+    const message = new URL(quote.href).searchParams.get('text');
+    assert.ok(message.includes(expected));
+    assert.doesNotMatch(message, /filamentos/i);
+  }
 });
 
 test('Cotización por encargo e imágenes sin alterar el texto del panel', () => {
@@ -91,6 +152,9 @@ test('Videojuegos e Ingeniería tienen portadas y fichas enlazadas desde el HTML
     assert.equal(page('link[rel=canonical]').attr('href'), url);
     assert.equal(page('.piece-tile').attr('href'), path);
     assert.equal(page('.drawing-quote[href="/cotizar/"]').length, i);
+    assert.equal(page('#piece-design').text(), i ? 'Con diseño' : 'Pintada a mano');
+    assert.equal(page('#piece-design[hidden]').length, 0);
+    assert.equal(page('#figure-price .price-amount').text(), i ? '$34.000 COP' : '$142.000 COP');
     assert.ok(urls.includes(url));
     assert.ok(urls.includes('https://capaco3d.com' + sectionPath(s)));
   }
@@ -202,7 +266,7 @@ test('Ambos Kratos, los tres Link y Sonic tienen referencias pintadas, giros y f
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   const image = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url)));
   const $ = render(section);
-  assert.equal($('#design-choice[hidden] button').length, 2);
+  assert.equal($('#design-choice, #filament-view, #painted-view').length, 0);
   for (const id of ['link-bosque', 'kratos-guerrero', 'link-accion', 'kratos-mini', 'sonic-clasico', 'link-hyrule']) {
     assert.ok(!styles[id].studio);
     assert.ok(styles[id].painted.zoom > 1);

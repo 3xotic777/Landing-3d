@@ -4,7 +4,8 @@ import './gallery.css';
 import './figure-studio.css';
 import { createModelDisplay } from './model-display.js';
 import { studioPrint, viewLabel } from './turntable.js';
-import { designFor, hexColors, isStudioPhoto, orderLink } from './filaments.js';
+import { hexColors, isStudioPhoto, showQuote } from './filaments.js';
+import { designFor } from './finishes.js';
 import { photoDesign } from './photo-design.js';
 icons();
 const $ = (id) => document.getElementById(id);
@@ -58,10 +59,7 @@ if ($('print-film')) {
 let current, currentFinish, currentCategory;
 function describeDetail(photo) {
   let label = currentCategory;
-  if (designFor(current)?.painted) {
-    if (photo || currentFinish.design?.painted) label += ' · Referencia pintada';
-    else if (currentFinish.design) label += ' · 4 filamentos';
-  }
+  if (photo && designFor(current)?.painted) label += ' · Foto de referencia';
   $('detail-category').textContent = label;
 }
 const display = createModelDisplay();
@@ -123,7 +121,7 @@ function detail(piece, category, finish) {
   $('detail-credit').textContent = piece.credit
     ? 'Modelo de ' + piece.credit
     : '';
-  $('detail-order').href = orderLink(piece.title, finish);
+  showQuote('detail', piece, finish);
   $('detail-tools').replaceChildren();
   $('detail-thumbs').replaceChildren();
   if (piece.model) {

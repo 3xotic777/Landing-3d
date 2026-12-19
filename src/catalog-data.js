@@ -1,5 +1,6 @@
 import { withPaths } from './catalog-paths.js';
 
+export const whatsapp = 'https://wa.me/573115482946?utm_source=chatgpt.com';
 export const supabaseUrl = 'https://iindykfyuxwsxlzcakul.supabase.co';
 export const publishableKey = 'sb_publishable_QSN1xzgoBHTqVbA0ofbynQ_xNP-il8L';
 

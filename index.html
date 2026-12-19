@@ -159,7 +159,11 @@
               <h3 id="feature-title" aria-live="polite"></h3>
               <p id="feature-description"></p>
               <div id="filaments">
-                <h4>Color de impresión</h4>
+                <div id="figure-price" class="piece-price" role="status" aria-atomic="true">
+                  <strong class="price-amount"></strong>
+                  <span class="price-size"></span>
+                  <span class="price-note"></span>
+                </div>
                 <div class="finish-modes" role="group" aria-label="Acabado">
                   <button type="button" id="single-color">Un color</button>
                   <button type="button" id="mix-colors">Combinar</button>
@@ -168,10 +172,6 @@
                 <p class="color-help" id="color-help"></p>
                 <div id="swatches" role="group" aria-label="Filamentos disponibles"></div>
                 <p id="finish-name" aria-live="polite"></p>
-                <div id="design-choice" role="group" aria-label="Vista del diseño" hidden>
-                  <button type="button" id="painted-view"><img alt="" width="40" height="40" />Referencia pintada</button>
-                  <button type="button" id="filament-view"><span aria-hidden="true"></span>4 filamentos</button>
-                </div>
                 <ul id="design-legend" aria-label="Colores por detalle" hidden></ul>
                 <div id="color-presets" role="group" aria-label="Combinaciones sugeridas" hidden></div>
               </div>
@@ -275,6 +275,12 @@
           ></button>
           <p class="eyebrow" id="detail-category"></p>
           <h2 id="detail-title"></h2>
+          <div id="detail-price" class="piece-price">
+            <span id="detail-finish"></span>
+            <strong class="price-amount"></strong>
+            <span class="price-size"></span>
+            <span class="price-note"></span>
+          </div>
           <p id="detail-description"></p>
           <div id="detail-tools"></div>
           <small id="detail-credit"></small

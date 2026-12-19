@@ -1,6 +1,7 @@
 import { load } from 'cheerio/slim';
 import { imageUrl } from '../src/catalog-data.js';
 import { piecePath, sectionPath } from '../src/catalog-paths.js';
+import { colorLabel, designFor, designLabel, initialFinish, quoteFor } from '../src/finishes.js';
 import { collectionPanorama, portraitOf, portraitUrl } from '../src/portraits.js';
 import { icon } from '../src/icons.js';
 
@@ -12,7 +13,7 @@ const inCollection = (data, section) => data.pieces.filter(p => p.section_id ===
 
 const collections = {
   'blanco-y-negro': ['Esculturas en blanco y negro impresas en 3D', 'Un gato que se sostiene sobre la cola, una taza en el aire, un ramo de tulipanes y tres corazones bajo un farol. Gira cada pieza y cotízala por separado.'],
-  videojuegos: ['Figuras de videojuegos y soportes para controles en 3D', 'Gira las figuras de Kratos, Mario y Link con Navi para ver sus detalles. Elige hasta cuatro colores o pide un soporte o una carcasa para tu control. Imprimimos en Bogotá y enviamos a toda Colombia.'],
+  videojuegos: ['Figuras de videojuegos y soportes para controles en 3D', 'Gira las figuras de Kratos, Mario y Link con Navi para ver sus detalles. Descubre los acabados pintados a mano o elige una carcasa o un soporte para tu control. Imprimimos en Bogotá y enviamos a toda Colombia.'],
   ingenieria: ['Impresión 3D para ingeniería en Bogotá', 'Cotiza soportes, adaptadores y piezas de máquina a medida. Envíanos una foto o un croquis con las medidas, el uso de la pieza y los puntos de fijación. Hacemos envíos a toda Colombia.'],
   dragones: ['Dragones impresos en 3D', 'Desde el Dragón de cristal hasta una cría que sale del cascarón. Gira cada figura, prueba los colores y cotiza tu dragón a medida.'],
   'hogar-decoracion-y-plantas': ['Macetas y decoración impresas en 3D', 'Busca una maceta para tu planta favorita, un jarrón o un organizador para tu escritorio. Elige el color que mejor combine con tu espacio.'],
@@ -145,7 +146,18 @@ export function catalogPage(html, data, section, piece) {
     if (section.slug === 'ingenieria') {
       $('#feature-description').after('<a class="drawing-quote" href="/cotizar/">Enviar una foto o croquis con medidas ↗</a>');
     }
-    $('#figure-order').attr('href', 'https://wa.me/573115482946?text=' + encodeURIComponent('Hola, quiero cotizar ' + current.title));
+    const design = designFor(current);
+    const finish = initialFinish(design);
+    const quote = quoteFor(current, finish);
+    $('#figure-price .price-amount').text(quote.amount);
+    $('#figure-price .price-size').text(quote.size);
+    $('#figure-price .price-note').text(quote.note);
+    $('#figure-order').attr('href', quote.href);
+    $('#single-color').attr('aria-pressed', String(!finish.design));
+    $('#mix-colors').attr('aria-pressed', 'false');
+    if (design) $('#piece-design').removeAttr('hidden').text(designLabel(design))
+      .attr('aria-pressed', String(Boolean(finish.design)));
+    $('#finish-name').text(finish.design?.name || colorLabel(finish));
     $('#index-count').text(String(pieces.length));
     for (const p of pieces) {
       const tile = $('<a class="piece-tile"></a>').attr('href', piecePath(section, p));
