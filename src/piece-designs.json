@@ -2268,5 +2268,93 @@
       ["Negro satén", "#18191F", "Estructura, farol y corazón central"],
       ["Blanco porcelana", "#FFFDF6", "Listones, corazones laterales, paneles y letras"]
     ]
+  },
+  "gatos-yin-yang": {
+    "name": "Día y noche",
+    "monochrome": true,
+    "detailView": "Caritas dormidas y patitas de los gatos",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Gato de la noche, cuna y detalles del sol"],
+      ["Blanco porcelana", "#FFFDF6", "Gato del día, media luna, lucero y ribete de la cuna"]
+    ]
+  },
+  "astronauta-enamorado": {
+    "name": "Hasta la Luna",
+    "monochrome": true,
+    "detailView": "Visor con reflejo de corazón y mandos del traje",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Luna, visor, globo, cordón y suelas"],
+      ["Blanco porcelana", "#FFFDF6", "Traje, reflejos, guantes y detalles de la mochila"]
+    ]
+  },
+  "historias-que-vuelan": {
+    "name": "Golondrinas de tinta",
+    "monochrome": true,
+    "detailView": "Golondrinas, plumas y estrellas sobre el papel",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Cubierta, marcapáginas, ilustración y plumaje"],
+      ["Blanco porcelana", "#FFFDF6", "Páginas curvadas, ojos, pecheras y detalles de la encuadernación"]
+    ]
+  },
+  "dragones-del-equilibrio": {
+    "name": "Guardianes de la perla",
+    "monochrome": true,
+    "detailView": "Garras, colmillos y perla del yin y el yang",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Dragón de la noche, base y detalles del dragón blanco"],
+      ["Blanco porcelana", "#FFFDF6", "Dragón del día, espirales de las nubes y detalles del dragón negro"]
+    ]
+  },
+  "melodia-infinita": {
+    "name": "Seis octavas",
+    "monochrome": true,
+    "detailView": "Teclas blancas y negras en la curva del piano",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Vinilo, caja del piano, teclas negras y clave de sol"],
+      ["Blanco porcelana", "#FFFDF6", "Teclas blancas, etiqueta y filetes del disco y del teclado"]
+    ]
+  },
+  "fantasmita-lector": {
+    "name": "Una página más",
+    "monochrome": true,
+    "detailView": "Gafas, sonrisa y portada del cuento",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Montura, ojos, sonrisa y tapas de los libros"],
+      ["Blanco porcelana", "#FFFDF6", "Sábana, manos, reflejos y adornos de las cubiertas"]
+    ]
+  },
+  "cubo-imposible": {
+    "name": "Perspectiva imposible",
+    "monochrome": true,
+    "detailView": "Cruces del triángulo con las aristas del cubo",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Marco abierto, pilares y travesaño interior"],
+      ["Blanco porcelana", "#FFFDF6", "Triángulo con aristas biseladas"]
+    ]
+  },
+  "ajedrez-de-sobremesa": {
+    "name": "Partida clásica",
+    "monochrome": true,
+    "detailView": "Reyes, damas y piezas de la primera fila",
+    "defaultDesign": true,
+    "studio": true,
+    "inks": [
+      ["Negro satén", "#18191F", "Dieciséis piezas negras, marco y casillas oscuras"],
+      ["Blanco porcelana", "#FFFDF6", "Dieciséis piezas blancas, casillas claras, coordenadas y filetes"]
+    ]
   }
 }
