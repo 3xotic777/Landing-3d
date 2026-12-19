@@ -14,7 +14,9 @@ Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragone
 
 ## Blanco y negro
 
-La colección `/blanco-y-negro/` incluye el gato de Schrödinger, la taza flotante, el jarrón de tulipanes y la banca de corazones con farol. Cada escultura tiene una ficha independiente, cuatro vistas de estudio y una clave `giro/` que se conserva al editar la ficha. Los originales editables y de impresión se guardan en la carpeta del taller `Blanco-y-negro/`, fuera del sitio público.
+La colección `/blanco-y-negro/` reúne doce diseños. Al Gato de Schrödinger, la Taza flotante, el Jarrón de tulipanes y la Banca de corazones con farol se suman Gatos Yin Yang, Astronauta enamorado, Historias que vuelan, Dragones del equilibrio, Melodía infinita, Fantasmita lector, Cubo imposible y Ajedrez de sobremesa.
+
+Cada diseño tiene una ficha independiente, cuatro vistas de estudio y una clave `giro/` que se conserva al editar la ficha. En el cubo, el primer fotograma corresponde a la vista que completa la ilusión. En el ajedrez, el giro muestra el tablero con las 32 piezas en posición inicial. Los originales editables y de impresión se guardan en la carpeta del taller `Blanco-y-negro/`, fuera del sitio público.
 
 En `src/piece-designs.json`, la opción `monochrome` elige el fondo gris y `detailView` describe el detalle para lectores de pantalla. Al pulsar **Acercar** se carga una segunda vista desde `public/disenos/detalle/`. Esta debe conservar las dimensiones, el orden y los 24 ángulos de la vista de `public/disenos/`. La cámara puede cambiar de altura y enfocar otra zona de la pieza.
 

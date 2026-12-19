@@ -103,18 +103,26 @@ const monochrome = withPaths({
     ['taza-flotante', 'Taza flotante'],
     ['jarron-de-tulipanes', 'Jarrón de tulipanes'],
     ['banca-de-corazones-con-farol', 'Banca de corazones con farol'],
+    ['gatos-yin-yang', 'Gatos Yin Yang'],
+    ['astronauta-enamorado', 'Astronauta enamorado'],
+    ['historias-que-vuelan', 'Historias que vuelan'],
+    ['dragones-del-equilibrio', 'Dragones del equilibrio'],
+    ['melodia-infinita', 'Melodía infinita'],
+    ['fantasmita-lector', 'Fantasmita lector'],
+    ['cubo-imposible', 'Cubo imposible'],
+    ['ajedrez-de-sobremesa', 'Ajedrez de sobremesa'],
   ].map(([key, title]) => ({
     id: key, title, section_id: 'bn', model: 'giro/' + key,
     images: ['', '-perfil', '-reverso', '-detalle'].map(tag => '/media/' + key + tag + '.webp'),
   })),
 });
 
-test('Blanco y negro tiene una portada adaptable y cuatro fichas rastreables por separado', () => {
+test('Blanco y negro tiene una portada adaptable y doce fichas rastreables por separado', () => {
   const [collection] = monochrome.sections;
   const home = load(homeWithLinks(html, monochrome));
   const card = home('#collection-wall a[data-art="blanco-y-negro"]');
   assert.equal(card.attr('href'), '/blanco-y-negro/');
-  assert.equal(card.find('.poster-count').text(), '4 piezas');
+  assert.equal(card.find('.poster-count').text(), '12 piezas');
   assert.equal(card.find('picture source').attr('srcset'), '/colecciones/blanco-y-negro-panorama.webp');
   assert.equal(card.find('img').attr('src'), '/colecciones/blanco-y-negro.webp');
   const onlyCat = load(homeWithLinks(html, { ...monochrome, pieces: monochrome.pieces.slice(0, 1) }));
@@ -126,7 +134,7 @@ test('Blanco y negro tiene una portada adaptable y cuatro fichas rastreables por
   const base = 'https://capaco3d.com/blanco-y-negro/';
   assert.equal(list('link[rel=canonical]').attr('href'), base);
   assert.ok(urls.includes(base));
-  assert.equal(list('.piece-tile').length, 4);
+  assert.equal(list('.piece-tile').length, 12);
   for (const item of monochrome.pieces) {
     const path = '/blanco-y-negro/' + item.id + '/';
     const page = load(catalogPage(html, monochrome, collection, item));
@@ -137,7 +145,7 @@ test('Blanco y negro tiene una portada adaptable y cuatro fichas rastreables por
   }
 });
 
-test('Los cuatro diseños bicolor tienen 24 ángulos en cada acabado y cuatro fotos de estudio', async () => {
+test('Los diseños bicolor tienen 24 ángulos en cada acabado y cuatro fotos de estudio', async () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   const meta = file => sharp(readFileSync(new URL('../public' + file, import.meta.url))).metadata();
   for (const item of monochrome.pieces) {
