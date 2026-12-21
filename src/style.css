@@ -147,6 +147,7 @@ h2 > span {
 }
 .brand-name {
   width: var(--name-width);
+  min-width: 0;
   height: auto;
 }
 .top nav {

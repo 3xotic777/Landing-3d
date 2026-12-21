@@ -2,6 +2,8 @@
 
 Galería de colecciones de impresión 3D con búsqueda por pieza o categoría. El expositor permite recorrer cada colección, girar los modelos disponibles y abrir sus fichas para cotizar por WhatsApp. La portada reproduce una simulación del dragón de cristal exportado de Tripo Studio.
 
+La animación de portada se renderizó en Blender con el acabado Prisma boreal. Dura 30 segundos y se reproduce en bucle sin sonido. En `public/media/` hay dos tamaños de vídeo, cada uno en AV1 y H.264. El navegador elige una sola copia al cargar la portada. Con movimiento reducido se muestra `impresora-prisma.webp` hasta que la persona pulse reproducir.
+
 ## Desarrollo
 
 Usa Node.js 24. Instala las dependencias con `npm ci` y arranca el sitio con `npm run dev`. `npm run build` genera el sitio público y el panel en `dist/`. Vercel publica la rama `main` con el preset Vite.
