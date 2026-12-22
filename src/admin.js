@@ -1,8 +1,10 @@
 import { modelBucket, isStoredModel, inspectGlb } from './glb.js';
 import { db, catalog, el, icons, imageUrl } from './shared.js';
+import { orderPanel } from './order-panel.js';
 import './admin.css';
 icons();
 const $ = (id) => document.getElementById(id);
+const orders = orderPanel();
 let sections = [],
   pieces = [],
   editing,
@@ -43,7 +45,7 @@ const button = (label, fn, cls = 'soft') => {
   return b;
 };
 function tab(name) {
-  for (const key of ['pieces', 'sections', 'account'])
+  for (const key of ['pieces', 'sections', 'orders', 'account'])
     $(key).hidden = key !== name;
   document
     .querySelectorAll('[data-tab]')
@@ -51,6 +53,8 @@ function tab(name) {
       n.setAttribute('aria-pressed', String(n.dataset.tab === name)),
     );
   message('notice');
+  if (name === 'orders') orders.open();
+  else orders.clear();
 }
 document
   .querySelectorAll('[data-tab]')

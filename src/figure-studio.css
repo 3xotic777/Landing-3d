@@ -231,6 +231,48 @@
 .preset-dots i { width: 9px; height: 9px; border-radius: 50%; margin-left: -2px; }
 .figure-actions { margin-top: 19px; gap: 12px 18px; }
 .figure-actions .button { border-radius: 30px; font-size: .88rem; }
+.buy-link[hidden] { display: none !important; }
+.file-offer:not([hidden]) {
+  color: var(--ivory);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 11px;
+  align-items: center;
+  border-top: 1px solid #534f48;
+  margin-top: 20px;
+  padding: 17px 0 2px;
+  font-size: .93rem;
+  line-height: 1.35;
+}
+.file-offer small { display: block; margin-top: 2px; opacity: .82; font-size: .8rem; }
+.file-offer b { white-space: nowrap; color: var(--turq); }
+.file-offer [data-icon="download"] {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  aspect-ratio: 1;
+  border: 1px solid #737069;
+  border-radius: 50%;
+}
+.file-offer:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.detail-copy .file-offer:not([hidden]) { color: var(--ink); border-color: #bfb59f; }
+.detail-copy .file-offer b { color: var(--teal); }
+@media (max-width: 455px) {
+  .file-offer:not([hidden]) { gap: 4px 9px; grid-template-columns: auto 1fr auto; }
+  .file-offer [data-icon="download"] { grid-row: 1 / 3; }
+  .file-offer b { grid-row: 2; grid-column: 2; }
+  .file-offer [data-icon="right"] { grid-row: 1 / 3; grid-column: 3; }
+}
+.buy-link:not([hidden]) + a.button {
+  padding-inline: 10px;
+  background: transparent;
+  gap: 6px;
+  color: var(--ivory);
+}
+.buy-link:not([hidden]) + a.button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.detail-copy .buy-link:not([hidden]) + a.button { color: var(--teal); }
+.figure-actions:has(.buy-link:not([hidden])) { gap: 8px 12px; }
+.figure-actions:has(.buy-link:not([hidden])) #open-piece { flex-basis: 100%; }
 .figure-link { display: inline-flex; align-items: center; padding: 4px 0; gap: 4px; color: var(--ivory); background: transparent; font-size: .83rem; text-decoration: underline; text-underline-offset: 4px; }
 #retry-figure { margin-top: 12px; }
 .figure-index { min-width: 0; margin-top: 24px; }

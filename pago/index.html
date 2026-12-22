@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#151515" />
+    <link rel="icon" href="/marca.svg" />
+    <title>Tu compra | Capa a Capa 3D</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner pay-wrap">
+        <a class="brand" href="/" aria-label="Capa a Capa 3D, inicio">
+          <img class="brand-symbol" src="/marca.svg?v=dragon" alt="" width="48" height="48" />
+          <img class="brand-name" src="/marca-nombre.svg" alt="Capa a Capa 3D" width="176" height="24" />
+        </a>
+        <a id="return" class="back-link" href="/#catalogo"><span data-icon="left"></span>Volver al catálogo</a>
+      </div>
+    </header>
+    <main class="pay-wrap">
+      <p id="loading" role="status">Preparando tu compra…</p>
+      <noscript>Activa JavaScript para continuar con tu pedido.</noscript>
+      <form id="purchase" hidden>
+        <div class="checkout-lead">
+          <p class="eyebrow" id="kind"></p>
+          <h1>Tu pedido<span>.</span></h1>
+        </div>
+        <aside id="summary" aria-label="Resumen del pedido">
+          <div class="order-product">
+            <img id="image" alt="" width="118" height="118" />
+            <div>
+              <h2 id="title"></h2>
+              <p class="product-option"><i id="swatch" hidden></i><span id="finish"></span></p>
+              <small id="dimensions"></small>
+            </div>
+          </div>
+          <label id="units" for="quantity">Cantidad
+            <span class="stepper">
+              <button type="button" id="minus" aria-label="Quitar una unidad">−</button>
+              <input required id="quantity" type="number" inputmode="numeric" min="1" max="99" value="1" />
+              <button type="button" id="plus" aria-label="Agregar una unidad">+</button>
+            </span>
+          </label>
+          <div class="totals" aria-live="polite" aria-atomic="true">
+            <p><span id="subtotal-label">Subtotal</span><b id="subtotal"></b></p>
+            <p id="shipping-row"><span>Envío</span><b id="shipping"></b></p>
+            <p class="grand"><strong>Total</strong><strong id="total"></strong></p>
+            <small>Impuestos incluidos</small>
+          </div>
+          <div class="package-info" hidden id="package">
+            <span data-icon="download"></span>
+            <div><strong id="archive"></strong>
+              <p id="format-note"></p>
+              <p>Abre el modelo en tu laminador y ajusta el material, la escala y los soportes a tu impresora.</p>
+              <p>Es una compra digital. No recibirás una pieza física.</p>
+            </div>
+          </div>
+          <p id="technical-note" hidden>El precio corresponde al modelo con las medidas indicadas. Si necesitas otro ajuste o material, cotiza antes de comprar.</p>
+        </aside>
+        <div class="customer">
+          <a id="previous" class="secondary" rel="nofollow" hidden>Ver mi última compra de este archivo ↗</a>
+          <section id="offline" hidden>
+            <h2>Compra en línea en preparación</h2>
+            <p id="offline-text"></p>
+            <a id="offline-wa" class="button dark" target="_blank" rel="noopener noreferrer"><span data-icon="chat"></span>Consultar por WhatsApp</a>
+          </section>
+          <fieldset id="fields" disabled hidden>
+            <legend>Datos de contacto</legend>
+            <div class="control-grid">
+              <label class="wide">Nombre y apellido
+                <input name="name" autocomplete="name" required minlength="2" maxlength="100" />
+              </label>
+              <label id="email-field">Correo electrónico
+                <input name="email" type="email" autocomplete="email" required maxlength="200" spellcheck="false" />
+              </label>
+              <label id="phone-field">Celular
+                <input name="phone" type="tel" autocomplete="tel" minlength="7" maxlength="28" required />
+              </label>
+            </div>
+            <div id="digital-notes" hidden>
+              <h2>Cómo descargar tu diseño</h2>
+              <p>Después del pago, vuelve a esta página en el mismo navegador. Encontrarás el botón de descarga y podrás guardar tu enlace privado.</p>
+            </div>
+            <fieldset id="delivery">
+              <legend>¿Dónde lo entregamos?</legend>
+              <div class="zone-grid">
+                <label><input name="zone" type="radio" value="bogota" required /><span>Bogotá D.C.<b>Envío gratis</b></span></label>
+                <label><input name="zone" type="radio" value="national" /><span>Resto de Colombia<b id="national-fee"></b></span></label>
+              </div>
+              <div class="control-grid">
+                <label class="outside" hidden>Departamento
+                  <select name="department" autocomplete="address-level1" disabled required><option value="">Selecciona</option></select>
+                </label>
+                <label class="outside" hidden>Municipio o ciudad
+                  <input name="city" autocomplete="address-level2" disabled minlength="2" maxlength="85" required />
+                </label>
+                <label class="wide">Dirección de entrega
+                  <input name="address" placeholder="Calle, número, barrio y apartamento" autocomplete="street-address" minlength="5" maxlength="180" required />
+                </label>
+              </div>
+            </fieldset>
+            <label class="terms">
+              <input name="consent" type="checkbox" required />
+              <span id="consent-text"></span>
+            </label>
+            <p id="payment-error" role="alert"></p>
+            <button class="button dark" id="pay" type="submit"><span data-icon="lock"></span><span id="pay-text">Pagar con Mercado Pago</span><span data-icon="right"></span></button>
+            <p class="payment-note">Elige tarjeta, PSE u otro medio disponible en Mercado Pago. Los datos del pago se ingresan allí.</p>
+          </fieldset>
+        </div>
+      </form>
+      <section id="result" hidden>
+        <p class="eyebrow">Capa a Capa 3D</p>
+        <div aria-live="polite">
+          <h1 id="state"></h1>
+          <h2 id="order-title"></h2>
+          <p id="state-detail"></p>
+        </div>
+        <div id="download-tools" hidden>
+          <button class="button dark" id="download"><span data-icon="download"></span>Descargar archivo 3D</button>
+          <button id="copy" class="secondary">Copiar enlace privado</button>
+          <p class="payment-note">Guarda este enlace para volver a descargar. Cualquier persona que lo tenga podrá acceder a tu compra.</p>
+          <p id="download-message" role="status"></p>
+        </div>
+        <p id="ref"></p>
+        <div class="state-actions">
+          <button id="check" class="secondary" hidden>Volver a consultar</button>
+          <a id="help" target="_blank" rel="noopener noreferrer">Ayuda por WhatsApp ↗</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/payment.js"></script>
+  </body>
+</html>

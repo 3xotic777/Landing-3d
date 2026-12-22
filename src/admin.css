@@ -88,6 +88,7 @@
 }
 .admin-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   border-bottom: 1px solid var(--line);
   margin: 8px 0 24px;
@@ -116,6 +117,21 @@
 .admin-row {
   border-top: 1px solid var(--line);
   padding: 12px 0;
+}
+.order-hint, .purchase-row { font-size: .93rem; line-height: 1.55; }
+.order-hint { margin-bottom: 18px; color: var(--muted); }
+.purchase-row { border-top: 1px solid var(--line); padding: 18px 0; overflow-wrap: anywhere; }
+.purchase-row summary { cursor: pointer; }
+.purchase-row summary strong { font-size: 1.04rem; }
+.purchase-row summary small { color: var(--muted); }
+.purchase-row summary b { display: inline-block; margin-right: 10px; color: #ffd285; }
+.purchase-row summary .paid { color: var(--turq); }
+.purchase-row p { margin-top: 6px; }
+.purchase-row .soft { margin-top: 13px; }
+.order-pages { display: flex; gap: 8px; }
+@media (max-width: 530px) {
+  .admin .admin-nav { gap: 0; }
+  .admin .admin-nav button { padding: 11px 8px; font-size: .85rem; }
 }
 .row-title {
   display: flex;

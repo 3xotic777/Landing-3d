@@ -1,0 +1,18 @@
+{
+  "motor-nema-17": 19000,
+  "motor-nema-23": 18000,
+  "motor-microservo-9g": 11000,
+  "motorreductor-25d": 11000,
+  "motorreductor-37d": 16000,
+  "motor-n20": 9000,
+  "motor-dc-en-v": 20000,
+  "organizador-de-puntas": 23000,
+  "organizador-de-brocas": 34000,
+  "bandeja-para-tornilleria": 38000,
+  "organizador-de-destornilladores": 26000,
+  "organizador-llaves-allen": 24000,
+  "gaveta-de-taller": 36000,
+  "marco-para-ventilador": 11000,
+  "soporte-sensor-ultrasonico": 13000,
+  "guia-de-esquina": 17000
+}

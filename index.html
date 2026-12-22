@@ -188,10 +188,16 @@
               </div>
               <p class="figure-note" id="figure-note"></p>
               <div class="figure-actions">
-                <a class="button mint" id="figure-order" target="_blank" rel="noopener"><span data-icon="chat"></span>Cotizar esta pieza</a>
+                <a class="button mint buy-link" id="figure-buy" rel="nofollow" hidden><span data-icon="bag"></span>Comprar ahora</a>
+                <a class="button mint" id="figure-order" target="_blank" rel="noopener"><span data-icon="chat"></span><span>Cotizar esta pieza</span></a>
                 <button id="open-piece" class="figure-link">Ver ficha y fotos<span data-icon="upRight"></span></button>
               </div>
               <button id="retry-figure" class="figure-link" hidden>Reintentar el giro</button>
+                <a class="file-offer" id="figure-file" rel="nofollow" hidden>
+                  <span data-icon="download"></span>
+                  <span><strong>Solo archivo 3D</strong><small></small></span>
+                  <b></b><span data-icon="right"></span>
+                </a>
             </article>
           </div>
           <div class="figure-index">
@@ -224,8 +230,8 @@
               <span class="step-icon" data-icon="sliders"></span>
               <h3>Define los detalles</h3>
               <p>
-                Elige el tamaño y hasta cuatro colores para tu pieza.
-                Por WhatsApp acordamos el acabado, el precio y el plazo.
+                Elige el acabado y revisa el precio con impuestos incluidos.
+                Para otras medidas o combinaciones, cotiza por WhatsApp.
               </p>
             </article>
             <article>
@@ -244,7 +250,7 @@
           <div>
             <p class="eyebrow light"><i></i>Contacto con el taller</p>
             <h2>¿Qué quieres imprimir<span>?</span></h2>
-            <p>Atendemos solo en línea. Enviamos desde Bogotá a toda Colombia.</p>
+            <p>Envío gratis en Bogotá. Al resto de Colombia, $10.000 por pedido.</p>
             <a class="text-link on-dark" href="/cotizar/">Cotiza con una foto<span data-icon="right"></span></a>
           </div>
           <div class="social-links">
@@ -294,16 +300,22 @@
           </div>
           <p id="detail-description"></p>
           <div id="detail-tools"></div>
-          <small id="detail-credit"></small
-          ><a
+          <small id="detail-credit"></small>
+          <a class="button dark buy-link" id="detail-buy" rel="nofollow" hidden><span data-icon="bag"></span>Comprar ahora</a>
+          <a
             id="detail-order"
             class="button dark"
             target="_blank"
             rel="noopener"
-            ><span data-icon="chat"></span>Cotizar esta pieza<span
+            ><span data-icon="chat"></span><span>Cotizar esta pieza</span><span
               data-icon="upRight"
             ></span
-          ></a>
+            ></a>
+            <a class="file-offer" id="detail-file" rel="nofollow" hidden>
+              <span data-icon="download"></span>
+              <span><strong>Solo archivo 3D</strong><small></small></span>
+              <b></b><span data-icon="right"></span>
+            </a>
         </div>
       </div>
     </dialog>

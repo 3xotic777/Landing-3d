@@ -13,7 +13,7 @@ function uniqueSlug(name, id, used) {
 }
 
 export function withPaths({ sections, pieces }) {
-  const used = new Set(['api', 'admin', 'cotizar', 'assets', 'media', 'colecciones']);
+  const used = new Set(['api', 'admin', 'cotizar', 'pago', 'assets', 'media', 'colecciones']);
   const bySection = new Map();
   for (const section of sections) {
     section.slug = uniqueSlug(section.name, section.id, used);

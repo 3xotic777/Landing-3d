@@ -2,6 +2,7 @@ import { load } from 'cheerio/slim';
 import { imageUrl } from '../src/catalog-data.js';
 import { piecePath, sectionPath } from '../src/catalog-paths.js';
 import { colorLabel, designFor, designLabel, initialFinish, quoteFor } from '../src/finishes.js';
+import { fileFor, fileOffer } from '../src/purchase.js';
 import { collectionPanorama, portraitOf, portraitUrl } from '../src/portraits.js';
 import { icon } from '../src/icons.js';
 
@@ -151,6 +152,13 @@ export function catalogPage(html, data, section, piece) {
     $('#figure-price .price-size').text(quote.size);
     $('#figure-price .price-note').text(quote.note);
     $('#figure-order').attr('href', quote.href);
+    const file = fileFor(current);
+    if (file) {
+      const offer = $('#figure-file').removeAttr('hidden').attr('href', file.url);
+      const { info, price } = fileOffer(file);
+      offer.find('small').text(info);
+      offer.find('b').text(price);
+    }
     $('#single-color').attr('aria-pressed', String(!finish.design));
     $('#mix-colors').attr('aria-pressed', 'false');
     if (design) $('#piece-design').removeAttr('hidden').text(designLabel(design))

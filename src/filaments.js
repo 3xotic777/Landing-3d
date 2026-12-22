@@ -1,5 +1,7 @@
 import { el } from './shared.js';
 import { colorLabel, colors, designFor, designLabel, quoteFor, white } from './finishes.js';
+import { fileFor, fileOffer, purchaseUrl } from './purchase.js';
+import { paymentAvailable } from './payment-api.js';
 
 const combinations = [
   ['Marea', [3, 2]], ['Atardecer', [4, 5, 6]], ['Aurora', [1, 3, 2, 0]],
@@ -17,7 +19,34 @@ export function showQuote(id, piece, finish) {
   price.querySelector('.price-amount').textContent = quote.amount;
   price.querySelector('.price-size').textContent = quote.size;
   price.querySelector('.price-note').textContent = quote.note;
-  document.getElementById(id + '-order').href = quote.href;
+  const contact = document.getElementById(id + '-order');
+  contact.href = quote.href;
+  const buy = document.getElementById(id + '-buy');
+  const url = purchaseUrl(piece, finish);
+  buy.hidden = true;
+  buy.removeAttribute('href');
+  const caption = contact.querySelector('span:nth-child(2)');
+  caption.textContent = 'Cotizar esta pieza';
+  if (url) {
+    buy.dataset.selection = url;
+    paymentAvailable().then(enabled => {
+      if (enabled && buy.dataset.selection === url) {
+        buy.href = url;
+        buy.hidden = false;
+        caption.textContent = 'WhatsApp';
+      }
+    });
+  } else delete buy.dataset.selection;
+  const offer = document.getElementById(id + '-file');
+  const file = fileFor(piece);
+  offer.hidden = !file;
+  offer.removeAttribute('href');
+  if (file) {
+    const { info, price } = fileOffer(file);
+    offer.querySelector('small').textContent = info;
+    offer.querySelector('b').textContent = price;
+    offer.href = file.url;
+  }
   if (id === 'detail') document.getElementById('detail-finish').textContent = quote.label;
 }
 

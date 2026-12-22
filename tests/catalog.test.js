@@ -190,7 +190,8 @@ test('Ingeniería ofrece un color o combinación, incluso para una pieza nueva s
     assert.equal($('#figure-order').attr('href'), quote.href);
     assert.doesNotMatch(new URL(quote.href).searchParams.get('text'), /diseño/i);
     if (!prices[piece.id]) {
-      assert.equal(quote.amount, 'A cotizar');
+      assert.ok(quote.unitPrice >= 9000 && quote.unitPrice <= 38000);
+      assert.match(quote.amount, /COP$/);
       assert.match(quote.size, / mm$/);
       assert.ok(new URL(quote.href).searchParams.get('text').includes(quote.size));
     }

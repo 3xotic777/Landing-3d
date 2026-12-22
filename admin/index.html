@@ -52,6 +52,7 @@
         <div class="admin-nav" aria-label="Vistas del panel">
           <button data-tab="pieces" aria-pressed="true">Piezas</button
           ><button data-tab="sections" aria-pressed="false">Secciones</button
+          ><button data-tab="orders" aria-pressed="false">Pedidos</button
           ><button data-tab="account" aria-pressed="false">Cuenta</button>
         </div>
         <p id="notice" class="message" role="status"></p>
@@ -68,6 +69,18 @@
             <button class="button dark" id="add-section">Nueva sección</button>
           </div>
           <div id="section-list" class="admin-list"></div>
+        </section>
+        <section id="orders" hidden>
+          <div class="admin-toolbar">
+            <h2>Pedidos</h2>
+            <button id="reload-orders" class="soft">Actualizar</button>
+          </div>
+          <p class="order-hint">Prepara las piezas físicas solo cuando el pago figure como aprobado. Las descargas se habilitan automáticamente.</p>
+          <div class="admin-list" id="order-list" aria-live="polite"></div>
+          <div class="order-pages">
+            <button class="soft" id="prev-orders" hidden>Anterior</button>
+            <button class="soft" id="next-orders" hidden>Siguiente</button>
+          </div>
         </section>
         <section id="account" hidden>
           <div class="admin-toolbar"><h2>Tu cuenta</h2></div>

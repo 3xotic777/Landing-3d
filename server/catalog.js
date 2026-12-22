@@ -12,7 +12,7 @@ export const publicCatalog = () => queryCatalog(db);
 export function matchPath(pathname) {
   if (pathname === '/sitemap.xml') return { map: true };
   const parts = /^\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(pathname);
-  if (!parts || ['api', 'admin', 'cotizar'].includes(parts[1])) return null;
+  if (!parts || ['api', 'admin', 'cotizar', 'pago'].includes(parts[1])) return null;
   return { section: parts[1], piece: parts[2] };
 }
 

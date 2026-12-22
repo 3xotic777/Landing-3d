@@ -1,4 +1,9 @@
 const paths = {
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M3 15v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5"/>',
+  check: '<path d="m5 12 4 4 10-10"/>',
+  bag: '<path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>',
+  truck: '<path d="M2 17V5h12v12H9m5-9h4l4 5v4h-2m-6 0h2M2 17h3"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
   right: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   left: '<path d="M20 12H4m7-7-7 7 7 7"/>',

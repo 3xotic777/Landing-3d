@@ -51,6 +51,16 @@ function applyInks(ctx, colors) {
 export async function studioPrint(path, colors) {
   const map = new Image();
   map.src = path.replace('/media/', '/filamentos/fotos/');
+  return tintedImage(map, colors);
+}
+
+export function orderThumbnail(slug, hex) {
+  const map = new Image();
+  map.src = '/filamentos/vistas/' + slug + '.webp';
+  return tintedImage(map, [hex]);
+}
+
+async function tintedImage(map, colors) {
   await map.decode();
   const canvas = document.createElement('canvas');
   canvas.width = map.naturalWidth;

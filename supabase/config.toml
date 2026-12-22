@@ -1,0 +1,6 @@
+project_id = "landing-3d"
+
+# Checkout is available to guests. The handler verifies the storefront key on purchase
+# requests and validates the provider's signed notification on the webhook route.
+[functions.mercado-pago]
+verify_jwt = false

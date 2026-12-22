@@ -2,6 +2,7 @@ import { whatsapp } from './catalog-data.js';
 import designs from './piece-designs.json' with { type: 'json' };
 import prices from './piece-prices.json' with { type: 'json' };
 import engineering from './engineering.json' with { type: 'json' };
+import technicalPrices from './engineering-prices.json' with { type: 'json' };
 
 // The server, viewer and order link must agree before and after a selection.
 export const colors = [
@@ -37,6 +38,8 @@ export function designFor(piece) {
 }
 
 const pesos = new Intl.NumberFormat('es-CO');
+export const formatCOP = value => '$' + pesos.format(value) + ' COP';
+export const shippingNote = 'Envío gratis en Bogotá. Al resto de Colombia, $10.000 por pedido.';
 
 export function quoteFor(piece, finish) {
   const key = pieceKey(piece);
@@ -45,10 +48,10 @@ export function quoteFor(piece, finish) {
   const design = isEngineering(piece) ? null : finish.design;
   // A custom mix needs a quote even while only its first color is selected.
   const variant = design?.painted ? 'painted' : design ? 'design' : 'single';
-  const rate = mix ? null : rates?.[variant];
-  const amount = rate ? '$' + pesos.format(rate) + ' COP' : 'A cotizar';
+  const rate = mix ? null : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
+  const amount = rate ? formatCOP(rate) : 'A cotizar';
   const size = rates?.size || engineeringSpec(piece)?.size || '';
-  const note = rate ? 'Precio sugerido por unidad, sin impuestos ni envío.'
+  const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';
 
@@ -60,8 +63,8 @@ export function quoteFor(piece, finish) {
   }
   if (mix && finish.slots.length > 1) message += ' De la base a la parte superior.';
   if (size) message += ' ' + size + '.';
-  if (rate) message += ' Vi un precio de ' + amount + ' por unidad, antes de impuestos y envío.';
+  if (rate) message += ' Vi un precio de ' + amount + ' por unidad con impuestos incluidos. ' + shippingNote;
   const link = new URL(whatsapp);
   link.searchParams.set('text', message);
-  return { amount, size, note, label, href: link.href };
+  return { amount, size, note, label, href: link.href, unitPrice: rate || null, variant: mix ? 'mix' : variant };
 }
