@@ -149,6 +149,13 @@
           <a id="see-all" class="gallery-link" href="#catalogo/todas">Ver todas las piezas<span data-icon="right"></span></a>
         </div>
         <div class="exhibit" id="exhibit" hidden>
+          <nav class="engineering-filters" id="engineering-filters" aria-label="Filtrar piezas de ingeniería" hidden>
+            <a href="/ingenieria/#todas" data-group="">Todas<span></span></a>
+            <a href="/ingenieria/#motores" data-group="Motores">Motores<span></span></a>
+            <a href="/ingenieria/#organizadores" data-group="Organizadores">Organizadores<span></span></a>
+            <a href="/ingenieria/#montaje" data-group="Montaje">Montaje<span></span></a>
+            <a href="/ingenieria/#electronica" data-group="Electrónica">Electrónica<span></span></a>
+          </nav>
           <div class="figure-studio">
             <div class="figure-stage">
               <div class="stage-readout"><span id="stage-category" role="status"></span><span id="stage-page"></span></div>
@@ -161,6 +168,7 @@
             <article class="figure-spec" aria-labelledby="feature-title">
               <h3 id="feature-title" aria-live="polite"></h3>
               <p id="feature-description"></p>
+              <a class="drawing-quote" href="/cotizar/" hidden>Enviar una foto o croquis con medidas ↗</a>
               <div id="filaments">
                 <div id="figure-price" class="piece-price" role="status" aria-atomic="true">
                   <strong class="price-amount"></strong>
@@ -170,7 +178,7 @@
                 <div class="finish-modes" role="group" aria-label="Acabado">
                   <button type="button" id="single-color">Un color</button>
                   <button type="button" id="mix-colors">Combinar</button>
-                  <button type="button" id="piece-design" hidden>Con diseño</button>
+                  <button type="button" id="piece-design" hidden></button>
                 </div>
                 <p class="color-help" id="color-help"></p>
                 <div id="swatches" role="group" aria-label="Filamentos disponibles"></div>

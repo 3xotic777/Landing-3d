@@ -1,6 +1,7 @@
 import { whatsapp } from './catalog-data.js';
 import designs from './piece-designs.json' with { type: 'json' };
 import prices from './piece-prices.json' with { type: 'json' };
+import engineering from './engineering.json' with { type: 'json' };
 
 // The server, viewer and order link must agree before and after a selection.
 export const colors = [
@@ -9,7 +10,19 @@ export const colors = [
   ['Amarillo', '#efbf48'], ['Verde', '#54815f'],
 ];
 export const white = () => ({ mix: false, slots: [0] });
-export const initialFinish = design => design?.defaultDesign ? { ...white(), design } : white();
+export const isEngineering = piece => piece?.sectionSlug === 'ingenieria';
+export function engineeringSpec(piece) {
+  if (!isEngineering(piece)) return;
+  const key = pieceKey(piece);
+  if (Object.hasOwn(engineering, key)) return engineering[key];
+}
+
+export function initialFinish(design, piece) {
+  if (!isEngineering(piece)) return design?.defaultDesign ? { ...white(), design } : white();
+  const color = engineeringSpec(piece)?.color;
+  const slot = colors.findIndex(([name]) => name === color);
+  return { mix: false, slots: [Math.max(0, slot)] };
+}
 export const designLabel = design => design?.painted ? 'Pintada a mano' : 'Con diseño';
 export const colorLabel = ({ slots }) => slots.map(i => colors[i][0]).join(' · ');
 
@@ -18,6 +31,7 @@ export function pieceKey(piece) {
 }
 
 export function designFor(piece) {
+  if (isEngineering(piece)) return null;
   const key = pieceKey(piece);
   return Object.hasOwn(designs, key) ? { ...designs[key], key } : null;
 }
@@ -27,12 +41,13 @@ const pesos = new Intl.NumberFormat('es-CO');
 export function quoteFor(piece, finish) {
   const key = pieceKey(piece);
   const rates = Object.hasOwn(prices, key) ? prices[key] : null;
-  const { design, mix } = finish;
+  const { mix } = finish;
+  const design = isEngineering(piece) ? null : finish.design;
   // A custom mix needs a quote even while only its first color is selected.
   const variant = design?.painted ? 'painted' : design ? 'design' : 'single';
   const rate = mix ? null : rates?.[variant];
   const amount = rate ? '$' + pesos.format(rate) + ' COP' : 'A cotizar';
-  const size = rates?.size || '';
+  const size = rates?.size || engineeringSpec(piece)?.size || '';
   const note = rate ? 'Precio sugerido por unidad, sin impuestos ni envío.'
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';

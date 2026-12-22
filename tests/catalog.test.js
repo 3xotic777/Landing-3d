@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { load } from 'cheerio/slim';
 import sharp from 'sharp';
 import { withPaths, piecePath, sectionPath } from '../src/catalog-paths.js';
-import { designFor, initialFinish, quoteFor, white } from '../src/finishes.js';
+import { colors, designFor, engineeringSpec, initialFinish, quoteFor, white } from '../src/finishes.js';
+import engineering from '../src/engineering.json' with { type: 'json' };
 import prices from '../src/piece-prices.json' with { type: 'json' };
 import { matchPath } from '../server/catalog.js';
 import { catalogPage, homeWithLinks, sitemap } from '../server/pages.js';
@@ -151,12 +152,65 @@ test('Videojuegos e Ingeniería tienen portadas y fichas enlazadas desde el HTML
     assert.equal(home('#collection-wall a').eq(i).attr('href'), sectionPath(s));
     assert.equal(page('link[rel=canonical]').attr('href'), url);
     assert.equal(page('.piece-tile').attr('href'), path);
-    assert.equal(page('.drawing-quote[href="/cotizar/"]').length, i);
-    assert.equal(page('#piece-design').text(), i ? 'Con diseño' : 'Pintada a mano');
-    assert.equal(page('#piece-design[hidden]').length, 0);
-    assert.equal(page('#figure-price .price-amount').text(), i ? '$34.000 COP' : '$142.000 COP');
+    assert.equal(page('.drawing-quote[href="/cotizar/"]:not([hidden])').length, i);
+    assert.equal(page('#piece-design').text(), i ? '' : 'Pintada a mano');
+    assert.equal(page('#piece-design[hidden]').length, i);
+    assert.equal(page('#figure-price .price-amount').text(), i ? '$26.000 COP' : '$142.000 COP');
     assert.ok(urls.includes(url));
     assert.ok(urls.includes('https://capaco3d.com' + sectionPath(s)));
+  }
+});
+
+test('Ingeniería ofrece un color o combinación, incluso para una pieza nueva sin ficha técnica', () => {
+  const sample = withPaths({
+    sections: [{ id: 'i', name: 'Ingeniería' }],
+    pieces: [...Object.keys(engineering), 'dragon-cristal'].map(key => ({
+      section_id: 'i', id: key, title: key, model: 'giro/' + key, images: ['/media/' + key + '.webp'],
+    })),
+  });
+  for (const piece of sample.pieces) {
+    const spec = engineeringSpec(piece);
+    const design = designFor(piece);
+    assert.equal(design, null);
+    const finish = initialFinish(design, piece);
+    assert.equal(colors[finish.slots[0]][0], spec?.color || 'Blanco');
+    const quote = quoteFor(piece, finish);
+    assert.equal(quote.size, prices[piece.id]?.size || spec?.size || '');
+    const previous = designFor({ ...piece, sectionSlug: 'otra' });
+    if (previous) {
+      assert.deepEqual(initialFinish(previous, piece), finish);
+      assert.deepEqual(quoteFor(piece, { ...finish, design: previous }), quote);
+    }
+    assert.equal(quoteFor(piece, { mix: true, slots: [1, 2] }).amount, 'A cotizar');
+    const $ = load(catalogPage(html, sample, sample.sections[0], piece));
+    assert.equal($('#piece-design:not([hidden]), #design-legend:not([hidden])').length, 0);
+    assert.equal($('#single-color[aria-pressed=true]').length, 1);
+    assert.equal($('#finish-name').text(), spec?.color || 'Blanco');
+    assert.equal($('#figure-price .price-size').text(), quote.size);
+    assert.equal($('#figure-order').attr('href'), quote.href);
+    assert.doesNotMatch(new URL(quote.href).searchParams.get('text'), /diseño/i);
+    if (!prices[piece.id]) {
+      assert.equal(quote.amount, 'A cotizar');
+      assert.match(quote.size, / mm$/);
+      assert.ok(new URL(quote.href).searchParams.get('text').includes(quote.size));
+    }
+  }
+});
+
+test('Cada referencia de Ingeniería incluye dos fotos, miniatura y dos atlas de 24 vistas', async () => {
+  const meta = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url))).metadata();
+  for (const [key, spec] of Object.entries(engineering)) {
+    assert.ok(['Motores', 'Organizadores', 'Montaje', 'Electrónica'].includes(spec.group));
+    for (const suffix of ['', '-detalle']) {
+      const photo = await meta('media/' + key + suffix);
+      assert.deepEqual([photo.width, photo.height], [1200, 920]);
+    }
+    for (const folder of ['filamentos', 'giros']) {
+      const sheet = await meta(folder + '/' + key);
+      assert.ok(sheet.hasAlpha && sheet.width % 6 === 0 && sheet.height % 4 === 0);
+      assert.equal((sheet.width / 6) * 9, (sheet.height / 4) * 10);
+    }
+    assert.ok((await meta('filamentos/vistas/' + key)).hasAlpha);
   }
 });
 

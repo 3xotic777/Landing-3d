@@ -79,7 +79,7 @@ export function mountFilaments(container, onChange) {
     designed.hidden = !available;
     designed.setAttribute('aria-pressed', String(Boolean(next.design)));
     palette.hidden = Boolean(next.design);
-    designed.textContent = designLabel(available);
+    designed.textContent = available ? designLabel(available) : '';
     legend.hidden = !next.design || Boolean(next.design.painted);
     legend.replaceChildren();
     if (!legend.hidden) {

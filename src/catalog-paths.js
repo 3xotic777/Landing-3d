@@ -17,10 +17,12 @@ export function withPaths({ sections, pieces }) {
   const bySection = new Map();
   for (const section of sections) {
     section.slug = uniqueSlug(section.name, section.id, used);
-    bySection.set(section.id, new Set());
+    bySection.set(section.id, { slug: section.slug, used: new Set() });
   }
   for (const piece of pieces) {
-    piece.slug = uniqueSlug(piece.title, piece.id, bySection.get(piece.section_id) ?? new Set());
+    const section = bySection.get(piece.section_id);
+    piece.sectionSlug = section?.slug;
+    piece.slug = uniqueSlug(piece.title, piece.id, section?.used ?? new Set());
   }
   return { sections, pieces };
 }

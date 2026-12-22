@@ -1,7 +1,7 @@
 import { catalog, el, icon, imageUrl } from './shared.js';
 import { sectionPath, piecePath } from './catalog-paths.js';
 import { hexColors, isStudioPhoto, mountFilaments, showQuote } from './filaments.js';
-import { designFor, initialFinish, pieceKey, white } from './finishes.js';
+import { designFor, engineeringSpec, initialFinish, isEngineering, pieceKey, white } from './finishes.js';
 import { filamentSheet, studioPrint } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
@@ -17,6 +17,17 @@ const normalize = (value) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 const pad = (n) => String(n).padStart(2, '0');
+
+function matches(piece, category, query) {
+  const name = normalize(piece.title + ' ' + category);
+  if (name.includes(query)) return true;
+  const group = engineeringSpec(piece)?.group;
+  if (!group) return false;
+  const extra = group === 'Motores' ? 'soportes para motores' : group;
+  const words = query.split(/[\s-]+/).filter(word => word && !['de', 'para', 'en'].includes(word));
+  const text = (name + normalize(' ' + extra)).replace(/[\s-]/g, '');
+  return words.length > 0 && words.every(word => text.includes(word));
+}
 
 function collectionPoster(section, pieces) {
   const card = el('a', 'collection-poster');
@@ -61,6 +72,9 @@ export function mountGallery(openDetail) {
   const search = $('piece-search');
   const wall = $('collection-wall');
   const exhibit = $('exhibit');
+  const filters = $('engineering-filters');
+  const groups = Array.from(filters.children);
+  const groupLink = hash => groups.find(link => link.hash === hash);
   const strip = $('piece-strip');
   const status = $('catalog-status');
   let sections, pieces;
@@ -173,8 +187,8 @@ export function mountGallery(openDetail) {
       : finish.design
         ? 'Simulación del acabado. El tono puede variar con el filamento.'
         : 'Vista aproximada del filamento y sus capas de color.';
-    if (categoryOf(piece)?.slug === 'ingenieria' && finish.design)
-      $('figure-note').textContent = 'Diseño multicolor bajo pedido. Confirma el material, las medidas y las tolerancias al cotizar.';
+    if (isEngineering(piece))
+      $('figure-note').textContent = 'Modelo de referencia. Confirma medidas, material y condiciones de uso antes de imprimir.';
     $('stage-category').textContent = 'Cargando la figura…';
     try {
       if (!(await display.open(stageView, piece.model, { colors: hexColors(finish), design: finish.design, pose }))) return;
@@ -219,7 +233,7 @@ export function mountGallery(openDetail) {
     stage.classList.toggle('has-painting', Boolean(design?.painted));
     stage.classList.toggle('has-monochrome', Boolean(design?.monochrome));
     photoIndex = 0;
-    finish = finishByPiece.get(piece.id) ?? initialFinish(design);
+    finish = finishByPiece.get(piece.id) ?? initialFinish(design, piece);
     paintControls(finish, design);
     showQuote('figure', piece, finish);
     const title = $('feature-title');
@@ -232,8 +246,7 @@ export function mountGallery(openDetail) {
       title.replaceChildren(link);
     }
     $('feature-description').textContent = piece.description;
-    const drawing = document.querySelector('.drawing-quote');
-    if (drawing) drawing.hidden = categoryOf(piece)?.slug !== 'ingenieria';
+    document.querySelector('.drawing-quote').hidden = !isEngineering(piece);
     $('stage-page').textContent = pad(index + 1) + ' / ' + pad(results.length);
     for (const [direction, offset] of [['prev', -1], ['next', 1]]) {
       const button = $('piece-' + direction);
@@ -313,6 +326,21 @@ export function mountGallery(openDetail) {
     if (!skipPhotoClick || !event.detail) stepPhoto(1);
     skipPhotoClick = false;
   };
+  function filterEngineering(list) {
+    const active = groupLink(location.hash);
+    for (const link of groups) {
+      const group = link.dataset.group;
+      const count = group ? list.filter(p => engineeringSpec(p)?.group === group).length : list.length;
+      link.hidden = !count;
+      link.querySelector('span').textContent = count;
+      link.removeAttribute('aria-current');
+    }
+    const selected = active && !active.hidden ? active : groups[0];
+    selected.setAttribute('aria-current', 'true');
+    const group = selected.dataset.group;
+    return group ? list.filter(p => engineeringSpec(p)?.group === group) : list;
+  }
+
   function render() {
     viewedPiece = null;
     const query = normalize(search.value.trim());
@@ -334,6 +362,7 @@ export function mountGallery(openDetail) {
     );
     $('gallery-context').hidden = !overview;
     exhibit.hidden = overview;
+    filters.hidden = section?.slug !== 'ingenieria' || Boolean(query || requestedKey);
     status.replaceChildren();
     if (overview) {
       display.close();
@@ -345,14 +374,11 @@ export function mountGallery(openDetail) {
       return;
     }
     results = query
-      ? pieces.filter((p) =>
-          normalize(p.title + ' ' + (categoryOf(p)?.name || '')).includes(
-            query,
-          ),
-        )
+      ? pieces.filter(p => matches(p, categoryOf(p)?.name || '', query))
       : section
         ? pieces.filter((p) => p.section_id === section.id)
         : pieces;
+    if (!filters.hidden) results = filterEngineering(results);
     $('index-title').textContent = query
       ? 'Coincidencias'
       : all
@@ -488,8 +514,10 @@ export function mountGallery(openDetail) {
   });
   window.addEventListener('hashchange', (event) => {
     if (!pieces) return;
-    if (page.sectionId && !hasLegacyRoute() &&
-        !new URL(event.oldURL).hash.startsWith('#catalogo/')) return;
+    const previous = new URL(event.oldURL).hash;
+    const groupChange = sectionsById.get(page.sectionId)?.slug === 'ingenieria' &&
+      !page.pieceId && (groupLink(location.hash) || (!location.hash && groupLink(previous)));
+    if (page.sectionId && !groupChange && !hasLegacyRoute() && !previous.startsWith('#catalogo/')) return;
     search.value = '';
     render();
     if (location.hash.startsWith('#catalogo')) focusHeading();
