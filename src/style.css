@@ -246,6 +246,9 @@ h2 > span {
   color: var(--ivory);
 }
 .hero {
+  /* The video and the text share the same boundary on either side of the page centre. */
+  --film-offset: clamp(22px, 4vw, 56px);
+  --film-gap: clamp(22px, 3vw, 52px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -255,11 +258,10 @@ h2 > span {
 .hero-stage,
 .hero-veil {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 calc(50% - var(--film-offset));
   z-index: -1;
 }
 .hero-stage {
-  left: 37%;
   display: flex;
   justify-content: center;
   background: #191919;
@@ -272,14 +274,7 @@ h2 > span {
 }
 .hero-veil {
   background:
-    linear-gradient(
-      90deg,
-      #151515 0%,
-      #151515 32%,
-      rgba(21, 21, 21, 0.94) 37%,
-      rgba(21, 21, 21, 0.55) 46%,
-      transparent 61%
-    ),
+    linear-gradient(90deg, var(--piano), transparent 24%),
     linear-gradient(0deg, rgba(15, 15, 15, 0.55), transparent 16%);
 }
 .hero-inner {
@@ -290,7 +285,9 @@ h2 > span {
   padding-block: 54px;
 }
 .hero-copy {
-  max-width: 51%;
+  width: calc(50% - var(--film-offset) - var(--film-gap));
+  min-width: 0;
+  container-type: inline-size;
 }
 .eyebrow {
   display: flex;
@@ -315,8 +312,9 @@ h2 > span {
   color: var(--turq);
 }
 .hero h1 {
-  font-size: clamp(78px, 7.9vw, 122px);
-  line-height: 0.87;
+  font-size: clamp(42px, 6.8vw, 99px);
+  font-size: min(99px, 20cqi);
+  line-height: 0.92;
   margin: 21px 0 20px;
   letter-spacing: -0.022em;
 }
@@ -715,11 +713,7 @@ dialog::backdrop {
 }
 @media (min-width: 1600px) {
   .hero-stage {
-    left: calc(50% - 200px);
     right: calc((100% - 1600px) / 2 - 85px);
-  }
-  .hero {
-    background: #191919;
   }
 }
 @media (min-width: 1770px) {
@@ -737,17 +731,8 @@ dialog::backdrop {
   .wrap {
     padding-inline: 4.5vw;
   }
-  .hero-stage {
-    left: 35%;
-  }
   .hero-inner {
     min-height: 420px;
-  }
-  .hero-copy {
-    max-width: 53%;
-  }
-  .hero h1 {
-    font-size: 82px;
   }
   .intro {
     max-width: 340px;
@@ -790,15 +775,15 @@ dialog::backdrop {
     min-height: 560px;
     align-items: flex-start;
     padding-top: 34px;
-    padding-bottom: var(--film-height);
+    padding-bottom: calc(var(--film-height) + 14px);
   }
   .hero-copy {
-    max-width: 100%;
+    width: 100%;
     position: relative;
     z-index: 1;
   }
   .hero h1 {
-    font-size: clamp(68px, 14.5vw, 87px);
+    font-size: clamp(43px, 13.4vw, 78px);
     line-height: 0.88;
     margin: 15px 0 12px;
   }
@@ -809,17 +794,18 @@ dialog::backdrop {
   }
   .hero-stage {
     inset: auto 0 0;
-    height: calc(var(--film-height) + 24px);
+    height: var(--film-height);
   }
   .hero-stage video {
     object-position: 74% 50%;
   }
   .hero-veil {
+    left: 0;
     background:
       linear-gradient(
         to top,
-        transparent calc(var(--film-height) - 46px),
-        #151515 calc(var(--film-height) + 24px)
+        transparent calc(var(--film-height) - 50px),
+        #151515 var(--film-height)
       ),
       linear-gradient(0deg, #151515aa, transparent 10%);
   }
@@ -896,9 +882,6 @@ dialog::backdrop {
     --symbol-size: 34px;
     --name-width: 102px;
     gap: 6px;
-  }
-  .hero h1 {
-    font-size: 64px;
   }
   .wrap {
     padding-inline: 15px;

@@ -30,6 +30,19 @@ const html = homeWithLinks(readFileSync(new URL('../index.html', import.meta.url
 const render = (s, p) => load(catalogPage(html, data, s, p));
 const graph = $ => JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
 
+test('Los títulos se dirigen a Colombia y la tarifa de envío sí distingue a Bogotá', () => {
+  const front = load(html);
+  const custom = load(readFileSync(new URL('../cotizar/index.html', import.meta.url), 'utf8'));
+  for (const $ of [front, custom, render(engineering)]) {
+    assert.match($('title').text(), /Colombia/);
+    assert.equal($('meta[property="og:title"]').attr('content'), $('title').text());
+    assert.doesNotMatch($('h1,h2,title').text(), /Bogot[aá]/i);
+    assert.doesNotMatch($('meta[name="twitter:title"]').attr('content') || '', /Bogot[aá]/i);
+  }
+  assert.match(front('h1').text(), /Impresión 3D personalizada en Colombia/);
+  assert.match(front('.hero .intro').text(), /gratis en Bogotá\s+y \$10\.000 al resto de Colombia/);
+});
+
 test('La ficha, la colección y el mapa enlazan la misma imagen con diseño y la tarifa física', () => {
   const $ = render(home, maceta);
   const [product, store, crumbs] = graph($);

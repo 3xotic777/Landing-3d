@@ -23,8 +23,8 @@ function pieceCopy(piece, quote) {
   if (!record || record.name !== piece.title) {
     const text = piece.description?.split(/(?<=[.!?])\s+/)[0];
     return { title: piece.title + ' en 3D', description: [text, quote.unitPrice
-      ? 'Pide tu pieza impresa en Bogotá con envíos a Colombia.'
-      : 'Cotiza tu impresión 3D en Bogotá.'].filter(Boolean).join(' ') };
+      ? 'Pide tu pieza impresa con envíos a toda Colombia.'
+      : 'Cotiza tu impresión 3D en Colombia.'].filter(Boolean).join(' ') };
   }
   const { title, summary } = record;
   if (!quote.unitPrice || (file && piece.sectionSlug === 'blanco-y-negro')) return { title, description: summary };

@@ -16,7 +16,7 @@ const sections = {
     card: 'Escudos de fútbol',
     heading: 'Escudos de fútbol impresos en 3D',
     intro: 'Elige el escudo de tu equipo para el escritorio o para regalar a otro hincha. Gira el modelo para ver el relieve de la placa y el nombre sobre la base.',
-    description: 'Compra escudos de fútbol en 3D con base para escritorio. Encuentra a Millonarios, Nacional, Santa Fe, Once Caldas y más equipos. Enviamos desde Bogotá.',
+    description: 'Compra escudos de fútbol en 3D con base para escritorio. Encuentra a Millonarios, Nacional, Santa Fe, Once Caldas y más equipos. Envíos a toda Colombia.',
   },
   joyas: {
     card: 'Joyeros en 3D',
@@ -28,7 +28,7 @@ const sections = {
     card: 'Personajes 3D',
     heading: 'Figuras 3D de anime, videojuegos y fantasía',
     intro: 'Encuentra a Frieren junto al cofre, a Goku en Namek y a Paimon sobre una base de estrellas. Puedes pedir tu figura con el diseño de la imagen o en un solo color para pintarla.',
-    description: 'Figuras de colección impresas en 3D en Bogotá. Descubre a Goku, Frieren, Kuromi y más personajes. Pide tu figura o descarga el modelo para imprimir.',
+    description: 'Figuras de colección impresas en 3D. Descubre a Goku, Frieren, Kuromi y más personajes. Pide tu figura en Colombia o descarga el modelo para imprimir.',
   },
   navidad: {
     card: 'Navidad en 3D',
@@ -51,9 +51,9 @@ const sections = {
   ingenieria: {
     card: 'Ingeniería 3D',
     heading: 'Piezas y soportes mecánicos impresos en 3D',
-    title: 'Impresión 3D para ingeniería en Bogotá',
+    title: 'Impresión 3D para ingeniería en Colombia',
     intro: 'Busca soportes para motores NEMA, organizadores de herramientas y piezas para prototipos. Compara las medidas, los diámetros y los puntos de fijación con los de tu montaje.',
-    description: 'Impresión 3D de piezas técnicas en Bogotá. Compara soportes para motores NEMA 17 y 23, cajas y organizadores de taller o cotiza con un croquis.',
+    description: 'Impresión 3D de piezas técnicas en Colombia. Compara soportes para motores NEMA 17 y 23, cajas y organizadores de taller o cotiza con un croquis.',
   },
   'blanco-y-negro': {
     card: 'Figuras 3D en blanco y negro',
@@ -67,7 +67,7 @@ const sections = {
 export function collectionCopy(section, count) {
   const copy = Object.hasOwn(sections, section.slug) ? sections[section.slug] : null;
   const heading = copy?.heading || section.name + ' en 3D';
-  const intro = copy?.intro || 'Explora las piezas de la colección y elige el acabado. Imprimimos en Bogotá y enviamos a toda Colombia.';
+  const intro = copy?.intro || 'Explora las piezas de la colección y elige el acabado. Enviamos a toda Colombia.';
   const result = { heading, card: copy?.card || section.name, title: copy?.title || heading, intro, description: copy?.description || intro };
   if (section.slug === 'blanco-y-negro' && count > 1) {
     result.intro = 'Explora ' + count + ' diseños en blanco y negro. ' + intro;
