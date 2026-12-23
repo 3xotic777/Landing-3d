@@ -9,6 +9,7 @@ const openingFrames = new Map([
   ['giro/maceta-plantosaurio', 8],
   ['giro/maceta-lectora', 19],
   ['giro/maceta-nina-floral', 23],
+  ['giro/cuenco-gato', 23],
   ['giro/arbol-joyero-gato', 21],
   ['giro/gato-cola-alta', 3],
   ['giro/arbol-joyero', 21],
@@ -109,6 +110,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   label.append(slider);
   host.classList.add('turntable');
   host.classList.toggle('monochrome', Boolean(design?.monochrome));
+  host.classList.toggle('wide-turn', Boolean(design?.wide));
   host.replaceChildren(canvas, label);
   const firstFrame = openingFrame(model);
   let frame = pose?.frame ?? 0;
@@ -118,7 +120,10 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'inspect-finish';
-    button.innerHTML = icon('search') + '<span>Acercar</span>';
+    const expand = design.detailLabel || 'Acercar';
+    const collapse = design.detailLabel ? 'Volver' : 'Alejar';
+    button.innerHTML = icon('search') + '<span></span>';
+    button.lastElementChild.textContent = expand;
     button.setAttribute('aria-expanded', 'false');
     if (design.detailView) button.title = design.detailView;
     button.onclick = async () => {
@@ -143,7 +148,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
       closeup = !closeup;
       host.classList.toggle(detail ? 'detail-view' : 'close-up', closeup);
       if (detail) canvas.setAttribute('aria-label', closeup ? design.detailView : 'Vista giratoria de la pieza');
-      button.lastElementChild.textContent = closeup ? 'Alejar' : 'Acercar';
+      button.lastElementChild.textContent = closeup ? collapse : expand;
       button.setAttribute('aria-expanded', String(closeup));
       draw(frame);
     };

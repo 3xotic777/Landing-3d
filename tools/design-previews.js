@@ -28,9 +28,14 @@ async function renderTurntable(key) {
 const previews = {};
 for (const [key, design] of Object.entries(designs)) {
   if (design.defaultDesign) continue;
-  const frame = design.photo ? await renderPhoto(key, design) : await renderTurntable(key);
   const path = '/media/' + key + '-diseno.webp';
-  await frame.webp({ quality: 94, alphaQuality: 100 }).toFile('public' + path);
+  if (design.photo === 'studio') {
+    // The studio simulation is the original asset. Never repaint or re-encode it.
+    await sharp('public' + path).metadata();
+  } else {
+    const frame = design.photo ? await renderPhoto(key, design) : await renderTurntable(key);
+    await frame.webp({ quality: 94, alphaQuality: 100 }).toFile('public' + path);
+  }
   const source = key === 'joyero-sardinas' ? 'sardinas' : key;
   previews['/media/' + source + '.webp'] = path;
 }

@@ -121,7 +121,7 @@ export function mountGallery(openDetail) {
       picture.src = imageUrl(path);
       return;
     }
-    const source = finish.design && photoIndex === 0 ? coverImage(piece) : imageUrl(path);
+    const source = finish.design && !finish.design.photo && photoIndex === 0 ? coverImage(piece) : imageUrl(path);
     picture.src = source;
     picture.alt = imageAlt(piece, source);
     stagePhoto.setAttribute('aria-label', 'Siguiente fotografía de ' + piece.title);
@@ -138,6 +138,7 @@ export function mountGallery(openDetail) {
   async function showViewer(piece, pose) {
     ++photoRequest;
     display.close();
+    stagePhoto.style.removeProperty('--studio-image');
     stagePhoto.classList.remove('sculpture');
     $('retry-figure').hidden = true;
     if (!piece.model) {
@@ -147,18 +148,22 @@ export function mountGallery(openDetail) {
         stagePhoto.disabled = true;
         const requested = finish.design;
         picture.src = coverImage(piece);
+        stagePhoto.setAttribute('aria-label', imageAlt(piece));
         try {
           const preview = await photoDesign(requested);
           if (finish.design !== requested || results[selection] !== piece) return;
           picture.src = preview;
+          if (requested.photo === 'studio') stagePhoto.style.setProperty('--studio-image', 'url("' + preview + '")');
         } catch {
           if (finish.design === requested && results[selection] === piece) showPhoto(piece);
           return;
         }
         picture.alt = imageAlt(piece) + ', acabado ' + finish.design.name;
-        $('stage-category').textContent = 'Vista del diseño';
+        $('stage-category').textContent = requested.photo === 'studio' ? 'Simulación' : 'Vista del diseño';
         $('figure-hint').textContent = '';
-        $('figure-note').textContent = 'Simulación sobre la foto de la pieza. Consulta las fotos originales en la ficha.';
+        $('figure-note').textContent = requested.photo === 'studio'
+          ? 'Vista simulada del acabado. Puedes comparar con las imágenes originales en la ficha.'
+          : 'Simulación sobre la foto de la pieza. Consulta las fotos originales en la ficha.';
       } else showPhoto(piece);
       return;
     }
@@ -219,6 +224,9 @@ export function mountGallery(openDetail) {
     const stage = stageView.closest('.figure-stage');
     stage.classList.toggle('has-painting', Boolean(design?.painted));
     stage.classList.toggle('has-monochrome', Boolean(design?.monochrome));
+    stage.classList.toggle('wide-piece', Boolean(design?.wide));
+    stage.classList.toggle('studio-photo', design?.photo === 'studio');
+    stage.classList.toggle('has-interior', Boolean(design?.detailLabel));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? initialFinish(design, piece);
     paintControls(finish, design);
@@ -241,7 +249,8 @@ export function mountGallery(openDetail) {
       button.disabled = results.length < 2;
       button.title = neighbor.title;
       const preview = button.querySelector('img');
-      preview.hidden = results.length < 3 || (!piece.model && !design);
+      preview.hidden = results.length < 3 || (!piece.model && !design)
+        || Boolean(design?.wide || design?.detailLabel || design?.photo === 'studio');
       if (!preview.hidden) preview.src = coverImage(neighbor);
     }
     Array.from(strip.children).forEach((tile, i) => {

@@ -53,27 +53,27 @@
     "inks": [
       [
         "Marfil",
-        "#FFF5DD",
-        "Tronco y pedestal"
+        "#EFE5D0",
+        "Árbol y platos"
       ],
       [
-        "Salvia",
-        "#6FBE83",
-        "Macetas de la izquierda"
+        "Eucalipto",
+        "#789584",
+        "Arriba a la izquierda y centro a la derecha"
       ],
       [
         "Terracota",
-        "#E96F3F",
-        "Macetas de la derecha"
+        "#B86F50",
+        "Arriba a la derecha y abajo a la izquierda"
       ],
       [
-        "Miel",
-        "#EFA332",
-        "Platos"
+        "Arena",
+        "#C9AE8D",
+        "Centro a la izquierda y abajo a la derecha"
       ]
     ],
     "name": "Árbol del patio",
-    "photo": true
+    "photo": "studio"
   },
   "arquera-elfa": {
     "inks": [
@@ -257,52 +257,55 @@
     "inks": [
       [
         "Terracota",
-        "#DE6741",
+        "#B4614B",
         "Exterior"
       ],
       [
         "Marfil",
-        "#FFF4D8",
+        "#F1E4CA",
         "Interior"
       ],
       [
-        "Ocre",
-        "#FFAD16",
-        "Borde"
+        "Ocre miel",
+        "#D8AB6C",
+        "Borde y contornos"
       ],
       [
-        "Salvia",
-        "#43BA92",
-        "Pliegues"
+        "Arcilla roja",
+        "#773E37",
+        "Pétalos y base"
       ]
     ],
     "name": "Pétalos de arcilla",
-    "paintedMesh": true
+    "pattern": "petals",
+    "wide": true
   },
   "cuenco-gato": {
     "inks": [
       [
         "Canela",
-        "#E99445",
-        "Pelaje"
+        "#C97E4F",
+        "Pelaje y huella"
       ],
       [
         "Crema",
-        "#FFF0D2",
-        "Hocico y huella interior"
+        "#F3E2C8",
+        "Hocico, pata e interior"
       ],
       [
         "Chocolate",
-        "#533024",
-        "Rayas y ojos"
+        "#5B382C",
+        "Rayas, ojos y bigotes"
       ],
       [
         "Rosa té",
-        "#FF8394",
+        "#D5867D",
         "Nariz y orejas"
       ]
     ],
-    "name": "Gato atigrado"
+    "name": "Gato atigrado",
+    "detailView": "Interior del cuenco con huella de gato",
+    "detailLabel": "Ver interior"
   },
   "dragon-antiguo": {
     "inks": [
@@ -1320,27 +1323,27 @@
     "inks": [
       [
         "Porcelana",
-        "#FFF3DF",
-        "Bordes de la espiral"
+        "#F1E7D4",
+        "Borde y parte superior"
       ],
       [
-        "Jade",
-        "#33B59F",
-        "Primer pliegue"
+        "Verde salvia",
+        "#86A89A",
+        "Franja en espiral"
       ],
       [
-        "Azul laguna",
-        "#126B83",
-        "Segundo pliegue"
+        "Turquesa oscuro",
+        "#175651",
+        "Cuerpo inferior y base"
       ],
       [
         "Ocre",
-        "#ED9D34",
-        "Pie"
+        "#C89B58",
+        "Línea sobre la base"
       ]
     ],
     "name": "Arcilla y turquesa",
-    "photo": true
+    "photo": "studio"
   },
   "marea": {
     "inks": [
@@ -1532,27 +1535,28 @@
   "repisa-organizadora": {
     "inks": [
       [
-        "Azul tormenta",
-        "#2A577D",
-        "Panel"
+        "Azul petróleo",
+        "#1D4051",
+        "Cielo, pinos y repisa"
       ],
       [
-        "Verde pino",
-        "#379874",
-        "Cordillera"
+        "Verde abeto",
+        "#60978A",
+        "Montañas y lago"
       ],
       [
         "Ocre solar",
-        "#F2AE37",
-        "Sol y borde"
+        "#E5A952",
+        "Sol, reflejos y borde"
       ],
       [
         "Arena",
-        "#EDD6A8",
-        "Repisa"
+        "#EEE1C9",
+        "Cumbres y bandeja"
       ]
     ],
-    "name": "Horizonte de montaña"
+    "name": "Horizonte de montaña",
+    "wide": true
   },
   "vecna": {
     "inks": [

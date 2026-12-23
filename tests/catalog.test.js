@@ -291,6 +291,62 @@ test('Los diseños bicolor tienen 24 ángulos en cada acabado y cuatro fotos de 
   }
 });
 
+test('Las cinco piezas de Hogar comparten portada, paleta y precio entre ficha y colección', async () => {
+  const sample = withPaths({
+    sections: [{ id: 'h', name: 'Hogar, decoración y plantas' }],
+    pieces: ['manos-portada', 'cuenco', 'arbol-portada', 'cuenco-gato', 'repisa-organizadora'].map(key => ({
+      id: key, title: key, section_id: 'h', images: ['/media/' + key + '.webp'],
+      model: key.endsWith('-portada') ? null : key === 'cuenco' ? key : 'giro/' + key,
+    })),
+  });
+  const [section] = sample.sections;
+  const list = load(catalogPage(html, sample, section));
+  for (const [i, piece] of sample.pieces.entries()) {
+    const page = load(catalogPage(html, sample, section, piece));
+    const design = designFor(piece);
+    const path = '/media/' + piece.id + '-diseno.webp';
+    const cover = await sharp(readFileSync(new URL('../public' + path, import.meta.url))).metadata();
+    const tile = list('#piece-strip .piece-tile').eq(i);
+    assert.equal(page('#stage-image').attr('src'), path);
+    assert.equal(tile.find('img').attr('src'), path);
+    assert.equal(tile.find('small').text(), page('#figure-price .price-amount').text());
+    assert.equal(page('#finish-name').text(), design.name);
+    assert.equal(new Set(design.inks.map(([, hex]) => hex)).size, 4);
+    const message = new URL(page('#figure-order').attr('href')).searchParams.get('text');
+    for (const [ink, , zone] of design.inks) assert.ok(message.includes(ink + ' (' + zone + ')'));
+    if (!piece.model) {
+      assert.equal(design.photo, 'studio');
+      assert.match(page('#stage-image').attr('alt'), /simulación/i);
+      assert.ok(cover.width === cover.height && cover.width >= 1000);
+    }
+  }
+});
+
+test('La repisa y los dos cuencos abren en el ángulo de portada y el gato tiene un segundo giro', async () => {
+  const image = file => sharp(readFileSync(new URL('../public/' + file + '.webp', import.meta.url)));
+  // Compare at the exact size of one frame, without differing WebP resize paths.
+  const preview = photo => photo.flatten({ background: '#eae4d8' }).raw().toBuffer();
+  for (const key of ['repisa-organizadora', 'cuenco-gato', 'cuenco']) {
+    const model = key === 'cuenco' ? key : 'giro/' + key;
+    const grid = image('disenos/' + key);
+    const cover = image('media/' + key + '-diseno');
+    const { width, height } = await cover.metadata();
+    const sheet = await grid.metadata();
+    assert.ok(sheet.hasAlpha && width >= 800);
+    assert.deepEqual([sheet.width, sheet.height], [width * 6, height * 4]);
+    const frame = openingFrame(model);
+    const first = await preview(grid.extract({ left: (frame % 6) * width, top: Math.floor(frame / 6) * height, width, height }));
+    const thumbnail = await preview(cover);
+    const error = first.reduce((sum, channel, i) => sum + Math.abs(channel - thumbnail[i]), 0);
+    assert.ok(error / first.length < 1, 'La portada coincide con la primera vista de ' + key);
+    if (key === 'cuenco-gato') {
+      assert.equal(designFor({ model }).detailLabel, 'Ver interior');
+      const detail = await image('disenos/detalle/' + key).metadata();
+      assert.deepEqual([detail.width, detail.height, detail.hasAlpha], [sheet.width, sheet.height, true]);
+    }
+  }
+});
+
 test('La portada y el giro de la Niña de las flores conservan los colores de cada relieve', async () => {
   const key = 'maceta-nina-floral';
   const model = 'giro/' + key;

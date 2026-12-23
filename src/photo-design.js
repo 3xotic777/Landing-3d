@@ -10,6 +10,12 @@ async function loadImage(url) {
 // The region image is registered to this exact workshop photograph. Index zero
 // preserves the surroundings; the four other values identify filament areas.
 async function renderPhoto(design) {
+  // A finished studio simulation already includes the complete four-color design.
+  if (design.photo === 'studio') {
+    const url = '/media/' + design.key + '-diseno.webp';
+    await loadImage(url);
+    return url;
+  }
   const [photo, regions] = await Promise.all([
     loadImage('/media/' + design.key + '.webp'),
     loadImage('/disenos/' + design.key + '-regions.png'),

@@ -61,6 +61,7 @@ let current, currentFinish, currentCategory;
 function describeDetail(photo) {
   let label = currentCategory;
   if (photo && designFor(current)?.painted) label += ' · Foto de referencia';
+  if (!photo && currentFinish.design?.photo === 'studio') label += ' · Simulación del diseño';
   $('detail-category').textContent = label;
 }
 const display = createModelDisplay();
@@ -173,7 +174,8 @@ function detail(piece, category, finish) {
         return;
       }
       if (current !== piece || !dialog.open || btn.getAttribute('aria-pressed') !== 'true') return;
-      image.alt = piece.title + ', ' + finish.design.name;
+      describeDetail(false);
+      image.alt = imageAlt(piece) + ', ' + finish.design.name;
       $('detail-picture').replaceChildren(image);
       btn.textContent = 'Volver a la foto';
       $('detail-thumbs').querySelectorAll('button').forEach((item) => item.setAttribute('aria-pressed', 'false'));

@@ -68,6 +68,43 @@
   font-size: 12px;
 }
 #stage-view .turntable input { min-width: 0; accent-color: #087c72; }
+/* Leave the silhouettes clear of the carousel controls, even on narrow screens. */
+#stage-view:has(.pleated-bowl) { padding-top: 36px; background: transparent; }
+.wide-piece .turntable, .turntable.wide-turn { container-type: size; }
+/* Only trim empty canvas. Every angle, including the ends of the shelf, fits
+   inside the middle 73% of the frame width in both color and design mode. */
+.wide-piece .turntable canvas, .turntable.wide-turn canvas {
+  place-self: center;
+  width: min(100cqw, (100cqh - 40px) / .73);
+  height: auto;
+  aspect-ratio: 100 / 73;
+  object-fit: cover;
+}
+.pleated-bowl canvas, .wide-piece .turntable canvas, .has-interior .turntable canvas {
+  filter: drop-shadow(0 10px 8px #4829161c);
+}
+.figure-stage.wide-piece .figure-arrow {
+  top: auto;
+  bottom: 6px;
+  transform: none;
+}
+.figure-stage.studio-photo:has(.study-photo:disabled) {
+  background: linear-gradient(125deg, #e1cbb2, #cfb39a);
+}
+.studio-photo .stage-readout span { font-size: 11px; }
+/* Extend only the plain backdrop into the margins. The square product image
+   stays intact and proportional regardless of the height of the description. */
+.studio-photo .study-photo:disabled { container-type: size; }
+.studio-photo .study-photo:disabled::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-image: var(--studio-image, none) 5 /
+    calc(9px + max(0px, 50cqh - 50cqw)) calc(9px + max(0px, 50cqw - 50cqh)) stretch;
+  filter: blur(3px);
+  pointer-events: none;
+}
+.studio-photo .study-photo:disabled img { position: relative; }
 /* Keep white reliefs visible against the studio wall, black bases against the floor. */
 .figure-stage:has(.turntable.monochrome), #detail-picture .turntable.monochrome {
   background: radial-gradient(ellipse at 52% 82%, #d3d0c9, #acafb1 66%, #92979d);
@@ -183,8 +220,8 @@
 .inspect-finish:hover { background: white; }
 .turntable.close-up canvas { object-fit: cover; object-position: center top; }
 .figure-stage:has(.close-up, .detail-view) .nearby-figure { visibility: hidden; }
-.turntable.detail-view { container-type: size; }
-.turntable.detail-view canvas {
+.turntable.monochrome.detail-view { container-type: size; }
+.turntable.monochrome.detail-view canvas {
   place-self: center;
   width: min(100cqw, (100cqh - 40px) * 10 / 9);
   height: auto;
@@ -193,7 +230,9 @@
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px #ffffff40;
 }
+#detail-picture .turntable { position: relative; }
 #detail-picture .inspect-finish { bottom: 48px; right: 10px; }
+#stage-view .turntable:has(.inspect-finish) label { max-width: calc(100% - 136px); }
 @media (max-width: 940px) {
   #stage-view .turntable:has(.inspect-finish) label {
     justify-self: start;
@@ -290,6 +329,12 @@
   .figure-studio { grid-template-columns: minmax(0,1fr); }
   .figure-stage { min-height: clamp(260px, 70vw, 420px); }
   .figure-stage.has-painting, .figure-stage.has-monochrome { min-height: clamp(324px, 95vw, 480px); }
+  .figure-stage.has-interior { min-height: clamp(320px, 100vw, 480px); }
+  .figure-stage.wide-piece { min-height: clamp(272px, 86vw, 570px); }
+  .figure-stage.wide-piece:has(.pleated-bowl) { min-height: clamp(292px, 96vw, 630px); }
+  .figure-stage.studio-photo { aspect-ratio: 1; min-height: 0; width: 100%; }
+  .figure-stage.has-interior .figure-arrow { top: 57px; transform: none; }
+  .figure-stage.wide-piece .figure-arrow { bottom: 8px; }
   .figure-spec { padding: 21px; }
   .figure-spec h3 { font-size: clamp(36px, 8vw, 51px); }
   #feature-description, .figure-note { margin-top: 7px; }
@@ -299,6 +344,10 @@
   #piece-next { right: 7px; }
   .stage-readout { inset: 10px 9px auto; }
   .figure-index { margin-top: 18px; }
+}
+@media (max-width: 440px) {
+  .figure-stage.studio-photo:has(.study-photo:disabled) { aspect-ratio: 1 / 1.23; }
+  .studio-photo .stage-readout { inset: 7px 9px auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #stage-view:not(.loading-model) canvas { animation: show-figure .24s ease-out; }

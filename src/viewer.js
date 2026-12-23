@@ -3,18 +3,24 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadPiece, lights } from './models.js';
 import { isStoredModel } from './glb.js';
 import { loadPainting, applyPainting, samplePainting } from './design-material.js';
+import { pleatedBowlMaterial } from './pleated-bowl.js';
 
 export async function showModel(host, id, { still = false, colors, design, pose } = {}) {
   const scene = new THREE.Scene();
+  const bowl = id === 'cuenco';
+  const petals = bowl && design?.pattern === 'petals';
   const backdrop = colors ? '#dcd7ca' : '#c7c1b5';
-  scene.background = new THREE.Color(backdrop);
-  scene.fog = new THREE.FogExp2(backdrop, 0.057);
+  if (!petals) {
+    scene.background = new THREE.Color(backdrop);
+    scene.fog = new THREE.FogExp2(backdrop, 0.057);
+  }
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
+    alpha: petals,
     preserveDrawingBuffer: still,
   });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65));
-  renderer.shadowMap.enabled = true;
+  renderer.setPixelRatio(Math.min(petals ? Math.max(1.5, devicePixelRatio) : devicePixelRatio, 1.65));
+  renderer.shadowMap.enabled = !petals;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.03;
@@ -37,7 +43,7 @@ export async function showModel(host, id, { still = false, colors, design, pose 
     throw err;
   }
   scene.add(obj);
-  lights(scene);
+  if (!petals) lights(scene);
   if (painting) {
     // View the filament swatches under neutral light, with soft fill in the recesses.
     for (const light of scene.children.filter((child) => child.isLight)) {
@@ -56,20 +62,25 @@ export async function showModel(host, id, { still = false, colors, design, pose 
       scene.add(rim);
     }
   }
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(100, 100),
-    new THREE.MeshStandardMaterial({ color: colors ? '#d4cfc3' : '#b6b0a4', roughness: 1 }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.015;
-  ground.receiveShadow = true;
-  scene.add(ground);
+  if (!petals) {
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(100, 100),
+      new THREE.MeshStandardMaterial({ color: colors ? '#d4cfc3' : '#b6b0a4', roughness: 1 }),
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.015;
+    ground.receiveShadow = true;
+    scene.add(ground);
+  }
   const box = new THREE.Box3().setFromObject(obj, true),
     size = box.getSize(new THREE.Vector3());
   // Each band follows a real horizontal print layer and stays put as the camera moves.
   const inks = { value: Array.from({ length: 4 }, () => new THREE.Color()) };
   const count = { value: 1 };
-  if (colors) {
+  if (petals) {
+    obj.material.dispose();
+    obj.material = pleatedBowlMaterial(design.inks);
+  } else if (colors) {
     const filament = new THREE.MeshStandardMaterial({ roughness: 0.68, side: THREE.DoubleSide });
     if (painting) {
       filament.map = painting.texture;
@@ -116,7 +127,7 @@ export async function showModel(host, id, { still = false, colors, design, pose 
     distance = Math.max(size.y, size.x * 0.89, size.z * 0.81) * 2.45;
   camera.position.set(
     distance * 0.28,
-    target.y + distance * 0.2,
+    target.y + distance * (bowl ? 0.275 : 0.2),
     distance * 0.92,
   );
   camera.lookAt(target);
@@ -128,8 +139,20 @@ export async function showModel(host, id, { still = false, colors, design, pose 
   controls.maxDistance = distance * 2;
   controls.maxPolarAngle = Math.PI * 0.488;
   controls.update();
+  host.classList.toggle('pleated-bowl', petals);
   host.replaceChildren(renderer.domElement);
-  const draw = () => renderer.render(scene, camera);
+  const draw = () => {
+    if (bowl) {
+      // Leave space for the full rim as the orbital camera approaches the top.
+      const overhead = Math.cos(controls.getPolarAngle());
+      const zoom = Math.min(camera.aspect, 1.17 - 0.18 * overhead ** 4);
+      if (camera.zoom !== zoom) {
+        camera.zoom = zoom;
+        camera.updateProjectionMatrix();
+      }
+    }
+    renderer.render(scene, camera);
+  };
   function setColors(next) {
     next.forEach((hex, i) => inks.value[i].set(hex));
     count.value = next.length;

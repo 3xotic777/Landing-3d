@@ -40,8 +40,10 @@ export function radiusAt(t, a, kind = 'marea') {
   );
 }
 export function vessel(kind = 'marea', color = '#36c6af') {
-  const slices = 288,
-    stacks = 280,
+  // Sample each of the bowl's 30 pleats evenly. Keep the base at 6/280 of its height.
+  const slices = kind === 'cuenco' ? 600 : 288,
+    stacks = kind === 'cuenco' ? 140 : 280,
+    floor = kind === 'cuenco' ? 3 : 6,
     height = kind === 'cuenco' ? 0.95 : kind === 'pino' ? 2.55 : 2.5;
   const positions = [],
     indices = [];
@@ -51,8 +53,8 @@ export function vessel(kind = 'marea', color = '#36c6af') {
   for (let y = 0; y <= stacks; y++) rings.push([y / stacks, 1]);
   if (kind === 'pino') rings.push([1, 0.001]);
   else {
-    for (let y = stacks; y >= 6; y--) rings.push([y / stacks, 0.93]);
-    rings.push([6 / stacks, 0.001]);
+    for (let y = stacks; y >= floor; y--) rings.push([y / stacks, 0.93]);
+    rings.push([floor / stacks, 0.001]);
   }
   for (let k = 0; k < rings.length; k++) {
     const [t, m] = rings[k];
