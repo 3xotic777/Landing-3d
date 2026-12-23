@@ -5,6 +5,7 @@ import { load } from 'cheerio/slim';
 import sharp from 'sharp';
 import { withPaths, piecePath, sectionPath } from '../src/catalog-paths.js';
 import { colors, designFor, engineeringSpec, initialFinish, quoteFor, white } from '../src/finishes.js';
+import { openingFrame } from '../src/turntable.js';
 import engineering from '../src/engineering.json' with { type: 'json' };
 import prices from '../src/piece-prices.json' with { type: 'json' };
 import { matchPath } from '../server/catalog.js';
@@ -287,6 +288,40 @@ test('Los diseños bicolor tienen 24 ángulos en cada acabado y cuatro fotos de 
       assert.ok(mask.hasAlpha);
       assert.equal(view.width * mask.height, view.height * mask.width);
     }
+  }
+});
+
+test('La portada y el giro de la Niña de las flores conservan los colores de cada relieve', async () => {
+  const key = 'maceta-nina-floral';
+  const model = 'giro/' + key;
+  const { inks } = designFor({ model });
+  assert.deepEqual(inks[2], ['Rosa silvestre', '#EB6D99', 'Pétalos y labios']);
+  const image = file => sharp(readFileSync(new URL('../public/' + file + '.webp', import.meta.url)));
+  const sheet = image('disenos/' + key);
+  const cover = image('media/' + key + '-diseno');
+  const { width, height } = await cover.metadata();
+  const grid = await sheet.metadata();
+  assert.deepEqual([grid.width, grid.height], [width * 6, height * 4]);
+  const frame = openingFrame(model);
+  const front = sheet.extract({ left: (frame % 6) * width, top: Math.floor(frame / 6) * height, width, height });
+  for (const view of [front, cover]) {
+    // Sample well inside each surface. Ratios allow for shading and WebP compression.
+    const pixels = await view.resize(800, 736).ensureAlpha().raw().toBuffer();
+    const rgb = (x, y) => pixels.subarray(4 * (800 * y + x), 4 * (800 * y + x) + 3);
+    for (const [x, y] of [[441, 202], [401, 414], [401, 426]]) {
+      const [r, g, b] = rgb(x, y);
+      assert.ok(r > b && b > g + 20, 'Pétalo y ambos labios rosados');
+    }
+    for (const [x, y] of [[284, 266], [199, 355], [226, 405]]) {
+      const [r, g] = rgb(x, y);
+      assert.ok(g < r * 0.72, 'Flequillo y pelo junto a la oreja');
+    }
+    for (const [x, y] of [[215, 355], [431, 536]]) {
+      const [r, g, b] = rgb(x, y);
+      assert.ok(g > r * 0.76 && b > r * 0.55, 'Oreja y cuello en tono de piel');
+    }
+    const [r, g, b] = rgb(432, 586);
+    assert.ok(g > r * 0.66 && b < r * 0.34, 'Vestido junto al antebrazo');
   }
 });
 

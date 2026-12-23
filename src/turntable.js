@@ -8,6 +8,7 @@ const sheetPath = /^(?:giro|despiece)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const openingFrames = new Map([
   ['giro/maceta-plantosaurio', 8],
   ['giro/maceta-lectora', 19],
+  ['giro/maceta-nina-floral', 23],
   ['giro/arbol-joyero-gato', 21],
   ['giro/gato-cola-alta', 3],
   ['giro/arbol-joyero', 21],
