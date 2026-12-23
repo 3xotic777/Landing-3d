@@ -4,3 +4,7 @@ project_id = "landing-3d"
 # requests and validates the provider's signed notification on the webhook route.
 [functions.mercado-pago]
 verify_jwt = false
+
+# Only a short-lived, single-use ticket issued after payment authorizes the mail server.
+[functions.aviso-venta]
+verify_jwt = false

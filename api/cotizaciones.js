@@ -1,9 +1,8 @@
 import { createHash } from 'node:crypto';
-import nodemailer from 'nodemailer';
+import { sendWorkshopMail } from '../server/workshop-mail.js';
 import sharp from 'sharp';
 import { imageHint, imageLimit, imageTypes, phoneHint, validPhone } from '../src/quote-rules.js';
 
-const mailbox = 'capa3d@capaco3d.com';
 const recent = new Map();
 const senders = new Map();
 const retention = 10 * 60 * 1000;
@@ -43,14 +42,7 @@ async function attachmentFor(file) {
 }
 
 async function deliver(key, name, phone, attachment) {
-  const transport = nodemailer.createTransport({
-    host: 'smtp.hostinger.com', port: 465, secure: true,
-    auth: { user: mailbox, pass: process.env.COTIZACIONES_SMTP_PASSWORD },
-    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 25000,
-    disableFileAccess: true, disableUrlAccess: true,
-  });
-  const info = await transport.sendMail({
-    from: { name: 'Capa a Capa 3D', address: mailbox }, to: mailbox,
+  await sendWorkshopMail({
     subject: 'Cotización de impresión personalizada · ' + key.slice(0, 8),
     messageId: '<cotizacion-' + key + '@capaco3d.com>',
     text: [
@@ -60,7 +52,6 @@ async function deliver(key, name, phone, attachment) {
     ].join('\n'),
     attachments: attachment ? [attachment] : [],
   });
-  if (!info.accepted.includes(mailbox)) throw new Error('recipient not accepted');
 }
 
 export default {
