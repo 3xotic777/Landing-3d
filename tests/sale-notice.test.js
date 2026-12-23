@@ -57,6 +57,7 @@ test('Una sola entrega ante dos avisos simultáneos, con resumen y sin los datos
   assert.equal(log.state, 'sent');
   assert.equal(log.messages.length, 1);
   const mail = log.messages[0];
+  assert.ok(mail.text.endsWith('https://capaco3d.com/admin/#pedidos'));
   assert.match(mail.text, /NEMA 17.*Turquesa.*Cantidad · 2.*\$48\.000 COP.*capaco3d\.com\/admin\//s);
   assert.doesNotMatch(JSON.stringify(mail), /privado|Omitir/);
   assert.equal(mail.messageId, '<venta-' + sample.id + '@capaco3d.com>');
@@ -89,6 +90,7 @@ test('La prueba es explícita, única y aislada de los pedidos', async () => {
   assert.equal((await handle(make({ ticket }))).status, 403);
   assert.equal(log.messages.length, 1);
   assert.match(log.messages[0].subject, /PRUEBA/);
+  assert.ok(log.messages[0].text.endsWith('https://capaco3d.com/admin/#pedidos'));
   assert.match(log.messages[0].text, /No se creó ningún pedido/);
   assert.doesNotMatch(log.messages[0].text, /NEMA|\$|Referencia ·/);
 });

@@ -3,6 +3,7 @@ import { supabaseUrl, publishableKey } from '../src/catalog-data.js';
 const format = new Intl.NumberFormat('es-CO');
 const line = value => value.replace(/[\r\n\t]+/g, ' ').trim();
 const endpoint = supabaseUrl + '/functions/v1/aviso-venta';
+const ordersUrl = 'https://capaco3d.com/admin/#pedidos';
 const result = status => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export function saleMail(notice) {
@@ -15,7 +16,7 @@ export function saleMail(notice) {
         'No se creó ningún pedido ni se realizó ningún cobro.',
         '', 'Cuando Mercado Pago confirme una compra, recibirás aquí la pieza, el acabado, la cantidad y el total.',
         'Los datos del comprador y los detalles de entrega se consultan en el panel de Pedidos.',
-        '', 'https://capaco3d.com/admin/',
+        '', ordersUrl,
       ].join('\n'),
     };
   }
@@ -38,7 +39,7 @@ export function saleMail(notice) {
       'Total pagado · ' + total, 'Referencia · ' + s.id,
       '', digital ? 'Es una descarga digital. No requiere envío.'
         : 'Antes de imprimir y despachar, revisa el estado y los datos de entrega en Pedidos.',
-      '', 'Abrir el panel de Pedidos', 'https://capaco3d.com/admin/',
+      '', 'Abrir el panel de Pedidos', ordersUrl,
     ].join('\n'),
   };
 }

@@ -60,7 +60,7 @@ Configura `COTIZACIONES_SMTP_PASSWORD` como secreto de **Production** en Vercel 
 
 ## Avisos de ventas
 
-El primer cambio confirmado a `paid` crea un único aviso por pedido en `shop_sale_notifications`, con RLS y sin acceso desde las cuentas de clientes. Al confirmar la transacción, `pg_net` envía un código de un solo uso a `/api/aviso-venta`. La función de Supabase `aviso-venta` reclama el aviso de forma atómica y comprueba de nuevo que el pedido esté pagado. Solo devuelve referencia, tipo, pieza, acabado, unidades y total. Vercel usa la misma cuenta de Hostinger de las cotizaciones y un destinatario fijo. Los datos del comprador se consultan en [Pedidos](https://capaco3d.com/admin/).
+El primer cambio confirmado a `paid` crea un único aviso por pedido en `shop_sale_notifications`, con RLS y sin acceso desde las cuentas de clientes. Al confirmar la transacción, `pg_net` envía un código de un solo uso a `/api/aviso-venta`. La función de Supabase `aviso-venta` reclama el aviso de forma atómica y comprueba de nuevo que el pedido esté pagado. Solo devuelve referencia, tipo, pieza, acabado, unidades y total. Vercel usa la misma cuenta de Hostinger de las cotizaciones y un destinatario fijo. Los datos del comprador se consultan en [Pedidos](https://capaco3d.com/admin/#pedidos).
 
 Para instalarlo, publica primero la función de Supabase y el endpoint en Vercel y luego aplica la migración `aviso_venta_aprobada`. El aviso es independiente del proceso de pago y de la descarga. El estado `sent` indica aceptación por SMTP. Si el aviso queda en `failed`, `uncertain`, `sending` o en cola con el plazo vencido, comprueba el buzón y la referencia antes de intervenir para evitar duplicados. Las pruebas de `npm test` simulan el transporte y no envían correos.
 

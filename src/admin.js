@@ -58,7 +58,18 @@ function tab(name) {
 }
 document
   .querySelectorAll('[data-tab]')
-  .forEach((n) => (n.onclick = () => tab(n.dataset.tab)));
+  .forEach((n) => (n.onclick = () => {
+    const name = n.dataset.tab;
+    if (name === 'orders' || location.hash === '#pedidos') {
+      const url = new URL(location.href);
+      url.hash = name === 'orders' ? 'pedidos' : '';
+      history.replaceState(history.state, '', url);
+    }
+    tab(name);
+  }));
+window.addEventListener('hashchange', () => {
+  if (!$('workspace').hidden) tab(location.hash === '#pedidos' ? 'orders' : 'pieces');
+});
 function list(container, rows, kind) {
   container.replaceChildren();
   if (!rows.length) {
@@ -140,6 +151,7 @@ async function entry() {
     await refresh();
     $('account-email').textContent = sessionUser.email;
     $('workspace').hidden = false;
+    if (location.hash === '#pedidos') tab('orders');
   } catch (err) {
     $('login-box').hidden = false;
     message('login-message', explain(err), true);
