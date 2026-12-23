@@ -227,3 +227,27 @@ test('Las notificaciones firmadas desencadenan una consulta independiente. Una e
   assert.equal((await request('descarga', { reference: standard.attempt, proof })).code, 403);
   assert.equal(state.signings, 0);
 });
+
+test('Orders puede enviar data.id en mayúsculas y firmarlo en minúsculas. Una cancelación no entrega el archivo', async () => {
+  const { state, request } = system();
+  await request('checkout', digital);
+  state.status = 'canceled';
+  state.patch = { total_paid_amount: undefined };
+  const event = { type: 'order', action: 'order.canceled', live_mode: true,
+    user_id: Number(seller), data: { id: mpid, status: 'canceled' } };
+  const path = 'webhook?data.id=' + mpid + '&type=order';
+  const ts = Math.floor(Date.now() / 1000);
+  const requestId = randomUUID();
+  const mac = createHmac('sha256', webhookKey)
+    .update('id:' + mpid.toLowerCase() + ';request-id:' + requestId + ';ts:' + ts + ';').digest('hex');
+  const headers = { 'x-request-id': requestId, 'x-signature': 'ts=' + ts + ',v1=' + mac };
+  assert.equal((await request(path, event, { ...headers, 'x-request-id': randomUUID() })).code, 401);
+  assert.equal((await request(path + '&data.id=' + mpid, event, headers)).code, 401);
+  assert.equal(state.gets, 0);
+  assert.equal((await request(path, event, headers)).code, 200);
+  assert.equal(state.row.status, 'canceled');
+  assert.equal((await request(path, event, headers)).code, 200);
+  assert.equal(state.gets, 2);
+  assert.equal((await request('descarga', { reference: digital.attempt, proof })).code, 403);
+  assert.equal(state.signings, 0);
+});

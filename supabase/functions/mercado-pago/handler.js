@@ -40,17 +40,32 @@ function checkWebhook(request, url, signature, secret) {
   const id = url.searchParams.get('data.id');
   const xSignature = request.headers.get('x-signature');
   const xRequestId = request.headers.get('x-request-id');
-  if (!secret || !id || !xSignature || !xRequestId || url.searchParams.getAll('data.id').length !== 1)
+  if (!secret || !id || !xSignature || !xRequestId || url.searchParams.getAll('data.id').length !== 1) {
+    if (id && validMpOrder(id.toUpperCase())) console.warn('Mercado Pago webhook: missing signature fields');
     throw new PaymentError(401, 'signature');
+  }
   try {
-    signature.validate({ xSignature, xRequestId, dataId: id, secret });
+    // Orders can send an uppercase ID in the URL but sign the lowercase form.
+    // The Node SDK uses dataId verbatim. Both encodings must pass the full signature check.
+    const canonical = validMpOrder(id.toUpperCase()) ? id.toLowerCase() : id;
+    try {
+      signature.validate({ xSignature, xRequestId, dataId: canonical, secret });
+    } catch (error) {
+      if (error?.reason !== 'SignatureMismatch' || canonical === id) throw error;
+      signature.validate({ xSignature, xRequestId, dataId: id, secret });
+    }
     // The Orders documentation also shows millisecond timestamps. The SDK's optional
     // tolerance assumes seconds. Verify the unmodified signature first, then its age.
     const fields = xSignature.split(',').map(s => s.trim()).filter(s => /^ts\s*=/i.test(s));
     const stamp = fields.length === 1 && /^ts=(\d{10}(?:\d{3})?)$/.exec(fields[0])?.[1];
     if (!stamp || Math.abs(Date.now() - Number(stamp) * (stamp.length === 10 ? 1000 : 1)) > 600000)
       throw new Error('timestamp');
-  } catch { throw new PaymentError(401, 'signature'); }
+  } catch (error) {
+    const reason = error?.reason === 'SignatureMismatch' ? 'signature mismatch'
+      : error?.message === 'timestamp' ? 'invalid timestamp' : 'invalid signature format';
+    console.warn('Mercado Pago webhook:', reason);
+    throw new PaymentError(401, 'signature');
+  }
   return id.toUpperCase();
 }
 
