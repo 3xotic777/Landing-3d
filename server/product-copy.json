@@ -1,0 +1,587 @@
+{
+  "marea": {
+    "name": "Jarrón Marea",
+    "title": "Jarrón Marea en 3D con pliegues en espiral",
+    "summary": "Las franjas azules y turquesa giran alrededor de la boca del jarrón Marea."
+  },
+  "manos-portada": {
+    "name": "Maceta Entre Manos",
+    "title": "Maceta Entre Manos impresa en 3D",
+    "summary": "Una maceta en forma de manos para tu suculenta. Compara el acabado de colores con las fotos de la pieza del taller."
+  },
+  "cuenco": {
+    "name": "Cuenco Pliegue",
+    "title": "Cuenco Pliegue en 3D para llaves y accesorios",
+    "summary": "Deja las llaves en la entrada en un cuenco de borde ondulado con pliegues de colores."
+  },
+  "maceta-plantosaurio": {
+    "name": "Maceta Plantosaurio",
+    "title": "Maceta de dinosaurio en 3D · Plantosaurio",
+    "summary": "El Plantosaurio lleva tu planta en el lomo. Mira su forma y comprueba las dimensiones de la maceta."
+  },
+  "maceta-lectora": {
+    "name": "Maceta Lectora",
+    "title": "Maceta Lectora en 3D con libro y gafas",
+    "summary": "La Maceta Lectora combina un libro abierto, unas gafas y un espacio para tu planta."
+  },
+  "arbol-portada": {
+    "name": "Árbol de macetas",
+    "title": "Árbol de macetas en 3D para plantas pequeñas",
+    "summary": "Reúne varias plantas pequeñas en macetas a diferentes alturas con este soporte en forma de árbol."
+  },
+  "bandeja-panda": {
+    "name": "Bandeja Panda para gafas",
+    "title": "Bandeja Panda en 3D para guardar gafas",
+    "summary": "Apoya las gafas en una bandeja de panda pensada para tu escritorio o mesa de noche."
+  },
+  "maceta-barista": {
+    "name": "Maceta Barista",
+    "title": "Maceta Barista en 3D con taza de café",
+    "summary": "La Maceta Barista sostiene una taza de café bajo el espacio donde puedes colocar tu planta."
+  },
+  "corazones": {
+    "name": "Jarrón Corazones",
+    "title": "Jarrón con corazones en relieve en 3D",
+    "summary": "Cotiza el Jarrón Corazones impreso en 3D en Bogotá. Cuéntanos el tamaño y el color que buscas para esta pieza decorativa."
+  },
+  "maceta-nina-floral": {
+    "name": "Maceta Niña de las flores",
+    "title": "Maceta de niña con flores en relieve en 3D",
+    "summary": "Un relieve de flores rodea la abertura de esta maceta con rostro de niña."
+  },
+  "cuenco-gato": {
+    "name": "Cuenco Gato",
+    "title": "Cuenco Gato en 3D para objetos pequeños",
+    "summary": "Las patas y la cola del gato forman el borde de este cuenco para objetos pequeños."
+  },
+  "incienso-viajero": {
+    "name": "Portaincienso Viajero espacial",
+    "title": "Portaincienso espacial en 3D con extraterrestre",
+    "summary": "Un extraterrestre y un platillo volante se miran desde los extremos de este portaincienso."
+  },
+  "maceta-gatito": {
+    "name": "Maceta Gatito",
+    "title": "Maceta de gato en 3D con orejas y bigotes",
+    "summary": "Una maceta de gatito con bigotes en relieve y orejas que asoman por el borde."
+  },
+  "gato-sujetacortinas": {
+    "name": "Gato sujetacortinas",
+    "title": "Gato sujetacortinas impreso en 3D",
+    "summary": "Un gato rodea la tela para recoger tu cortina. Revisa las fotos de frente y por detrás."
+  },
+  "repisa-organizadora": {
+    "name": "Repisa organizadora",
+    "title": "Repisa organizadora de pared impresa en 3D",
+    "summary": "Organiza objetos pequeños en una repisa de pared con bordes elevados y un paisaje de montañas."
+  },
+  "dragon-cristal": {
+    "name": "Dragón de cristal",
+    "title": "Dragón de cristal en 3D · Prisma boreal",
+    "summary": "Gira el Dragón de cristal para ver sus alas y sus cuernos. Compara el diseño Prisma boreal con un solo color."
+  },
+  "dragon-obsidiana": {
+    "name": "Dragón unicornio",
+    "title": "Dragón unicornio en 3D con alas extendidas",
+    "summary": "El dragón unicornio abre las alas y curva la cola. Observa de cerca su cuerno en espiral."
+  },
+  "dragon-luna": {
+    "name": "Dragón en la luna",
+    "title": "Dragón dormido sobre la luna en 3D",
+    "summary": "Una luna creciente sirve de cama para este dragón. Gira el modelo para ver las alas plegadas."
+  },
+  "dragon-de-las-mareas": {
+    "name": "Dragón de las mareas",
+    "title": "Dragón marino en 3D · Dragón de las mareas",
+    "summary": "Explora las aletas y escamas del Dragón de las mareas, una figura de dragón marino sobre roca."
+  },
+  "dragon-del-cascaron": {
+    "name": "Dragón del cascarón",
+    "title": "Dragón bebé saliendo del cascarón en 3D",
+    "summary": "Una cría de dragón asoma por el cascarón. Gira el modelo para ver las grietas y las alas."
+  },
+  "dragon-antiguo": {
+    "name": "Dragón oriental",
+    "title": "Dragón oriental impreso en 3D · Fuego imperial",
+    "summary": "Descubre las escamas en relieve del dragón oriental y compara el diseño Fuego imperial con un solo tono."
+  },
+  "furia-luminosa": {
+    "name": "Furia Luminosa articulada",
+    "title": "Furia Luminosa, dragón articulado impreso en 3D",
+    "summary": "Furia Luminosa es un pequeño dragón de cola articulada y alas plegadas. Revisa el tamaño y los colores."
+  },
+  "escudo-millonarios": {
+    "name": "Escudo Millonarios",
+    "title": "Escudo de Millonarios en 3D con base",
+    "summary": "La M y los dos aros sobresalen en el escudo de Millonarios. La base lleva el nombre del club."
+  },
+  "escudo-atletico-nacional": {
+    "name": "Escudo Atlético Nacional",
+    "title": "Escudo de Atlético Nacional en 3D con base",
+    "summary": "El escudo de Atlético Nacional tiene torreón, iniciales y franjas en relieve sobre una base verde."
+  },
+  "escudo-santa-fe": {
+    "name": "Escudo Independiente Santa Fe",
+    "title": "Escudo de Independiente Santa Fe impreso en 3D",
+    "summary": "El punto rojo y las letras de Santa Fe destacan sobre el escudo con base para escritorio."
+  },
+  "escudo-america-de-cali": {
+    "name": "Escudo América de Cali",
+    "title": "Escudo del América de Cali en 3D con base",
+    "summary": "El diablo escarlata y el balón aparecen en relieve en este escudo de sobremesa del América de Cali."
+  },
+  "escudo-junior": {
+    "name": "Escudo Junior de Barranquilla",
+    "title": "Escudo del Junior de Barranquilla en 3D",
+    "summary": "Doce estrellas coronan esta versión del escudo del Junior de Barranquilla con base de sobremesa."
+  },
+  "escudo-deportivo-cali": {
+    "name": "Escudo Deportivo Cali",
+    "title": "Escudo del Deportivo Cali en 3D con base",
+    "summary": "Las letras del Deportivo Cali cruzan en diagonal el escudo sobre su base de escritorio."
+  },
+  "escudo-independiente-medellin": {
+    "name": "Escudo Independiente Medellín",
+    "title": "Escudo del Independiente Medellín en 3D",
+    "summary": "El monograma del DIM y la banda de Medellín se distinguen en este escudo de sobremesa."
+  },
+  "escudo-deportes-tolima": {
+    "name": "Escudo Deportes Tolima",
+    "title": "Escudo del Deportes Tolima impreso en 3D",
+    "summary": "Las iniciales del Deportes Tolima se unen en el centro de la placa vinotinto y oro."
+  },
+  "escudo-once-caldas": {
+    "name": "Escudo Once Caldas",
+    "title": "Escudo del Once Caldas en 3D con estrella y base",
+    "summary": "La estrella dorada corona el escudo del Once Caldas. Mira la placa y su base para escritorio."
+  },
+  "juventus-portada": {
+    "name": "Escudo Juventus",
+    "title": "Escudo de la Juventus en 3D personalizable",
+    "summary": "Elige el escudo de la Juventus para tu escritorio. Consulta con el taller el nombre que quieres en la base."
+  },
+  "barcelona-portada": {
+    "name": "Escudo Barcelona",
+    "title": "Escudo del FC Barcelona en 3D personalizado",
+    "summary": "Pide el escudo del Barcelona con base de sobremesa. Consulta la inscripción y mira las fotos de la pieza impresa."
+  },
+  "joyero-sardinas": {
+    "name": "Joyero Sardinas",
+    "title": "Joyero en forma de lata de sardinas en 3D",
+    "summary": "Desliza la tapa de esta lata de sardinas en miniatura y guarda tus anillos o aretes."
+  },
+  "arbol-joyero-gato": {
+    "name": "Árbol joyero con gato",
+    "title": "Árbol joyero con gato para anillos y cadenas",
+    "summary": "Cuelga anillos, cadenas y pulseras en las ramas de este árbol joyero con gato."
+  },
+  "joyero-gotico": {
+    "name": "Joyero gótico",
+    "title": "Joyero gótico en 3D con arco ornamental",
+    "summary": "El arco apuntado y la bandeja inferior forman un joyero de inspiración gótica."
+  },
+  "gato-cola-alta": {
+    "name": "Gato de cola alta",
+    "title": "Soporte para anillos en forma de gato en 3D",
+    "summary": "Usa la cola elevada del gato como soporte para tus anillos y accesorios."
+  },
+  "bandeja-gato-dormido": {
+    "name": "Bandeja Gato dormido",
+    "title": "Bandeja para joyas en 3D con gato dormido",
+    "summary": "Las patas del gato dormido rodean el espacio para tus anillos y aretes."
+  },
+  "arbol-joyero": {
+    "name": "Árbol para joyas",
+    "title": "Árbol para colgar joyas impreso en 3D",
+    "summary": "Cuelga las cadenas en las ramas y deja las piezas pequeñas en la bandeja de la base."
+  },
+  "organizador-joyas": {
+    "name": "Organizador de joyas",
+    "title": "Organizador de collares y aretes en 3D",
+    "summary": "Ordena los aretes por pares y separa los collares con un soporte vertical de sobremesa."
+  },
+  "mano-anillos": {
+    "name": "Mano para anillos",
+    "title": "Mano para anillos y pulseras impresa en 3D",
+    "summary": "Los dedos curvados sostienen tus anillos y la bandeja circular recoge las pulseras."
+  },
+  "gato-personaje": {
+    "name": "Gatito con impermeable",
+    "title": "Gatito con impermeable amarillo en 3D",
+    "summary": "Un gatito sale de paseo con impermeable y capucha. Gira la figura para ver la cola detrás del abrigo."
+  },
+  "esfinge": {
+    "name": "Esfinge con cabeza de grifo",
+    "title": "Esfinge con cabeza de grifo en 3D",
+    "summary": "Esta figura de esfinge alada procede del escaneo de una escultura antigua de mármol."
+  },
+  "frieren": {
+    "name": "Frieren en el cofre",
+    "title": "Figura de Frieren en el cofre impresa en 3D",
+    "summary": "La versión chibi de Frieren está sentada junto al cofre y sostiene su bastón."
+  },
+  "gato-mago": {
+    "name": "Gato mago",
+    "title": "Gato mago con bastón y túnica en 3D",
+    "summary": "El gato mago lleva una capa con capucha y se apoya en un bastón sobre una base circular."
+  },
+  "goku-namek": {
+    "name": "Goku en Namek",
+    "title": "Goku Super Saiyajin en Namek en 3D",
+    "summary": "Goku se transforma en Super Saiyajin sobre una base rodeada por el aura de Namek."
+  },
+  "figura-anime": {
+    "name": "Paimon · Genshin Impact",
+    "title": "Paimon de Genshin Impact, figura en 3D",
+    "summary": "La figura de Paimon flota sobre una peana estrellada. Mira su halo y la capa al girarla."
+  },
+  "arquera-elfa": {
+    "name": "Arquera elfa",
+    "title": "Arquera elfa en 3D con arco y capucha",
+    "summary": "Una elfa con capucha y arco posa sobre una base circular. Revisa los detalles de la capa."
+  },
+  "yoshi-en-huevo": {
+    "name": "Yoshi en su huevo",
+    "title": "Yoshi en su huevo, figura impresa en 3D",
+    "summary": "Yoshi asoma por un huevo moteado. Compara los colores de la figura y la vista lateral."
+  },
+  "hollow-knight": {
+    "name": "Hollow Knight",
+    "title": "Figura de Hollow Knight en 3D con capa",
+    "summary": "El pequeño caballero de Hollow Knight lleva su máscara de cuernos curvos y una capa corta."
+  },
+  "vecna": {
+    "name": "Vecna",
+    "title": "Vecna en miniatura, figura impresa en 3D",
+    "summary": "La figura de Vecna destaca por la textura en relieve del rostro y las proporciones de miniatura."
+  },
+  "kuromi": {
+    "name": "Kuromi",
+    "title": "Kuromi en 3D con capucha y calavera",
+    "summary": "Mira la capucha de Kuromi de frente y por detrás. El emblema de calavera está sobre la frente."
+  },
+  "espantapajaros-arlequin": {
+    "name": "Espantapájaros arlequín",
+    "title": "Espantapájaros arlequín en 3D con cascabeles",
+    "summary": "Un espantapájaros con traje de arlequín, remiendos y cascabeles en las puntas de la capucha."
+  },
+  "pinguino-bebe": {
+    "name": "Pingüino bebé",
+    "title": "Pingüino bebé, figura de sobremesa en 3D",
+    "summary": "El pingüino bebé tiene pico corto, aletas abiertas y patas redondeadas."
+  },
+  "pikachu-travieso": {
+    "name": "Pikachu travieso",
+    "title": "Pikachu travieso en miniatura impreso en 3D",
+    "summary": "Una figura de Pikachu sentado en un diminuto inodoro para darle un toque de humor al escritorio."
+  },
+  "calavera-con-audifonos": {
+    "name": "Calavera con audífonos",
+    "title": "Calavera con audífonos impresa en 3D",
+    "summary": "Una calavera con audífonos de diadema para decorar un escritorio o un espacio de música."
+  },
+  "esfera-navidena": {
+    "name": "Esfera con escena de Navidad",
+    "title": "Esfera de Navidad en 3D con escena interior",
+    "summary": "La esfera navideña tiene una anilla para colgarla y una ventana con un árbol en miniatura."
+  },
+  "dragon-de-navidad": {
+    "name": "Dragón de Navidad",
+    "title": "Dragón de Navidad en 3D sobre un regalo",
+    "summary": "Un pequeño dragón se sienta sobre un regalo de Navidad. Gíralo para ver las alas y la cinta."
+  },
+  "pino": {
+    "name": "Pino de sobremesa",
+    "title": "Pino de Navidad en 3D para mesa o repisa",
+    "summary": "El pino de sobremesa tiene cuatro niveles de ramas plegadas para decorar la mesa o una repisa."
+  },
+  "pinguino-con-gorro": {
+    "name": "Pingüino con gorro de Navidad",
+    "title": "Pingüino navideño con gorro y bufanda en 3D",
+    "summary": "Un pingüino con bufanda y gorro de pompón para tu decoración de Navidad."
+  },
+  "galleta-y-perrito": {
+    "name": "Galleta de jengibre y su perrito",
+    "title": "Galleta de jengibre con perrito en 3D",
+    "summary": "Un personaje de jengibre y su perrito comparten la base de esta figura navideña."
+  },
+  "reno-navideno": {
+    "name": "Reno entre pinos",
+    "title": "Reno de Navidad en 3D con espacio para luz LED",
+    "summary": "Un reno y un pino rodean el espacio para una luz LED decorativa. Revisa las medidas de la pieza."
+  },
+  "feliz-navidad": {
+    "name": "Placa Feliz Navidad",
+    "title": "Placa de Feliz Navidad para colgar en 3D",
+    "summary": "Cuelga la placa de Feliz Navidad por sus dos anillas. Las letras y los copos están en relieve."
+  },
+  "letrero-navideno": {
+    "name": "Feliz Navidad con gorro",
+    "title": "Letrero de Feliz Navidad en 3D con gorro",
+    "summary": "Un letrero de sobremesa con las palabras Feliz Navidad y un gorro de Papá Noel."
+  },
+  "oso-polar": {
+    "name": "Oso polar de Navidad",
+    "title": "Oso polar navideño impreso en 3D",
+    "summary": "Este pequeño oso polar de hocico redondo se mantiene de pie sobre sus cuatro patas."
+  },
+  "calavera": {
+    "name": "Calavera de estudio",
+    "title": "Calavera en 3D para decoración de Halloween",
+    "summary": "Gira la calavera para ver el relieve del cráneo, los dientes y la mandíbula."
+  },
+  "bruja-del-sombrero": {
+    "name": "Bruja del gran sombrero",
+    "title": "Bruja de Halloween con sombrero en 3D",
+    "summary": "El gran sombrero de ala ancha y el bastón distinguen a esta bruja de Halloween."
+  },
+  "link-bosque": {
+    "name": "Link y Navi en el bosque",
+    "title": "Link y Navi en el bosque, figura 3D pintada",
+    "summary": "Link descansa junto a Navi en el bosque. La opción pintada a mano incluye la impresión y la pintura."
+  },
+  "kratos-guerrero": {
+    "name": "Kratos, guerrero nórdico",
+    "title": "Kratos con hacha, figura 3D pintada a mano",
+    "summary": "Kratos lleva el hacha y la armadura nórdica. Compara la opción pintada a mano con la de un solo color."
+  },
+  "mario-aventura": {
+    "name": "Mario saluda con la gorra",
+    "title": "Mario con gorra roja, figura en 3D con base",
+    "summary": "Mario saluda con la gorra sobre una peana con su nombre. Revisa la vista de perfil y el acabado a color."
+  },
+  "link-accion": {
+    "name": "Link · Héroe de Hyrule",
+    "title": "Link de Hyrule en guardia, figura 3D pintada",
+    "summary": "Este Link en guardia mide 15 cm con su base. Mira el escudo de Hyrule a la espalda y el acabado pintado a mano."
+  },
+  "kratos-mini": {
+    "name": "Kratos en miniatura",
+    "title": "Kratos chibi en 3D pintado a mano",
+    "summary": "El Kratos en miniatura tiene barba en relieve y una base circular. Elige la opción pintada a mano o un color."
+  },
+  "link-hyrule": {
+    "name": "Link de Hyrule · The Legend of Zelda",
+    "title": "Link de Zelda en miniatura, figura 3D pintada",
+    "summary": "Link lleva el escudo con la Trifuerza y una espada de empuñadura violeta. Revisa la opción pintada a mano."
+  },
+  "jefe-maestro": {
+    "name": "Jefe Maestro · Halo",
+    "title": "Busto del Jefe Maestro de Halo en 3D",
+    "summary": "El busto del Jefe Maestro mide 18 cm de alto. Gíralo para ver el casco, la coraza y el número 117 en relieve."
+  },
+  "sonic-clasico": {
+    "name": "Sonic clásico",
+    "title": "Sonic clásico, figura en 3D pintada a mano",
+    "summary": "Sonic clásico levanta un dedo sobre la base a cuadros. Compara la figura pintada a mano con un solo tono."
+  },
+  "mario-clasico": {
+    "name": "Mario clásico",
+    "title": "Mario clásico impreso en 3D con bloque sorpresa",
+    "summary": "Mario levanta el puño sobre una plataforma de ladrillos. Mira el bloque sorpresa en la base."
+  },
+  "kirby": {
+    "name": "Kirby de Dream Land",
+    "title": "Kirby de Dream Land, figura impresa en 3D",
+    "summary": "Kirby saluda sobre una base de estrellas y nubes. Gira el modelo para ver los detalles de Dream Land."
+  },
+  "carcasa-brisa-tropical": {
+    "name": "Carcasa Brisa tropical",
+    "title": "Carcasa para control DualSense · Brisa tropical",
+    "summary": "Solo la carcasa frontal Brisa tropical. Confirma la versión de tu control tipo DualSense con el taller antes de comprar."
+  },
+  "soporte-costa-neon": {
+    "name": "Soporte Costa neón",
+    "title": "Soporte para control en 3D · Costa neón",
+    "summary": "El soporte Costa neón tiene dos apoyos para tu control. Consulta el ajuste y la opción de una inscripción corta."
+  },
+  "carcasa-pixel-rush": {
+    "name": "Carcasa Pixel Rush",
+    "title": "Carcasa para control DualSense · Pixel Rush",
+    "summary": "Solo la carcasa Pixel Rush para el frente del mando. Consulta con el taller la versión de tu DualSense antes de comprar."
+  },
+  "soporte-portal-arcade": {
+    "name": "Soporte Portal arcade",
+    "title": "Soporte para control en 3D · Portal arcade",
+    "summary": "El soporte Portal arcade incluye dos apoyos curvos. Confirma el modelo de tu control y el espacio que requiere el cable."
+  },
+  "escuadra-ranurada": {
+    "name": "Escuadra de montaje ranurada",
+    "title": "Escuadra ranurada de 90° impresa en 3D",
+    "summary": "Escuadra de montaje a 90° de 84 × 64 × 72 mm. Revisa el recorrido de sus cuatro ranuras."
+  },
+  "engranaje-recto": {
+    "name": "Engranaje recto para prototipos",
+    "title": "Engranaje recto de 28 dientes en 3D · Módulo 3",
+    "summary": "Piñón de 28 dientes para prototipos con eje de 12 mm y chavetero. Comprueba el perfil."
+  },
+  "soporte-de-rodamiento": {
+    "name": "Soporte de rodamiento para prototipos",
+    "title": "Soporte de rodamiento de 22,2 mm en 3D",
+    "summary": "Soporte para maquetas con asiento de 22,2 mm y tope posterior. Rodamiento aparte."
+  },
+  "perilla-lobulada": {
+    "name": "Perilla de ajuste de siete lóbulos",
+    "title": "Perilla de ajuste de siete lóbulos en 3D",
+    "summary": "Perilla de 58 mm de diámetro con paso de 6,6 mm y alojamiento para tuerca hexagonal."
+  },
+  "caja-para-electronica": {
+    "name": "Caja ventilada para electrónica",
+    "title": "Caja ventilada para electrónica impresa en 3D",
+    "summary": "Caja abierta de 100 × 68 × 32 mm con cuatro separadores. Revisa las salidas de tu placa."
+  },
+  "peine-pasacables": {
+    "name": "Peine pasacables de seis vías",
+    "title": "Peine pasacables para seis cables de 8 mm en 3D",
+    "summary": "Peine pasacables de seis vías con canales de 8 mm. Verifica la distancia entre anclajes."
+  },
+  "brazo-para-sensor": {
+    "name": "Brazo ajustable para sensor",
+    "title": "Brazo ajustable para sensor de 18,5 mm en 3D",
+    "summary": "Brazo para sensor con aro de 18,5 mm y dos ranuras de ajuste. Comprueba el recorrido."
+  },
+  "adaptador-de-manguera": {
+    "name": "Adaptador reductor de manguera",
+    "title": "Reductor para manguera de 50 a 32 mm en 3D",
+    "summary": "Adaptador de manguera con diámetros interiores de 50 y 32 mm. Verifica ambas conexiones."
+  },
+  "motor-nema-17": {
+    "name": "Soporte en L para motor NEMA 17",
+    "title": "Soporte en L para motor NEMA 17 impreso en 3D",
+    "summary": "Escuadra NEMA 17 con fijaciones a 31 × 31 mm y paso de 22,8 mm. El eje queda a 38 mm de la base."
+  },
+  "motor-nema-23": {
+    "name": "Placa de ajuste para motor NEMA 23",
+    "title": "Placa de ajuste para motor NEMA 23 en 3D",
+    "summary": "Placa NEMA 23 con patrón de 47,14 × 47,14 mm y abertura de 39 mm para montaje en carriles."
+  },
+  "motor-microservo-9g": {
+    "name": "Puente para microservo de 9 g",
+    "title": "Soporte de microservo de 9 g en 3D",
+    "summary": "Puente para microservo de 9 g con ventana de 24 × 13,2 mm y salida lateral para el cable."
+  },
+  "motorreductor-25d": {
+    "name": "Soporte frontal para motorreductor 25D",
+    "title": "Soporte frontal para motorreductor 25D en 3D",
+    "summary": "Soporte frontal 25D con eje a 24 mm de la base y 17 mm entre los tornillos de fijación."
+  },
+  "motorreductor-37d": {
+    "name": "Cuna para motorreductor 37D",
+    "title": "Cuna para motorreductor 37D impresa en 3D",
+    "summary": "Cuna para motorreductor 37D con apoyos curvos y espacio para bridas. Verifica el diámetro."
+  },
+  "motor-n20": {
+    "name": "Soporte de chasis para motor N20",
+    "title": "Soporte de chasis para motor N20 impreso en 3D",
+    "summary": "Soporte para micromotor N20 con túnel de 12,6 × 10,6 mm. Comprueba la sección del motor."
+  },
+  "motor-dc-en-v": {
+    "name": "Base en V para motor DC cilíndrico",
+    "title": "Base en V para motor DC cilíndrico en 3D",
+    "summary": "Dos apoyos en V para presentar motores DC cilíndricos. Comprueba la altura del eje."
+  },
+  "organizador-de-puntas": {
+    "name": "Organizador escalonado para 18 puntas",
+    "title": "Organizador para 18 puntas de ¼ de pulgada en 3D",
+    "summary": "Ordena 18 puntas de destornillador de ¼ de pulgada en tres niveles con huecos de 6,8 mm."
+  },
+  "organizador-de-brocas": {
+    "name": "Organizador de brocas de 3 a 12 mm",
+    "title": "Organizador de brocas de 3 a 12 mm en 3D",
+    "summary": "Organizador para diez brocas de 3 a 12 mm con medidas numeradas en dos filas escalonadas."
+  },
+  "bandeja-para-tornilleria": {
+    "name": "Bandeja para tornillos y tuercas",
+    "title": "Bandeja para tornillos y tuercas impresa en 3D",
+    "summary": "Separa tornillos, tuercas y arandelas en seis compartimentos de fondo redondeado."
+  },
+  "organizador-de-destornilladores": {
+    "name": "Soporte mural para destornilladores",
+    "title": "Soporte de pared para seis destornilladores en 3D",
+    "summary": "Soporte para seis destornilladores con entradas frontales y alojamientos de 12 mm."
+  },
+  "organizador-llaves-allen": {
+    "name": "Organizador de llaves Allen",
+    "title": "Organizador de llaves Allen de 2 a 10 mm en 3D",
+    "summary": "Ordena ocho llaves Allen de 2 a 10 mm en una base que puedes fijar al banco de trabajo."
+  },
+  "gaveta-de-taller": {
+    "name": "Gaveta de taller con frente abierto",
+    "title": "Gaveta de taller impresa en 3D para repuestos",
+    "summary": "Gaveta para repuestos y conectores con portaetiqueta frontal y dos puntos de fijación."
+  },
+  "marco-para-ventilador": {
+    "name": "Marco para ventilador de 40 mm",
+    "title": "Marco con rejilla para ventilador de 40 mm en 3D",
+    "summary": "Marco para ventilador de 40 mm con rejilla y fijaciones en un cuadrado de 32 mm."
+  },
+  "soporte-sensor-ultrasonico": {
+    "name": "Soporte para sensor ultrasónico",
+    "title": "Soporte para sensor ultrasónico impreso en 3D",
+    "summary": "Soporte de sensor ultrasónico con dos aberturas de 16,8 mm y 26 mm entre centros."
+  },
+  "guia-de-esquina": {
+    "name": "Guía de esquina a 90°",
+    "title": "Guía de montaje de esquina a 90° impresa en 3D",
+    "summary": "Guía para presentar perfiles a 90° con espacio para prensas y la esquina libre para uniones."
+  },
+  "gato-de-schrodinger": {
+    "name": "Gato de Schrödinger",
+    "title": "Gato de Schrödinger en 3D, figura en blanco y negro",
+    "summary": "La cola sostiene la figura y deja al gato suspendido en el aire. Pide la pieza impresa o descarga el modelo STL y 3MF para imprimirlo en casa."
+  },
+  "taza-flotante": {
+    "name": "Taza flotante",
+    "title": "Taza flotante en 3D con efecto de leche derramada",
+    "summary": "El chorro que sale de la taza también sostiene la escultura. Pídela impresa para decorar tu cocina o descarga el diseño para imprimirlo."
+  },
+  "jarron-de-tulipanes": {
+    "name": "Jarrón de tulipanes",
+    "title": "Jarrón de tulipanes blancos impreso en 3D",
+    "summary": "Los cinco tulipanes forman parte de la escultura. Mira los pliegues del jarrón y pide la pieza impresa o el archivo para tu impresora 3D."
+  },
+  "banca-de-corazones-con-farol": {
+    "name": "Banca de corazones con farol",
+    "title": "Banca de corazones con farol decorativo en 3D",
+    "summary": "La placa del farol dice «Siempre». Compra la figura tal como se ve o cotiza una inscripción corta. El farol es decorativo y no se enciende."
+  },
+  "gatos-yin-yang": {
+    "name": "Gatos Yin Yang",
+    "title": "Gatos Yin Yang en 3D, uno blanco y otro negro",
+    "summary": "Vistos desde arriba, los dos gatos forman el yin y el yang. Elige la escultura para tu escritorio o descarga los archivos para imprimirla."
+  },
+  "astronauta-enamorado": {
+    "name": "Astronauta enamorado",
+    "title": "Astronauta en la Luna con globo de corazón en 3D",
+    "summary": "Un astronauta sostiene un globo que se refleja en su visor. Gira la figura para ver su mochila y elige la pieza impresa o el diseño digital."
+  },
+  "historias-que-vuelan": {
+    "name": "Historias que vuelan",
+    "title": "Libro abierto con golondrinas, escultura en 3D",
+    "summary": "Tres golondrinas salen de un libro con un castillo entre sus páginas. Pide la escultura para tu biblioteca o descarga el modelo para imprimir."
+  },
+  "dragones-del-equilibrio": {
+    "name": "Dragones del equilibrio",
+    "title": "Dragones Yin Yang en 3D sobre una base de nubes",
+    "summary": "Dos dragones se encuentran sobre una base de nubes. Explora las escamas y los cuernos en detalle antes de pedir la pieza o el modelo digital."
+  },
+  "melodia-infinita": {
+    "name": "Melodía infinita",
+    "title": "Piano en espiral con clave de sol, escultura en 3D",
+    "summary": "Un teclado de seis octavas nace de un disco de vinilo. Esta escultura tiene teclas fijas y está disponible como pieza impresa o archivo 3D."
+  },
+  "fantasmita-lector": {
+    "name": "Fantasmita lector",
+    "title": "Fantasma lector sobre libros, figura en 3D",
+    "summary": "Un pequeño fantasma se sienta sobre tres libros para leer. Pide la figura para tu rincón de lectura o descarga el modelo STL y 3MF."
+  },
+  "cubo-imposible": {
+    "name": "Cubo imposible",
+    "title": "Cubo imposible en 3D con ilusión óptica",
+    "summary": "El triángulo atraviesa el cubo solo desde un ángulo. Gira la figura para descubrir el truco y elige entre la pieza impresa y el archivo 3D."
+  },
+  "ajedrez-de-sobremesa": {
+    "name": "Ajedrez de sobremesa",
+    "title": "Ajedrez en blanco y negro impreso en 3D",
+    "summary": "Juega en un tablero de 21 × 21 cm con 32 piezas independientes. Pide el ajedrez impreso o descarga los archivos STL y 3MF para imprimirlo."
+  }
+}

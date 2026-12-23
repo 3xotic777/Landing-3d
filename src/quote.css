@@ -23,6 +23,7 @@
 .quote-whatsapp { display: block; margin-top: 8px; text-decoration: underline; }
 .quote-card .button { margin-top: 20px; border-radius: 40px; }
 .quote-card .mint:hover { color: var(--ink); }
+.quote-layout .print-examples { padding-bottom: 0; }
 .quote-check { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 50%; background: var(--turq); font-size: 24px; }
 .quote-faq { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; row-gap: 20px; padding-top: clamp(28px,4vw,54px); border-top: 1px solid var(--line); }
 .quote-faq h2 { font-size: clamp(2.2rem,4.3vw,4.2rem); }

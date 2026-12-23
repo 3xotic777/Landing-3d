@@ -483,6 +483,56 @@ footer {
 .catalogue:has(#piece-search:not(:placeholder-shown)) .collection-description {
   display: none;
 }
+.print-examples {
+  grid-column: 1 / -1;
+  padding-block: clamp(28px, 4.5vw, 62px);
+  border-top: 1px solid var(--line);
+}
+.print-examples[hidden] { display: none; }
+.print-examples h2 {
+  font-size: clamp(2.3rem, 4.4vw, 4.2rem);
+  margin-block: 10px 16px;
+  text-wrap: balance;
+}
+.print-examples h2 + p {
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 69ch;
+}
+.print-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  margin-top: 26px;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+.print-sample { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.print-sample img {
+  width: 100%;
+  height: clamp(170px, 18vw, 255px);
+  object-fit: contain;
+  background: #e5dfd2;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.print-sample h3 { font: 700 clamp(1.5rem, 2.15vw, 2.1rem)/1.07 var(--display); margin-bottom: 4px; }
+.print-sample span { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.print-sample strong { color: var(--turq); margin-top: auto; padding-top: 7px; }
+.print-sample:focus-visible { outline: 2px solid var(--turq); outline-offset: 5px; }
+.print-sample:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: 4px; }
+.print-examples .text-link { margin-top: 24px; }
+@media (max-width: 860px) {
+  .print-samples { grid-template-columns: minmax(0, 1fr); }
+  .print-sample {
+    display: grid;
+    grid-template-columns: minmax(82px, 28%) minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 14px;
+  }
+  .print-sample img { grid-row: 1 / 5; height: 100%; min-height: 110px; max-height: 156px; margin: 0; }
+  .print-sample h3 { font-size: 1.38rem; }
+  .print-sample span { font-size: .8rem; }
+  .print-sample strong { padding-top: 4px; }
+}
 @media (scripting: none) {
   .gallery-search, .figure-arrow, #open-piece, #filaments, #movie-toggle,
   #figure-note, .stage-readout, .film-controls, #catalog-status:empty {

@@ -36,7 +36,11 @@ Los enlaces `#motores`, `#organizadores`, `#montaje` y `#electronica` filtran la
 
 Los soportes, carcasas y ejemplos técnicos usan atlas de 24 vistas. Las figuras de estudio sin giro tienen cuatro fotografías digitales por pieza con mapas de iluminación y altura en `public/filamentos/fotos/`. El selector reconoce estas fotos mediante la clave de la primera imagen en `src/piece-designs.json` y la propiedad `studio`. Si cambias la foto inicial por otra subida al panel, se muestra como una foto convencional. Los archivos de fabricación y las fuentes CAD quedan en las carpetas de trabajo del taller, fuera de los recursos públicos.
 
-Conserva la etiqueta pública de verificación de Google en `index.html`. En [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Fcapaco3d.com%2F) puedes consultar qué búsquedas llevan visitas, revisar la indexación e inspeccionar una URL. Analytics también muestra las consultas y el tráfico orgánico en **Informes → Search Console**. Los datos estructurados describen un servicio de impresión por encargo. Los precios visibles son orientativos y el taller confirma la cotización final.
+Conserva la etiqueta pública de verificación de Google en `index.html`. En [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Fcapaco3d.com%2F) puedes consultar qué búsquedas llevan visitas, revisar la indexación e inspeccionar una URL. Analytics también muestra las consultas y el tráfico orgánico en **Informes → Search Console**.
+
+Las colecciones usan los textos de `src/collections.js`. Las fichas usan `server/product-copy.json` cuando coinciden la clave y el nombre de la pieza. Una pieza con tarifa muestra el precio del acabado físico seleccionado en COP en la ficha y en los datos de producto. Las descargas tienen su propio precio. Las piezas disponibles solo por cotización se describen como un servicio por encargo. El mapa incluye las imágenes públicas del catálogo.
+
+La selección inicial coincide con la imagen en color o el acabado pintado cuando está disponible. Ingeniería conserva el color de la muestra. Para actualizar las vistas a partir de los recursos del catálogo ejecuta `node tools/design-previews.js`, revisa las imágenes generadas y comprueba sus descripciones en `src/image-captions.json`. Después ejecuta las pruebas y vuelve a compilar.
 
 Ejecuta `npm test` para comprobar las rutas y el HTML con un catálogo de prueba sin conexión.
 
@@ -53,6 +57,12 @@ La medición mejorada del flujo conserva las cargas de página y los desplazamie
 El formulario de `/cotizar/` envía el nombre, el celular y una imagen opcional a `/api/cotizaciones`. La función manda un correo a `capa3d@capaco3d.com` por SMTP de Hostinger y confirma la solicitud cuando el servidor de correo la acepta. Envía la imagen como adjunto WebP y mantiene los datos de contacto y la imagen fuera del catálogo y de su base de datos.
 
 Configura `COTIZACIONES_SMTP_PASSWORD` como secreto de **Production** en Vercel con la contraseña del buzón del taller. Tras cambiarlo, vuelve a desplegar. Para probar la función en desarrollo, usa `vercel dev` con una credencial de prueba configurada para ese entorno. El formulario admite JPG, PNG y WebP de hasta 4 MB.
+
+## Avisos de ventas
+
+El primer cambio confirmado a `paid` crea un único aviso por pedido en `shop_sale_notifications`, con RLS y sin acceso desde las cuentas de clientes. Al confirmar la transacción, `pg_net` envía un código de un solo uso a `/api/aviso-venta`. La función de Supabase `aviso-venta` reclama el aviso de forma atómica y comprueba de nuevo que el pedido esté pagado. Solo devuelve referencia, tipo, pieza, acabado, unidades y total. Vercel usa la misma cuenta de Hostinger de las cotizaciones y un destinatario fijo. Los datos del comprador se consultan en [Pedidos](https://capaco3d.com/admin/).
+
+Para instalarlo, publica primero la función de Supabase y el endpoint en Vercel y luego aplica la migración `aviso_venta_aprobada`. El aviso es independiente del proceso de pago y de la descarga. El estado `sent` indica aceptación por SMTP. Si el aviso queda en `failed`, `uncertain`, `sending` o en cola con el plazo vencido, comprueba el buzón y la referencia antes de intervenir para evitar duplicados. Las pruebas de `npm test` simulan el transporte y no envían correos.
 
 ## Catálogo
 

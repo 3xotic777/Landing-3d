@@ -11,8 +11,12 @@ const openingFrames = new Map([
   ['giro/arbol-joyero-gato', 21],
   ['giro/gato-cola-alta', 3],
   ['giro/arbol-joyero', 21],
-  ['giro/mano-anillos', 13],
+  ['giro/mano-anillos', 21],
+  ['giro/joyero-gotico', 21],
+  ['giro/reno-navideno', 22],
+  ['giro/bandeja-panda', 1],
 ]);
+export const openingFrame = model => openingFrames.get(model) ?? 0;
 
 export function isTurntable(model) {
   return sheetPath.test(model);
@@ -105,7 +109,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   host.classList.add('turntable');
   host.classList.toggle('monochrome', Boolean(design?.monochrome));
   host.replaceChildren(canvas, label);
-  const firstFrame = openingFrames.get(model) ?? 0;
+  const firstFrame = openingFrame(model);
   let frame = pose?.frame ?? 0;
   let closeup = false;
   let detail;

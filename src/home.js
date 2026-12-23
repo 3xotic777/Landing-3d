@@ -7,6 +7,7 @@ import { studioPrint, viewLabel } from './turntable.js';
 import { hexColors, isStudioPhoto, showQuote } from './filaments.js';
 import { designFor } from './finishes.js';
 import { photoDesign } from './photo-design.js';
+import { imageAlt } from './catalog-media.js';
 icons();
 const $ = (id) => document.getElementById(id);
 document.querySelectorAll('[data-wa]').forEach((a) => (a.href = whatsapp));
@@ -77,7 +78,7 @@ function showPhoto(path) {
   if (!currentFinish.design && isStudioPhoto(current, path)) {
     studioPrint(path, hexColors(currentFinish)).then(src => { img.src = src; }).catch(() => {});
   }
-  img.alt = current.title;
+  img.alt = !currentFinish.design && isStudioPhoto(current, path) ? current.title : imageAlt(current, path);
   $('detail-picture').replaceChildren(img);
   $('detail-thumbs')
     .querySelectorAll('button')
@@ -142,7 +143,7 @@ function detail(piece, category, finish) {
     piece.images.forEach((path, i) => {
       const b = el('button', 'thumb');
       b.dataset.path = path;
-      b.setAttribute('aria-label', 'Ver foto ' + (i + 1));
+      b.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' · ' + imageAlt(piece, path));
       const img = el('img');
       img.src = imageUrl(path);
       img.alt = '';

@@ -49,7 +49,6 @@
 .study-photo.sculpture { padding: 28px 6% 39px; }
 .drawing-quote[hidden] { display: none; }
 .study-photo.sculpture img { filter: drop-shadow(0 10px 7px #31271025); }
-.piece-tile img.sculpture-thumb { object-fit: contain; background: #e5dfd2; }
 .study-photo img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 #stage-view.loading-model { visibility: hidden; pointer-events: none; }
 #stage-view canvas { cursor: grab; }
@@ -282,8 +281,11 @@
 .piece-strip { display: flex; position: relative; overflow-x: auto; gap: 9px; padding: 4px 3px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #766f61 transparent; }
 .piece-tile { flex: 0 0 clamp(110px, 11.6vw, 155px); min-width: 0; padding: 4px; border-radius: 10px; border: 1px solid #48443a; background: #211f1c; text-align: left; scroll-snap-align: center; }
 .piece-tile[aria-pressed='true'] { border-color: var(--turq); }
-.piece-tile img { border-radius: 6px; width: 100%; height: clamp(69px, 7.5vw, 98px); object-fit: cover; background: #cbc5b7; }
+.piece-tile img { display: block; border-radius: 6px; width: 100%; height: clamp(84px, 8.8vw, 120px); object-fit: contain; background: #e5dfd2; }
 .piece-tile span { display: block; padding: 6px 4px; font-size: .75rem; line-height: 1.2; }
+.piece-tile { display: flex; flex-direction: column; }
+.piece-tile small { margin-top: auto; padding: 0 4px 5px; font-size: .75rem; color: var(--turq); font-weight: 650; font-variant-numeric: tabular-nums; }
+.piece-tile:focus-visible { outline: 2px solid var(--turq); outline-offset: 1px; }
 @media (max-width: 760px) {
   .figure-studio { grid-template-columns: minmax(0,1fr); }
   .figure-stage { min-height: clamp(260px, 70vw, 420px); }

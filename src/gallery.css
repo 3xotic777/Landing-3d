@@ -18,7 +18,8 @@
   row-gap: 12px;
 }
 .hero h1 {
-  font-size: clamp(78px, 7.8vw, 120px);
+  font-size: clamp(52px, 6.9vw, 99px);
+  line-height: 0.92;
 }
 .hero .eyebrow i {
   width: 20px;
@@ -60,6 +61,11 @@
 }
 .gallery-header h1 > span {
   color: var(--accent);
+}
+.catalogue[data-section-id] .gallery-header h1 {
+  font-size: clamp(42px, 4.55vw, 70px);
+  max-width: 23ch;
+  overflow-wrap: anywhere;
 }
 .figure-spec h1 {
   font: 700 clamp(39px, 4.1vw, 66px) / 0.97 var(--display);
@@ -246,7 +252,7 @@
   }
   .collection-poster[data-art='blanco-y-negro'] .poster-caption { width: 36%; }
   .collection-poster[data-art='blanco-y-negro'] .poster-caption h3 {
-    --title-size: clamp(44px, 5vw, 76px);
+    --title-size: clamp(36px, 3.9vw, 60px);
     overflow-wrap: normal;
   }
   .collection-poster[data-art='blanco-y-negro'] .poster-art {
@@ -506,32 +512,24 @@
   .collection-wall .collection-poster:nth-child(7n + 1) h3 {
     --title-size: clamp(43px, 8vw, 58px);
   }
-  .collection-wall
-    .collection-poster:not(:nth-child(7n + 1)):not([data-art='photo'])
-    .poster-art {
-    width: 77%;
-    height: 72%;
-    right: -1%;
-    top: 7%;
+  /* On narrow cards give the artwork its own row, regardless of title length. */
+  .collection-wall .collection-poster:not(:nth-child(7n + 1)):not([data-art='photo']) {
+    height: clamp(206px, 39vw, 268px);
+    gap: 7px;
   }
-  .collection-wall
-    .collection-poster[data-art='photo']:not(:nth-child(7n + 1))
-    .poster-art {
+  .collection-wall .collection-poster:not(:nth-child(7n + 1)):not([data-art='photo']) .poster-art {
+    position: static;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    height: 0;
+  }
+  .collection-poster[data-art='blanco-y-negro'] picture { display: contents; }
+  .collection-poster:not(:nth-child(7n + 1)) .poster-top { order: -1; }
+  .collection-wall .collection-poster[data-art='photo']:not(:nth-child(7n + 1)) .poster-art {
     inset: 0;
     width: 100%;
     height: 100%;
-  }
-  .collection-wall .collection-poster[data-art='futbol']:not(:nth-child(7n + 1)) .poster-art {
-    width: 74%;
-    height: calc(100% - 94px);
-    right: 0;
-    top: 44px;
-  }
-  .collection-wall .collection-poster[data-art='blanco-y-negro']:not(:nth-child(7n + 1)) .poster-art {
-    width: 88%;
-    height: 57%;
-    top: 20%;
-    right: 6%;
   }
   .collection-poster[data-art='blanco-y-negro'] .poster-caption h3 {
     font-size: min(var(--title-size), 17.5cqi);
@@ -556,6 +554,7 @@
     --title-size: clamp(43px, 8vw, 58px);
   }
   .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) .poster-art {
+    position: absolute;
     width: 48%;
     right: 1%;
     top: 20%;
@@ -591,7 +590,7 @@
     max-width: 100%;
   }
   .hero h1 {
-    font-size: clamp(62px, 13.5vw, 83px);
+    font-size: clamp(43px, 13.4vw, 78px);
   }
 }
 @media (max-width: 365px) {

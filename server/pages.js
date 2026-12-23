@@ -1,39 +1,81 @@
 import { load } from 'cheerio/slim';
 import { imageUrl } from '../src/catalog-data.js';
 import { piecePath, sectionPath } from '../src/catalog-paths.js';
-import { colorLabel, designFor, designLabel, initialFinish, quoteFor } from '../src/finishes.js';
+import { colorLabel, designFor, designLabel, initialFinish, pieceKey, quoteFor } from '../src/finishes.js';
 import { fileFor, fileOffer } from '../src/purchase.js';
-import { collectionPanorama, portraitOf, portraitUrl } from '../src/portraits.js';
+import { collectionPanorama, portraitOf } from '../src/portraits.js';
+import { collectionCopy } from '../src/collections.js';
+import { coverImage, imageAlt, initialQuote, posterImage, tileInfo } from '../src/catalog-media.js';
+import { selectionFields } from '../src/product-offer.js';
+import productCopy from './product-copy.json' with { type: 'json' };
 import { icon } from '../src/icons.js';
 
 const site = 'https://capaco3d.com';
 const absolute = path => new URL(path, site).href;
-const images = piece => piece.images.map(imageUrl).filter(Boolean).map(absolute);
+const images = piece => [...new Set([coverImage(piece), ...piece.images.map(imageUrl)].filter(Boolean).map(absolute))];
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const inCollection = (data, section) => data.pieces.filter(p => p.section_id === section.id);
 
-const collections = {
-  'blanco-y-negro': ['Esculturas en blanco y negro impresas en 3D', 'Un gato que se sostiene sobre la cola, una taza en el aire, un ramo de tulipanes y tres corazones bajo un farol. Gira cada pieza y cotízala por separado.'],
-  videojuegos: ['Figuras de videojuegos y soportes para controles en 3D', 'Gira las figuras de Kratos, Mario y Link con Navi para ver sus detalles. Descubre los acabados pintados a mano o elige una carcasa o un soporte para tu control. Imprimimos en Bogotá y enviamos a toda Colombia.'],
-  ingenieria: ['Impresión 3D para ingeniería en Bogotá', 'Cotiza soportes para motores, organizadores de taller y piezas a medida. Envíanos una foto o un croquis con las medidas y los puntos de fijación.'],
-  dragones: ['Dragones impresos en 3D', 'Desde el Dragón de cristal hasta una cría que sale del cascarón. Gira cada figura, prueba los colores y cotiza tu dragón a medida.'],
-  'hogar-decoracion-y-plantas': ['Macetas y decoración impresas en 3D', 'Busca una maceta para tu planta favorita, un jarrón o un organizador para tu escritorio. Elige el color que mejor combine con tu espacio.'],
-  joyas: ['Joyeros y soportes para anillos en 3D', 'Guarda anillos en una lata de sardinas o cuelga tus cadenas de un árbol en miniatura. Explora joyeros, bandejas y organizadores para regalar.'],
-  futbol: ['Escudos de fútbol impresos en 3D', 'Elige el escudo de tu equipo para tu escritorio o para regalar a otro hincha. Revisa los colores y el relieve de cada diseño en el visor.'],
-  personajes: ['Figuras de personajes en 3D', 'Encuentra personajes de anime y videojuegos, criaturas fantásticas y figuras de colección. Gira cada modelo y elige el acabado para tu figura.'],
-  navidad: ['Adornos de Navidad impresos en 3D', 'Descubre esferas, figuras y adornos navideños para el árbol, la mesa o un regalo personalizado. Elige los colores de tu decoración.'],
-  halloween: ['Figuras de Halloween en 3D', 'Explora la calavera y la bruja del gran sombrero desde todos los ángulos. Prueba colores para tu decoración de Halloween.'],
-};
+function pieceCopy(piece, quote) {
+  const record = productCopy[pieceKey(piece)];
+  const file = fileFor(piece);
+  // Changes to a product name in the shop must take effect without a rebuild.
+  if (!record || record.name !== piece.title) {
+    const text = piece.description?.split(/(?<=[.!?])\s+/)[0];
+    return { title: piece.title + ' en 3D', description: [text, quote.unitPrice
+      ? 'Pide tu pieza impresa en Bogotá con envíos a Colombia.'
+      : 'Cotiza tu impresión 3D en Bogotá.'].filter(Boolean).join(' ') };
+  }
+  const { title, summary } = record;
+  if (!quote.unitPrice || (file && piece.sectionSlug === 'blanco-y-negro')) return { title, description: summary };
+  const ending = file ? 'Pide la pieza impresa o descarga el modelo 3D.' : 'Envío gratis en Bogotá.';
+  const description = [summary, ending].join(' ');
+  return { title, description };
+}
 
 export function sitemap(data) {
-  const urls = ['/', '/cotizar/'];
+  const entries = [];
+  const add = (path, sources = []) => {
+    // Only our own public media is verified on this Search Console property.
+    const photos = [...new Set(sources)].filter(src => src?.startsWith('/media/') || src?.startsWith('/colecciones/'));
+    const tags = photos.map(src => '<image:image><image:loc>' + absolute(src) + '</image:loc></image:image>').join('');
+    entries.push('  <url><loc>' + absolute(path) + '</loc>' + tags + '</url>');
+  };
+  add('/');
+  add('/cotizar/');
   for (const section of data.sections) {
     const pieces = inCollection(data, section);
-    if (pieces.length) urls.push(sectionPath(section), ...pieces.map(p => piecePath(section, p)));
+    if (!pieces.length) continue;
+    add(sectionPath(section), pieces.map(p => coverImage(p)).slice(0, 1000));
+    for (const p of pieces) add(piecePath(section, p), [coverImage(p), ...p.images.map(imageUrl)]);
   }
-  // Routes consist only of ASCII slugs. Never use the incoming Host header.
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map(path => '  <url><loc>' + absolute(path) + '</loc></url>').join('\n') + '\n</urlset>\n';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" ' +
+    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + entries.join('\n') + '\n</urlset>\n';
+}
+
+// The home and quote pages use the same catalog snapshot and initial finishes.
+function addExamples($, data) {
+  const strip = $('.print-samples').empty();
+  if (!strip.length) return;
+  for (const key of ['maceta-plantosaurio', 'taza-flotante', 'motor-nema-17']) {
+    const piece = data.pieces.find(p => pieceKey(p) === key);
+    const section = piece && data.sections.find(s => s.id === piece.section_id);
+    if (!section) continue;
+    const quote = initialQuote(piece);
+    if (!quote.unitPrice) continue;
+    const link = $('<a class="print-sample"></a>').attr('href', piecePath(section, piece));
+    link.append($('<img loading="lazy" decoding="async">').attr('src', coverImage(piece)).attr('alt', imageAlt(piece)));
+    link.append($('<h3></h3>').text(piece.title), $('<span></span>').text(quote.size),
+      $('<span></span>').text(quote.label), $('<strong></strong>').text(quote.amount));
+    strip.append(link);
+  }
+  if (strip.children().length) $('.print-examples').removeAttr('hidden');
+}
+
+export function quoteWithExamples(html, data) {
+  const $ = load(html);
+  addExamples($, data);
+  return $.html();
 }
 
 // The homepage stays static. The browser refreshes its cards from the live catalog.
@@ -49,8 +91,8 @@ export function homeWithLinks(html, data) {
     const card = $('<a class="collection-poster"></a>')
       .attr('href', sectionPath(section)).attr('data-art', art || 'photo');
     const panorama = collectionPanorama(art, pieces);
-    const image = $('<img class="poster-art" alt="" loading="lazy">')
-      .attr('src', art ? portraitUrl(art) : imageUrl(cover.images[0]));
+    const image = $('<img class="poster-art" loading="lazy" decoding="async">')
+      .attr('src', posterImage(cover, art)).attr('alt', imageAlt(cover));
     if (panorama) {
       const source = $('<source>').attr('media', panorama.media).attr('srcset', panorama.src);
       card.append($('<picture></picture>').append(source, image));
@@ -58,14 +100,15 @@ export function homeWithLinks(html, data) {
     const top = $('<div class="poster-top"><span class="poster-count"></span><span class="poster-arrow" data-icon="upRight"></span></div>');
     top.find('.poster-count').text(pieces.length + (pieces.length === 1 ? ' pieza' : ' piezas'));
     const caption = $('<div class="poster-caption"></div>')
-      .append($('<h3></h3>').text(section.name), $('<span class="poster-credit"></span>').text(panorama?.caption || cover.title));
+      .append($('<h3></h3>').text(collectionCopy(section).card), $('<span class="poster-credit"></span>').text(panorama?.caption || cover.title));
     wall.append(card.append(top, caption));
   }
+  addExamples($, data);
   $('[data-icon]').each((_, el) => $(el).html(icon($(el).attr('data-icon'))));
   return $.html();
 }
 
-function metadata($, section, pieces, piece, title, description) {
+function metadata($, section, pieces, piece, { title, description }, selection) {
   const path = piece ? piecePath(section, piece) : sectionPath(section);
   const url = absolute(path);
   const cover = piece || pieces[0];
@@ -78,13 +121,23 @@ function metadata($, section, pieces, piece, title, description) {
   $('meta[property="og:title"]').attr('content', pageTitle);
   if (photos.length) {
     $('meta[property="og:image"]').attr('content', photos[0]);
-    $('meta[property="og:image:alt"]').attr('content', cover.title);
+    $('meta[property="og:image:alt"]').attr('content', imageAlt(cover));
   }
   if (!pieces.length) $('meta[name=robots]').attr('content', 'noindex, follow');
   const crumbs = [['Inicio', '/'], [section.name, sectionPath(section)]];
   if (piece) crumbs.push([piece.title, path]);
-  // These are made to order. The workshop quotes size and finish individually.
-  const main = piece ? {
+  const product = piece && selection.quote.unitPrice;
+  if (product) {
+    $('meta[property="og:type"]').attr('content', 'product');
+    $('head').append($('<meta property="product:price:amount">').attr('content', String(selection.quote.unitPrice)),
+      '<meta property="product:price:currency" content="COP">');
+  }
+  const main = product ? {
+    '@type': 'Product', '@id': url + '#pieza', name: piece.title, url, sku: piece.id,
+    image: photos, category: section.name, description: piece.description || description,
+    size: selection.quote.size || undefined,
+    ...selectionFields(url, selection.quote, selection.finish),
+  } : piece ? {
     '@type': 'Service', name: 'Impresión 3D de ' + piece.title, url,
     category: section.name, description, image: photos,
     serviceType: 'Impresión 3D por encargo',
@@ -96,6 +149,7 @@ function metadata($, section, pieces, piece, title, description) {
     mainEntity: { '@type': 'ItemList', numberOfItems: pieces.length,
       itemListElement: pieces.map((p, i) => ({
         '@type': 'ListItem', position: i + 1, name: p.title, url: absolute(piecePath(section, p)),
+        image: coverImage(p) ? absolute(coverImage(p)) : undefined,
       })),
     },
   };
@@ -111,14 +165,14 @@ function metadata($, section, pieces, piece, title, description) {
 
 export function catalogPage(html, data, section, piece) {
   const pieces = inCollection(data, section);
-  const [name, lead] = Object.hasOwn(collections, section.slug) ? collections[section.slug] : [
-    section.name + ' en 3D', 'Explora la colección y cotiza tu pieza en línea. Imprimimos en Bogotá y enviamos a toda Colombia.',
-  ];
+  const category = collectionCopy(section, pieces.length);
+  const current = piece || pieces[0];
+  const design = current && designFor(current);
+  const finish = current && initialFinish(design, current);
+  const quote = current && quoteFor(current, finish);
   const $ = load(html);
-  const title = piece ? piece.title + ' en 3D' : name;
-  const summary = piece ? [piece.description, 'Cotiza tu impresión 3D en Bogotá con envíos a toda Colombia.'].filter(Boolean).join(' ') : lead;
-  metadata($, section, pieces, piece, title, summary);
-  $('link[rel=preload], .hero').remove();
+  metadata($, section, pieces, piece, piece ? pieceCopy(piece, quote) : category, { quote, finish });
+  $('link[rel=preload], .hero, .print-examples').remove();
   $('a[href="#inicio"]').attr('href', '/');
   $('header a[href="#catalogo"]').attr('href', '/#catalogo');
   $('#catalogo').attr('data-section-id', section.id);
@@ -130,24 +184,20 @@ export function catalogPage(html, data, section, piece) {
     trail.append('<span aria-hidden="true">/</span>', $('<a></a>').attr('href', sectionPath(section)).text(section.name));
   } else {
     $('#catalog-title').replaceWith('<h1 id="catalog-title" tabindex="-1"></h1>');
-    $('.gallery-header').after($('<p class="collection-description"></p>').text(lead));
+    $('.gallery-header').after($('<p class="collection-description"></p>').text(category.intro));
   }
   $('#back-collections').replaceWith(trail);
   trail.find('[data-icon]').html(icon('left'));
-  $('#catalog-title').text(section.name).append('<span>.</span>');
+  $('#catalog-title').text(piece ? section.name : category.heading).append('<span>.</span>');
 
   // Real content and navigable links are available even before the 3D viewer loads.
-  const current = piece || pieces[0];
   if (current) {
     $('#exhibit').removeAttr('hidden');
-    $('#stage-image').attr('src', imageUrl(current.images[0])).attr('alt', current.title);
+    $('#stage-image').attr('src', coverImage(current)).attr('alt', imageAlt(current)).attr('fetchpriority', 'high');
     if (piece) $('#feature-title').replaceWith($('<h1 id="feature-title" aria-live="polite"></h1>').text(piece.title));
     else $('#feature-title').append($('<a class="piece-permalink"></a>').attr('href', piecePath(section, current)).text(current.title));
     $('#feature-description').text(current.description || '');
     if (section.slug === 'ingenieria') $('.drawing-quote').removeAttr('hidden');
-    const design = designFor(current);
-    const finish = initialFinish(design, current);
-    const quote = quoteFor(current, finish);
     $('#figure-price .price-amount').text(quote.amount);
     $('#figure-price .price-size').text(quote.size);
     $('#figure-price .price-note').text(quote.note);
@@ -167,7 +217,9 @@ export function catalogPage(html, data, section, piece) {
     $('#index-count').text(String(pieces.length));
     for (const p of pieces) {
       const tile = $('<a class="piece-tile"></a>').attr('href', piecePath(section, p));
-      tile.append($('<img loading="lazy" alt="">').attr('src', imageUrl(p.images[0])), $('<span></span>').text(p.title));
+      const { src, alt, price } = tileInfo(p);
+      tile.append($('<img loading="lazy" decoding="async">').attr('src', src).attr('alt', alt),
+        $('<span></span>').text(p.title), $('<small></small>').text(price));
       $('#piece-strip').append(tile);
     }
   } else $('#catalog-status').text('Aún no hay piezas en esta colección.');

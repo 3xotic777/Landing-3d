@@ -22,8 +22,14 @@ async function renderPhoto(design) {
   const ids = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   ctx.drawImage(photo, 0, 0, canvas.width, canvas.height);
   const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  applyPhotoDesign(image.data, ids, design);
+  ctx.putImageData(image, 0, 0);
+  return canvas.toDataURL('image/webp', .95);
+}
+
+// The static catalog previews and the browser use the same registered regions.
+export function applyPhotoDesign(pixels, ids, design) {
   const palette = design.inks.map(([, hex]) => [1, 3, 5].map((n) => parseInt(hex.slice(n, n + 2), 16)));
-  const pixels = image.data;
   for (let i = 0; i < pixels.length; i += 4) {
     const ink = palette[ids[i] - 1];
     if (!ink) continue;
@@ -31,8 +37,6 @@ async function renderPhoto(design) {
       (.2126 * pixels[i] + .7152 * pixels[i + 1] + .0722 * pixels[i + 2]) / 221));
     for (let ch = 0; ch < 3; ch++) pixels[i + ch] = ink[ch] * light;
   }
-  ctx.putImageData(image, 0, 0);
-  return canvas.toDataURL('image/webp', .95);
 }
 
 export function photoDesign(design) {

@@ -53,11 +53,12 @@ test('Enlaces rastreables y títulos antes de iniciar el visor', () => {
 
 test('La colección y su ficha muestran el mismo precio inicial antes de iniciar el visor', () => {
   for (const $ of [render(section), render(section, one)]) {
-    assert.equal($('#figure-price .price-amount').text(), '$63.000 COP');
+    assert.equal($('#figure-price .price-amount').text(), '$86.000 COP');
     assert.equal($('#figure-price .price-size').text(), '12,4 × 11,1 × 15 cm');
-    assert.equal($('#single-color').attr('aria-pressed'), 'true');
+    assert.equal($('#single-color').attr('aria-pressed'), 'false');
+    assert.equal($('#piece-design').attr('aria-pressed'), 'true');
     assert.equal($('#piece-design').text(), 'Con diseño');
-    assert.match(new URL($('#figure-order').attr('href')).searchParams.get('text'), /\$63\.000 COP/);
+    assert.match(new URL($('#figure-order').attr('href')).searchParams.get('text'), /\$86\.000 COP/);
   }
   const design = designFor(one);
   const next = quoteFor(one, { ...white(), design });

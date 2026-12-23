@@ -2,39 +2,26 @@ import { catalog, el, icon, imageUrl } from './shared.js';
 import { sectionPath, piecePath } from './catalog-paths.js';
 import { hexColors, isStudioPhoto, mountFilaments, showQuote } from './filaments.js';
 import { designFor, engineeringSpec, initialFinish, isEngineering, pieceKey, white } from './finishes.js';
-import { filamentSheet, studioPrint } from './turntable.js';
+import { studioPrint } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
-import { collectionPanorama, portraitOf, portraitUrl } from './portraits.js';
+import { collectionPanorama, portraitOf } from './portraits.js';
+import { catalogSearch, collectionCopy } from './collections.js';
+import { coverImage, imageAlt, posterImage, tileInfo } from './catalog-media.js';
 
 const $ = (id) => document.getElementById(id);
 const modified = (event) => event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
 const pieceCount = (n) => n + (n === 1 ? ' pieza' : ' piezas');
-const normalize = (value) =>
-  value
-    .toLocaleLowerCase('es')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
 const pad = (n) => String(n).padStart(2, '0');
-
-function matches(piece, category, query) {
-  const name = normalize(piece.title + ' ' + category);
-  if (name.includes(query)) return true;
-  const group = engineeringSpec(piece)?.group;
-  if (!group) return false;
-  const extra = group === 'Motores' ? 'soportes para motores' : group;
-  const words = query.split(/[\s-]+/).filter(word => word && !['de', 'para', 'en'].includes(word));
-  const text = (name + normalize(' ' + extra)).replace(/[\s-]/g, '');
-  return words.length > 0 && words.every(word => text.includes(word));
-}
 
 function collectionPoster(section, pieces) {
   const card = el('a', 'collection-poster');
+  const label = collectionCopy(section).card;
   card.href = sectionPath(section);
   card.setAttribute(
     'aria-label',
-    section.name + ', ' + pieceCount(pieces.length),
+    label + ', ' + pieceCount(pieces.length),
   );
   const cover = pieces.find(portraitOf) || pieces[0];
   const portrait = cover && portraitOf(cover);
@@ -42,10 +29,10 @@ function collectionPoster(section, pieces) {
   card.dataset.art = portrait || (cover ? 'photo' : 'empty');
   if (cover) {
     const art = el('img', 'poster-art');
-    art.src = portrait ? portraitUrl(portrait) : imageUrl(cover.images[0]);
+    art.src = posterImage(cover, portrait);
     art.loading = 'lazy';
     art.decoding = 'async';
-    art.alt = '';
+    art.alt = imageAlt(cover);
     if (panorama) {
       const picture = el('picture');
       const source = el('source');
@@ -61,7 +48,7 @@ function collectionPoster(section, pieces) {
   arrow.innerHTML = icon('upRight');
   top.append(arrow);
   const caption = el('div', 'poster-caption');
-  caption.append(el('h3', '', section.name));
+  caption.append(el('h3', '', label));
   if (cover) caption.append(el('span', 'poster-credit', panorama?.caption || cover.title));
   card.append(top, caption);
   return card;
@@ -116,7 +103,7 @@ export function mountGallery(openDetail) {
     $('retry-figure').hidden = !failed;
     if (studio) {
       const view = (photoIndex + 1) + ' / ' + piece.images.length;
-      picture.alt = piece.title + ', vista ' + view;
+      picture.alt = finish.design ? imageAlt(piece, path) : piece.title + ', vista ' + view;
       stagePhoto.setAttribute('aria-label', 'Ver otro ángulo de ' + piece.title);
       $('stage-category').textContent = 'Diseño 3D · ' + view;
       $('figure-hint').textContent = hasAngles ? 'Toca o desliza para cambiar de vista' : '';
@@ -134,8 +121,9 @@ export function mountGallery(openDetail) {
       picture.src = imageUrl(path);
       return;
     }
-    picture.src = imageUrl(path);
-    picture.alt = piece.title + ', foto ' + (photoIndex + 1);
+    const source = finish.design && photoIndex === 0 ? coverImage(piece) : imageUrl(path);
+    picture.src = source;
+    picture.alt = imageAlt(piece, source);
     stagePhoto.setAttribute('aria-label', 'Siguiente fotografía de ' + piece.title);
     $('stage-category').textContent = 'Foto ' + (photoIndex + 1) + ' / ' + piece.images.length;
     $('figure-hint').textContent = hasAngles ? 'Toca o desliza para recorrer las fotos' : 'Fotografía del taller';
@@ -158,7 +146,7 @@ export function mountGallery(openDetail) {
         stagePhoto.hidden = false;
         stagePhoto.disabled = true;
         const requested = finish.design;
-        picture.src = imageUrl(piece.images[0]);
+        picture.src = coverImage(piece);
         try {
           const preview = await photoDesign(requested);
           if (finish.design !== requested || results[selection] !== piece) return;
@@ -167,16 +155,15 @@ export function mountGallery(openDetail) {
           if (finish.design === requested && results[selection] === piece) showPhoto(piece);
           return;
         }
-        picture.alt = piece.title + ', acabado ' + finish.design.name;
+        picture.alt = imageAlt(piece) + ', acabado ' + finish.design.name;
         $('stage-category').textContent = 'Vista del diseño';
         $('figure-hint').textContent = '';
         $('figure-note').textContent = 'Simulación sobre la foto de la pieza. Consulta las fotos originales en la ficha.';
       } else showPhoto(piece);
       return;
     }
-    const portrait = finish.design?.painted ? null : portraitOf(piece);
-    picture.src = portrait ? portraitUrl(portrait) : imageUrl(piece.images[0]);
-    picture.alt = piece.title;
+    picture.src = finish.design ? coverImage(piece) : imageUrl(piece.images[0]);
+    picture.alt = finish.design ? imageAlt(piece) : piece.title;
     stagePhoto.disabled = true;
     stagePhoto.hidden = false;
     stageView.hidden = false;
@@ -253,10 +240,9 @@ export function mountGallery(openDetail) {
       const neighbor = results[(index + results.length + offset) % results.length];
       button.disabled = results.length < 2;
       button.title = neighbor.title;
-      const sheet = filamentSheet(neighbor.model) || (designFor(neighbor)?.studio && pieceKey(neighbor));
       const preview = button.querySelector('img');
-      preview.hidden = !sheet || results.length < 3 || (!piece.model && !design);
-      if (!preview.hidden) preview.src = '/filamentos/vistas/' + sheet + '.webp';
+      preview.hidden = results.length < 3 || (!piece.model && !design);
+      if (!preview.hidden) preview.src = coverImage(neighbor);
     }
     Array.from(strip.children).forEach((tile, i) => {
       if (i === index) tile.setAttribute('aria-current', 'true');
@@ -343,7 +329,8 @@ export function mountGallery(openDetail) {
 
   function render() {
     viewedPiece = null;
-    const query = normalize(search.value.trim());
+    const query = search.value.trim();
+    const matches = query && catalogSearch(query);
     const legacy = hasLegacyRoute();
     const [scope, requestedKey] = legacy
       ? location.hash.slice('#catalogo/'.length).split('/')
@@ -355,12 +342,15 @@ export function mountGallery(openDetail) {
     $('back-collections').hidden = overview;
     const heading = query
       ? 'Resultados'
-      : section?.name || (all ? 'Todas las piezas' : 'Colecciones');
+      : section && !requestedKey ? collectionCopy(section).heading
+        : section?.name || (all ? 'Todas las piezas' : 'Colecciones');
     $('catalog-title').replaceChildren(
       document.createTextNode(heading),
       el('span', '', '.'),
     );
     $('gallery-context').hidden = !overview;
+    const intro = document.querySelector('.collection-description');
+    if (intro) intro.hidden = Boolean(query || legacy);
     exhibit.hidden = overview;
     filters.hidden = section?.slug !== 'ingenieria' || Boolean(query || requestedKey);
     status.replaceChildren();
@@ -374,7 +364,7 @@ export function mountGallery(openDetail) {
       return;
     }
     results = query
-      ? pieces.filter(p => matches(p, categoryOf(p)?.name || '', query))
+      ? pieces.filter(p => matches(p, categoryOf(p), engineeringSpec(p)?.group))
       : section
         ? pieces.filter((p) => p.section_id === section.id)
         : pieces;
@@ -430,12 +420,12 @@ export function mountGallery(openDetail) {
       const tile = el('a', 'piece-tile');
       tile.href = linkTo(p);
       const img = el('img');
-      img.alt = '';
-      img.src = imageUrl(p.images[0]);
-      if (designFor(p)?.studio) img.className = 'sculpture-thumb';
+      const { src, alt, price } = tileInfo(p);
+      img.alt = alt;
+      img.src = src;
       img.loading = 'lazy';
       img.decoding = 'async';
-      tile.append(img, el('span', '', p.title));
+      tile.append(img, el('span', '', p.title), el('small', '', price));
       // Preserve normal link behavior on product pages and for new tabs.
       tile.onclick = (event) => {
         if (event.button !== 0 || modified(event)) return;
@@ -448,7 +438,7 @@ export function mountGallery(openDetail) {
     strip.replaceChildren(...thumbs);
     strip.scrollTo(0, 0);
     // Typing rerenders results on every keystroke. Only measure actual browsing.
-    if (!query) measureCollection(heading);
+    if (!query) measureCollection(section?.name || heading);
     if (requested >= 0) {
       const piece = results[requested];
       const design = legacy && designFor(piece);

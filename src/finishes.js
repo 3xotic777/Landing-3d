@@ -19,7 +19,7 @@ export function engineeringSpec(piece) {
 }
 
 export function initialFinish(design, piece) {
-  if (!isEngineering(piece)) return design?.defaultDesign ? { ...white(), design } : white();
+  if (!isEngineering(piece)) return design ? { ...white(), design } : white();
   const color = engineeringSpec(piece)?.color;
   const slot = colors.findIndex(([name]) => name === color);
   return { mix: false, slots: [Math.max(0, slot)] };

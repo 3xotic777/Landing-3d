@@ -2,6 +2,7 @@ import { catalog, el, icons, imageUrl, supabaseUrl, whatsapp } from './shared.js
 import { colors, formatCOP, isEngineering, pieceKey } from './finishes.js';
 import { filamentSheet, orderThumbnail } from './turntable.js';
 import { photoDesign } from './photo-design.js';
+import { coverImage, imageAlt } from './catalog-media.js';
 import { piecePath } from './catalog-paths.js';
 import { paymentAvailable, payments } from './payment-api.js';
 import {
@@ -52,7 +53,8 @@ async function prepare() {
   $('kind').textContent = digital ? 'Descarga digital' : 'Impresión 3D por encargo';
   $('title').textContent = piece.title;
   $('finish').textContent = quote.label;
-  $('image').src = imageUrl(piece.images[0]);
+  $('image').src = item.finish?.design || digital ? coverImage(piece) : imageUrl(piece.images[0]);
+  $('image').alt = item.finish?.design || digital ? imageAlt(piece) : piece.title;
   $('dimensions').textContent = quote.size;
   $('delivery').hidden = $('delivery').disabled = $('units').hidden = digital;
   $('phone-field').hidden = fields.phone.disabled = digital;

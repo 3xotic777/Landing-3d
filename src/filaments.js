@@ -2,6 +2,7 @@ import { el } from './shared.js';
 import { colorLabel, colors, designFor, designLabel, quoteFor, white } from './finishes.js';
 import { fileFor, fileOffer, purchaseUrl } from './purchase.js';
 import { paymentAvailable } from './payment-api.js';
+import { selectionFields } from './product-offer.js';
 
 const combinations = [
   ['Marea', [3, 2]], ['Atardecer', [4, 5, 6]], ['Aurora', [1, 3, 2, 0]],
@@ -13,8 +14,27 @@ export function isStudioPhoto(piece, path) {
 }
 export const hexColors = ({ slots, design }) => design
   ? design.inks.map(([, hex]) => hex) : slots.map((i) => colors[i][1]);
+
+// A search or a carousel can display a different item under the same URL.
+// Never transfer that price to the canonical product.
+function updateOffer(piece, quote, finish) {
+  if (document.getElementById('catalogo').dataset.pieceId !== piece.id) return;
+  const script = document.querySelector('script[type="application/ld+json"]');
+  if (!script) return;
+  const graph = JSON.parse(script.textContent);
+  const product = graph['@graph']?.find(item => item['@type'] === 'Product' && item.sku === piece.id);
+  if (!product) return;
+  Object.assign(product, selectionFields(product.url, quote, finish));
+  script.textContent = JSON.stringify(graph).replace(/</g, '\\u003c');
+  document.querySelectorAll('meta[property^="product:price:"]').forEach(meta => {
+    if (!quote.unitPrice) meta.removeAttribute('content');
+    else meta.content = meta.getAttribute('property').endsWith(':amount') ? String(quote.unitPrice) : 'COP';
+  });
+}
+
 export function showQuote(id, piece, finish) {
   const quote = quoteFor(piece, finish);
+  if (id === 'figure') updateOffer(piece, quote, finish);
   const price = document.getElementById(id + '-price');
   price.querySelector('.price-amount').textContent = quote.amount;
   price.querySelector('.price-size').textContent = quote.size;

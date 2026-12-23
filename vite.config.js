@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 import { readFile } from 'node:fs/promises';
 import { matchPath, publicCatalog, respond } from './server/catalog.js';
-import { homeWithLinks } from './server/pages.js';
+import { homeWithLinks, quoteWithExamples } from './server/pages.js';
+let buildCatalog;
 
 function catalogMiddleware(template) {
   return (req, res, next) => {
@@ -15,8 +16,9 @@ export default defineConfig({
   plugins: [{
     name: 'catalogo',
     async transformIndexHtml(html, ctx) {
-      if (ctx.path !== '/index.html' || ctx.server) return;
-      return homeWithLinks(html, await publicCatalog());
+      if (ctx.path !== '/index.html' && ctx.path !== '/cotizar/index.html') return;
+      const data = ctx.server ? await publicCatalog() : await (buildCatalog ??= publicCatalog());
+      return ctx.path === '/index.html' ? homeWithLinks(html, data) : quoteWithExamples(html, data);
     },
     configureServer(server) {
       server.middlewares.use(catalogMiddleware(async () =>
