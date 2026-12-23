@@ -39,7 +39,7 @@ export function paymentBody(order) {
   const items = [{
     title: order.title + ' · ' + order.finish,
     description: order.kind === 'digital' ? 'Archivo descargable para impresión 3D, sin envío' :
-      order.size + ' · Impresión 3D en Bogotá',
+      order.size + ' · Impresión 3D en Colombia',
     quantity: order.quantity,
     unit_price: String(order.unit_price),
   }];

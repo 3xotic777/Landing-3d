@@ -70,6 +70,7 @@ test('El servidor usa tarifas propias, cobra un solo envío y valida destino e i
   const outside = orderFrom(national, piece);
   assert.equal(outside.shipping, 10000);
   const mp = paymentBody(outside);
+  assert.match(mp.items[0].description, /Impresión 3D en Colombia/);
   assert.equal(mp.total_amount, '48000');
   assert.equal(mp.items.length, 2);
   assert.equal(mp.items.reduce((sum, i) => sum + i.quantity * Number(i.unit_price), 0), outside.total);

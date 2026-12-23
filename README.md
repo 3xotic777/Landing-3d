@@ -70,6 +70,8 @@ Al entrar en una colección se abre la primera figura. Cada pieza recuerda su se
 
 Los precios del catálogo «Con diseño» se guardan en `src/piece-prices.json` con la misma clave de modelo o foto que en `src/piece-designs.json`. Cada entrada tiene la medida de referencia (`size`) y los importes enteros en COP por unidad con impuestos incluidos. Usa `single` para cualquier color individual y `design` o `painted` para el acabado especial. «Combinar» y las piezas sin tarifa muestran «A cotizar». Las 16 piezas adicionales de Ingeniería usan `src/engineering-prices.json`. El envío se cobra una vez por pedido físico. Es gratis en Bogotá D.C. y cuesta $10.000 en el resto de Colombia.
 
+El plazo de 5 a 15 días hábiles incluye fabricación y entrega desde la aprobación del pago. No aplica a descargas. La información del producto identifica al taller como fabricante de la pieza impresa y usa la referencia de catálogo de cada pieza. En los datos de envío se publica el rango de tarifas de Colombia y la estimación total. Si cambian los plazos, revisa `src/finishes.js`, la portada y las preguntas de cotización.
+
 ### Pedidos y descargas
 
 La página `/pago/` y la función de Supabase `mercado-pago` comparten las mismas reglas de precios. El servidor consulta la ficha, verifica la selección, recalcula el total y rechaza diferencias antes de solicitar una orden. La tienda mantiene las consultas por WhatsApp cuando el cobro en línea está desactivado. En `/admin/`, la pestaña Pedidos permite consultar el estado, ver la entrega y volver a verificar el pago. Solo se deben despachar pedidos aprobados.

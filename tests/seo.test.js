@@ -56,6 +56,17 @@ test('La ficha, la colección y el mapa enlazan la misma imagen con diseño y la
   assert.equal($('meta[property="og:image"]').attr('content'), product.image[0]);
   assert.equal(product.image[0], 'https://capaco3d.com' + src);
   assert.equal(product['@type'], 'Product');
+  assert.equal(product.brand.name, store.name);
+  assert.equal(product.manufacturer['@id'], store['@id']);
+  assert.equal(product.mpn, maceta.id);
+  const shipping = product.offers.shippingDetails;
+  assert.equal(shipping.shippingDestination.addressCountry, 'CO');
+  assert.equal(shipping.shippingRate.minValue, 0);
+  assert.equal(shipping.shippingRate.maxValue, 10000);
+  assert.match(shipping.description, /gratis en Bogotá/);
+  assert.match(shipping.deliveryTime.description, /5 a 15 días hábiles/);
+  assert.ok($('#figure-price .price-note').text().includes(shipping.deliveryTime.description));
+  assert.doesNotMatch($('#figure-file').text(), /días/);
   assert.equal(product.offers.price, 56000);
   assert.equal(product.offers.priceCurrency, 'COP');
   assert.equal(product.offers.seller['@id'], store['@id']);

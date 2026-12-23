@@ -1,5 +1,5 @@
 import { catalog, el, icons, imageUrl, supabaseUrl, whatsapp } from './shared.js';
-import { colors, formatCOP, isEngineering, pieceKey } from './finishes.js';
+import { colors, deliveryEstimate, formatCOP, isEngineering, pieceKey } from './finishes.js';
 import { filamentSheet, orderThumbnail } from './turntable.js';
 import { photoDesign } from './photo-design.js';
 import { coverImage, imageAlt } from './catalog-media.js';
@@ -57,6 +57,8 @@ async function prepare() {
   $('image').alt = item.finish?.design || digital ? imageAlt(piece) : piece.title;
   $('dimensions').textContent = quote.size;
   $('delivery').hidden = $('delivery').disabled = $('units').hidden = digital;
+  $('delivery-estimate').hidden = digital;
+  $('delivery-estimate').textContent = digital ? '' : deliveryEstimate;
   $('phone-field').hidden = fields.phone.disabled = digital;
   $('email-field').classList.toggle('wide', digital);
   $('package').hidden = $('digital-notes').hidden = !digital;
@@ -234,7 +236,7 @@ async function result() {
         paid: digital ? validProof(proof)
           ? 'Tu archivo está listo. Descomprime el ZIP y abre el modelo en el laminador de tu impresora.'
           : 'Vuelve al navegador con el que iniciaste la compra o usa tu enlace privado. Si no lo tienes, escríbenos con la referencia.'
-          : 'Recibimos tu pedido. Nos pondremos en contacto para coordinar la entrega.',
+          : 'Recibimos tu pedido. ' + deliveryEstimate + ' Nos pondremos en contacto para coordinar la entrega.',
         created: 'Mercado Pago aún no confirma el cobro. Si ya pagaste, espera la confirmación antes de volver a intentarlo.',
         pending: 'Mercado Pago está verificando tu pago. Conserva esta página para consultar el resultado.',
         failed: 'No se aprobó el cobro. Puedes volver al catálogo y elegir otro medio de pago.',

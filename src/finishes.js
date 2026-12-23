@@ -40,6 +40,7 @@ export function designFor(piece) {
 const pesos = new Intl.NumberFormat('es-CO');
 export const formatCOP = value => '$' + pesos.format(value) + ' COP';
 export const shippingNote = 'Envío gratis en Bogotá. Al resto de Colombia, $10.000 por pedido.';
+export const deliveryEstimate = 'Entrega estimada en 5 a 15 días hábiles desde la aprobación del pago.';
 
 export function quoteFor(piece, finish) {
   const key = pieceKey(piece);
@@ -51,7 +52,7 @@ export function quoteFor(piece, finish) {
   const rate = mix ? null : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
   const amount = rate ? formatCOP(rate) : 'A cotizar';
   const size = rates?.size || engineeringSpec(piece)?.size || '';
-  const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote
+  const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + deliveryEstimate
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';
 

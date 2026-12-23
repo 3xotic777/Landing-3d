@@ -51,6 +51,7 @@ main h2, legend { font: 700 1.86rem/1.08 var(--display); letter-spacing: -.015em
 .grand strong { font: 700 clamp(24px, 2.4vw, 32px)/1.12 var(--display); }
 #total { color: var(--turq); }
 .totals small { display: block; margin-top: 5px; text-align: right; }
+#delivery-estimate { margin-top: 18px; font-size: .94rem; color: var(--ivory); line-height: 1.5; }
 .package-info, #technical-note {
   display: flex;
   gap: 14px;

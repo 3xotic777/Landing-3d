@@ -134,6 +134,8 @@ function metadata($, section, pieces, piece, { title, description }, selection) 
   }
   const main = product ? {
     '@type': 'Product', '@id': url + '#pieza', name: piece.title, url, sku: piece.id,
+    brand: { '@type': 'Brand', name: 'Capa a Capa 3D' },
+    manufacturer: { '@id': site + '/#taller' }, mpn: piece.id,
     image: photos, category: section.name, description: piece.description || description,
     size: selection.quote.size || undefined,
     ...selectionFields(url, selection.quote, selection.finish),
