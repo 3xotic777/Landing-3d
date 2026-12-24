@@ -241,6 +241,16 @@
 #design-legend i { grid-row: span 2; width: 17px; height: 17px; margin-top: 2px; border-radius: 50%; border: 1px solid #ffffff55; }
 #design-legend strong { color: var(--ivory); font-size: .8rem; }
 #design-legend span { grid-column: 2; font-size: .75rem; line-height: 1.25; color: #c5bdad; }
+/* Keep the longer palettes in pairs on small phones. */
+@container finish-options (min-width: 210px) and (max-width: 266px) {
+  #design-legend:has(li:nth-child(6)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 8px;
+    overflow-wrap: anywhere;
+  }
+  #design-legend:has(li:nth-child(6)) li { grid-template-columns: 14px 1fr; column-gap: 5px; }
+  #design-legend:has(li:nth-child(6)) i { width: 14px; height: 14px; }
+}
 .inspect-finish:focus-visible { outline: 3px solid var(--turq); outline-offset: 2px; }
 @container finish-options (max-width: 320px) {
   .finish-modes { display: flex; gap: 0; }
@@ -391,6 +401,16 @@
   #piece-prev { left: 7px; }
   #piece-next { right: 7px; }
   .stage-readout { inset: 10px 9px auto; }
+  /* Keep the edges of the sculpture and the close-up clear of the arrows. */
+  .night-studio.has-interior .stage-readout {
+    inset: 6px 49px auto;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .night-studio.has-interior .figure-arrow { top: 6px; }
+  .night-studio.has-interior #stage-view .turntable { padding-top: 45px; }
   .figure-index { margin-top: 18px; }
 }
 @media (max-width: 440px) {

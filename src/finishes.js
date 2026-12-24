@@ -66,7 +66,7 @@ export function quoteFor(piece, finish) {
     : (mix ? 'Combinación · ' : 'Un color · ') + colorLabel(finish);
   let message = 'Hola, quiero cotizar «' + piece.title + '». ' + label + '.';
   if (design && !design.painted) {
-    message += (whiteBaseOnly ? ' El acabado combina ' : ' Los filamentos son ') +
+    message += (whiteBaseOnly || design.inks.length > 4 ? ' El acabado combina ' : ' Los filamentos son ') +
       design.inks.map(([ink, , zone]) => ink + ' (' + zone + ')').join(', ') + '.';
   }
   if (mix && finish.slots.length > 1) message += ' De la base a la parte superior.';

@@ -83,11 +83,13 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   if (!path) throw new Error('Vista no disponible');
   const sheet = new Image();
   const zoom = design?.painted?.zoom;
+  // Keep the same resolution for both cameras if the screen turns between taps.
+  const mobile = (zoom || design?.mobileSheet) && matchMedia('(max-width: 760px)').matches;
+  const designFile = design && design.key + (mobile ? '-movil' : '') + '.webp';
   if (zoom) {
-    const suffix = matchMedia('(max-width: 760px)').matches ? '-movil' : '';
-    sheet.src = '/disenos/pintados/' + design.key + suffix + '.webp';
+    sheet.src = '/disenos/pintados/' + designFile;
   } else {
-    sheet.src = design ? '/disenos/' + design.key + '.webp' : (colors ? '/filamentos/' : '/giros/') + path + '.webp';
+    sheet.src = design ? '/disenos/' + designFile : (colors ? '/filamentos/' : '/giros/') + path + '.webp';
   }
   await sheet.decode();
 
@@ -133,7 +135,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
         const image = new Image();
         button.disabled = true;
         button.lastElementChild.textContent = 'Cargando…';
-        image.src = '/disenos/detalle/' + design.key + '.webp';
+        image.src = '/disenos/detalle/' + designFile;
         try {
           await image.decode();
           detail = image;

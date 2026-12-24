@@ -398,6 +398,58 @@ test('La portada y el giro de la Niña de las flores conservan los colores de ca
   }
 });
 
+test('Los personajes a todo color conservan sus precios y las dos cámaras en cada resolución', async () => {
+  const meta = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url))).metadata();
+  for (const key of ['frieren', 'gato-mago', 'arquera-elfa', 'calavera-con-audifonos']) {
+    const piece = { model: 'giro/' + key, title: key };
+    const design = designFor(piece);
+    const quote = quoteFor(piece, initialFinish(design, piece));
+    assert.ok(design.detailView && design.mobileSheet);
+    assert.ok(new Set(design.inks.map(([, hex]) => hex)).size >= 8);
+    assert.equal(quote.variant, 'design');
+    assert.equal(quote.unitPrice, prices[key].design);
+    assert.equal(quoteFor(piece, white()).unitPrice, prices[key].single);
+    assert.equal(quoteFor(piece, { mix: true, slots: [1, 3] }).unitPrice, null);
+    const message = new URL(quote.href).searchParams.get('text');
+    assert.doesNotMatch(message, /filamentos/i);
+    for (const [name, , part] of design.inks) assert.ok(message.includes(name + ' (' + part + ')'));
+    const cover = await meta('media/' + key + '-diseno');
+    assert.ok(cover.hasAlpha && cover.width === cover.height && cover.width >= 1200);
+    let previous = cover.width;
+    for (const suffix of ['', '-movil']) {
+      const main = await meta('disenos/' + key + suffix);
+      const close = await meta('disenos/detalle/' + key + suffix);
+      assert.deepEqual([close.width, close.height], [main.width, main.height]);
+      assert.ok(main.hasAlpha && close.hasAlpha);
+      const size = main.width / 6;
+      assert.ok(Number.isInteger(size) && size === main.height / 4);
+      assert.ok(size >= 700 && size < previous);
+      previous = size;
+    }
+  }
+});
+
+test('El cuero y los dos bordes dorados de las botas de Frieren empiezan debajo de cada media', async () => {
+  const cover = new URL('../public/media/frieren-diseno.webp', import.meta.url);
+  const rgb = await sharp(readFileSync(cover)).resize(600).removeAlpha().raw().toBuffer();
+  // Cada caña tiene una inclinación distinta. Recorrer el centro de ambas de arriba hacia abajo.
+  for (const [x, top] of [[201, 459], [272, 463]]) {
+    const at = y => rgb.subarray((y * 600 + x) * 3, (y * 600 + x) * 3 + 3);
+    for (const y of [top - 20, top - 9]) {
+      const [red, green, blue] = at(y);
+      assert.ok(red < 70 && green < red && blue > green && blue > red * .8, 'Media ciruela antes del puño');
+    }
+    for (const y of [top, top + 16]) {
+      const [red, green, blue] = at(y);
+      assert.ok(red > 145 && green > 82 && green > blue * 1.3, 'Ribete dorado');
+    }
+    for (const y of [top + 9, top + 26]) {
+      const [red, green, blue] = at(y);
+      assert.ok(red > green * 1.4 && red > blue * 1.6, 'Cuero marrón');
+    }
+  }
+});
+
 test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por imagen', () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   for (const slug of ['kratos', 'link-hyrule', 'jefe-maestro', 'sonic-clasico', 'mario-clasico', 'kirby']) {

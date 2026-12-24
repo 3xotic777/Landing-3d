@@ -26,7 +26,13 @@ async function renderTurntable(key) {
 
 // A separately rendered color portrait can accompany an unpainted gallery image.
 // Keep the original studio shot instead of extracting a smaller transparent frame.
-const studioCovers = new Map([['angel-del-ocaso', 'angel-del-ocaso-blanco']]);
+const studioCovers = new Map([
+  ['angel-del-ocaso', 'angel-del-ocaso-blanco'],
+  ['arquera-elfa', 'arquera-elfa'],
+  ['calavera-con-audifonos', 'calavera-con-audifonos'],
+  ['frieren', 'frieren'],
+  ['gato-mago', 'gato-mago'],
+]);
 const previews = {};
 for (const [key, design] of Object.entries(designs)) {
   if (design.defaultDesign) continue;

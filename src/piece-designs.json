@@ -114,26 +114,61 @@
     "inks": [
       [
         "Esmeralda",
-        "#16865A",
-        "Capucha, capa y túnica"
+        "#038157",
+        "Capucha y capa"
       ],
       [
-        "Marfil cálido",
-        "#FFDCB4",
-        "Piel, mangas y calzas"
+        "Verde bosque",
+        "#064B44",
+        "Túnica y mangas"
       ],
       [
-        "Cuero cobrizo",
-        "#81472F",
-        "Hombreras, brazales, guantes, botas, carcaj y arco"
+        "Trigo",
+        "#F0B849",
+        "Trenzas"
+      ],
+      [
+        "Durazno",
+        "#F6BF99",
+        "Rostro y orejas"
+      ],
+      [
+        "Turquesa",
+        "#17BDAD",
+        "Ojos y broche"
       ],
       [
         "Oro",
-        "#F3AF36",
-        "Trenzas, grabados, cuerda y plumas de las flechas"
+        "#F6BB48",
+        "Hojas y ribetes"
+      ],
+      [
+        "Cuero",
+        "#833E25",
+        "Botas y brazales"
+      ],
+      [
+        "Nogal",
+        "#69311C",
+        "Arco y carcaj"
+      ],
+      [
+        "Carmesí",
+        "#CE1934",
+        "Plumas de flecha"
+      ],
+      [
+        "Musgo",
+        "#609334",
+        "Hojas de la base"
       ]
     ],
-    "name": "Arquera del bosque"
+    "name": "Arquera del bosque",
+    "detailView": "Trenzas, broche, bordados dorados, arco y carcaj de la arquera",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
   },
   "bandeja-gato-dormido": {
     "inks": [
@@ -266,27 +301,52 @@
   "calavera-con-audifonos": {
     "inks": [
       [
+        "Hueso",
+        "#F5DFC4",
+        "Cráneo y mandíbula"
+      ],
+      [
         "Marfil",
-        "#FFF0D5",
-        "Cráneo y dientes"
+        "#FFF8E7",
+        "Dientes"
+      ],
+      [
+        "Índigo",
+        "#16142F",
+        "Cuencas y nariz"
       ],
       [
         "Grafito",
-        "#191F2A",
-        "Audífonos y cavidades"
+        "#222039",
+        "Almohadillas"
       ],
       [
-        "Turquesa",
-        "#08CEC0",
+        "Violeta",
+        "#6732C9",
+        "Auriculares"
+      ],
+      [
+        "Cian",
+        "#00D5D4",
         "Aros y diadema"
       ],
       [
-        "Cobre",
-        "#E38C40",
-        "Emblemas de los auriculares"
+        "Azul petróleo",
+        "#05607D",
+        "Grieta de la frente"
+      ],
+      [
+        "Naranja",
+        "#FF6B23",
+        "Cruces en relieve"
       ]
     ],
-    "name": "Frecuencia ósea"
+    "name": "Frecuencia ósea",
+    "detailView": "Cuencas, grieta, dientes y cruces de los audífonos en relieve",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
   },
   "cuenco": {
     "inks": [
@@ -839,27 +899,62 @@
   "frieren": {
     "inks": [
       [
-        "Plata",
-        "#F1EFF3",
-        "Cabello y capa"
+        "Plata lunar",
+        "#E1E1F4",
+        "Cabello y cejas"
       ],
       [
-        "Marfil cálido",
-        "#FFDCB9",
-        "Rostro, orejas y manos"
+        "Marfil",
+        "#FFF4DD",
+        "Vestido y capa"
       ],
       [
-        "Azul petróleo",
-        "#174A68",
-        "Cofre, botas y pupilas"
+        "Durazno",
+        "#F6BD96",
+        "Rostro y manos"
+      ],
+      [
+        "Jade",
+        "#00A47A",
+        "Iris de los ojos"
+      ],
+      [
+        "Ciruela",
+        "#302135",
+        "Medias y cuello"
+      ],
+      [
+        "Cuero coñac",
+        "#8D432C",
+        "Botas y correas"
       ],
       [
         "Oro",
-        "#FFBF2F",
-        "Bastón y bordados"
+        "#FFC43D",
+        "Ribetes y monedas"
+      ],
+      [
+        "Carmesí",
+        "#B30D34",
+        "Bastón y broche"
+      ],
+      [
+        "Caoba",
+        "#A14223",
+        "Tablas del cofre"
+      ],
+      [
+        "Azul noche",
+        "#24203B",
+        "Marco del cofre"
       ]
     ],
-    "name": "Maga de los grimorios"
+    "name": "Maga de los grimorios",
+    "detailView": "Rostro de Frieren, bastón, cofre y botas con ribetes dorados",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
   },
   "furia-luminosa": {
     "inks": [
@@ -940,27 +1035,62 @@
   "gato-mago": {
     "inks": [
       [
-        "Violeta",
-        "#7224DB",
-        "Capucha y túnica"
+        "Violeta real",
+        "#7720D0",
+        "Capucha y capa"
       ],
       [
-        "Crema cálido",
-        "#FFDDB0",
-        "Pelaje y páginas del libro"
+        "Miel",
+        "#D29559",
+        "Pelaje atigrado"
+      ],
+      [
+        "Crema",
+        "#FFE6BF",
+        "Patas y páginas"
+      ],
+      [
+        "Ámbar",
+        "#FFA326",
+        "Iris y orbe"
       ],
       [
         "Oro",
-        "#FFC328",
-        "Iris, orbe, puños y hebilla"
+        "#FFC237",
+        "Ribetes y hebilla"
       ],
       [
-        "Tinta profunda",
-        "#191526",
-        "Pupilas, bastón, encuadernación, cinturón y peana"
+        "Turquesa",
+        "#05C7C0",
+        "Broche y frasco"
+      ],
+      [
+        "Granate",
+        "#A3153B",
+        "Tapa del libro"
+      ],
+      [
+        "Zafiro",
+        "#2265ED",
+        "Frasco azul"
+      ],
+      [
+        "Castaño",
+        "#71311F",
+        "Bastón y cinturón"
+      ],
+      [
+        "Tinta",
+        "#251A37",
+        "Pupilas y base"
       ]
     ],
-    "name": "Hechicero del ámbar"
+    "name": "Hechicero del ámbar",
+    "detailView": "Ojos del gato, bastón, libro abierto, broche y luna en el reverso de la capa",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
   },
   "gato-personaje": {
     "inks": [
