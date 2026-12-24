@@ -18,6 +18,7 @@
   color: #272722;
   background: radial-gradient(ellipse at 49% 38%, #f3efe5, var(--studio) 82%);
 }
+.stage-viewport { display: contents; }
 .stage-readout {
   position: absolute;
   z-index: 2;
@@ -89,6 +90,19 @@
 @media (min-width: 961px) {
   .night-studio #stage-view .turntable { padding-inline: 4%; }
   .night-studio #stage-view .turntable label { max-width: calc(100% - 212px); }
+  /* A long palette can be taller than a laptop screen. Keep the studio
+     view and its controls together while the buyer reads the finishes. */
+  .figure-studio:has(.night-studio), .figure-stage.night-studio { overflow: clip; }
+  .figure-studio:has(#piece-design[aria-pressed="true"]) .night-studio .stage-viewport {
+    display: grid;
+    place-items: center;
+    position: sticky;
+    align-self: start;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    max-height: max(350px, 100svh - 20px);
+  }
 }
 /* Leave the silhouettes clear of the carousel controls, even on narrow screens. */
 #stage-view:has(.pleated-bowl) { padding-top: 36px; background: transparent; }
