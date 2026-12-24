@@ -213,6 +213,12 @@ export function catalogPage(html, data, section, piece) {
     }
     $('#single-color').attr('aria-pressed', String(!finish.design));
     $('#mix-colors').attr('aria-pressed', 'false');
+    if (design?.whiteBaseOnly) {
+      $('#single-color').text('En blanco');
+      $('#mix-colors, #swatches').attr('hidden', '');
+    }
+    if (design?.darkStudio) $('.figure-stage').addClass('night-studio');
+    if (finish.design?.note) $('#figure-note').text(finish.design.note);
     if (design) $('#piece-design').removeAttr('hidden').text(designLabel(design))
       .attr('aria-pressed', String(Boolean(finish.design)));
     $('#finish-name').text(finish.design?.name || colorLabel(finish));

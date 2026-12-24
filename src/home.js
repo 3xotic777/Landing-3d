@@ -61,6 +61,7 @@ let current, currentFinish, currentCategory;
 function describeDetail(photo) {
   let label = currentCategory;
   if (photo && designFor(current)?.painted) label += ' · Foto de referencia';
+  if (photo && designFor(current)?.darkStudio) label += ' · Vista digital';
   if (!photo && currentFinish.design?.photo === 'studio') label += ' · Simulación del diseño';
   $('detail-category').textContent = label;
 }
@@ -93,9 +94,12 @@ function showPhoto(path) {
     rotate.setAttribute('aria-pressed', 'false');
   }
 }
+function firstPhoto() {
+  return (currentFinish.design?.whiteBaseOnly && current.images[1]) || current.images[0];
+}
 async function rotateModel(button) {
   if (display.active) {
-    showPhoto(current.images[0]);
+    showPhoto(firstPhoto());
     return;
   }
   button.disabled = true;
@@ -110,7 +114,7 @@ async function rotateModel(button) {
       .querySelectorAll('button')
       .forEach((b) => b.setAttribute('aria-pressed', 'false'));
   } catch {
-    showPhoto(current.images[0]);
+    showPhoto(firstPhoto());
     button.textContent = 'Reintentar vista 3D';
   }
 }
@@ -118,6 +122,7 @@ function detail(piece, category, finish) {
   current = piece;
   currentFinish = finish;
   currentCategory = category;
+  $('detail-picture').classList.toggle('night-studio', Boolean(designFor(piece)?.darkStudio));
   $('detail-title').textContent = piece.title;
   $('detail-description').textContent = piece.description;
   $('detail-credit').textContent = piece.credit
@@ -152,7 +157,7 @@ function detail(piece, category, finish) {
       b.onclick = () => showPhoto(path);
       $('detail-thumbs').append(b);
     });
-  showPhoto(piece.images[0]);
+  showPhoto(firstPhoto());
   dialog.showModal();
   if (finish.design && piece.model) rotateModel($('rotate'));
   if (finish.design?.photo) {

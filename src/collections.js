@@ -27,7 +27,7 @@ const sections = {
   personajes: {
     card: 'Personajes 3D',
     heading: 'Figuras 3D de anime, videojuegos y fantasía',
-    intro: 'Encuentra a Frieren junto al cofre, a Goku en Namek y a Paimon sobre una base de estrellas. Puedes pedir tu figura con el diseño de la imagen o en un solo color para pintarla.',
+    intro: 'Gira el Ángel del ocaso para ver sus alas y su corazón de ámbar. También encontrarás a Frieren, Goku y Paimon. Pide tu figura con diseño, en un solo color para pintarla o descarga el modelo 3D.',
     description: 'Figuras de colección impresas en 3D. Descubre a Goku, Frieren, Kuromi y más personajes. Pide tu figura en Colombia o descarga el modelo para imprimir.',
   },
   navidad: {

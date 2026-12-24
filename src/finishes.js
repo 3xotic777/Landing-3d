@@ -47,9 +47,11 @@ export function quoteFor(piece, finish) {
   const rates = Object.hasOwn(prices, key) ? prices[key] : null;
   const { mix } = finish;
   const design = isEngineering(piece) ? null : finish.design;
+  const whiteBaseOnly = designs[key]?.whiteBaseOnly;
+  const unsupported = whiteBaseOnly && !design && (finish.slots.length !== 1 || finish.slots[0] !== 0);
   // A custom mix needs a quote even while only its first color is selected.
   const variant = design?.painted ? 'painted' : design ? 'design' : 'single';
-  const rate = mix ? null : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
+  const rate = mix || unsupported ? null : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
   const amount = rate ? formatCOP(rate) : 'A cotizar';
   const size = rates?.size || engineeringSpec(piece)?.size || '';
   const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + deliveryEstimate
@@ -57,10 +59,12 @@ export function quoteFor(piece, finish) {
     : 'Consulta el precio de esta pieza por WhatsApp.';
 
   const label = design ? designLabel(design) + ' · ' + design.name
+    : whiteBaseOnly && rate ? 'En blanco · Sin diseño'
     : (mix ? 'Combinación · ' : 'Un color · ') + colorLabel(finish);
   let message = 'Hola, quiero cotizar «' + piece.title + '». ' + label + '.';
   if (design && !design.painted) {
-    message += ' Los filamentos son ' + design.inks.map(([ink, , zone]) => ink + ' (' + zone + ')').join(', ') + '.';
+    message += (whiteBaseOnly ? ' El acabado combina ' : ' Los filamentos son ') +
+      design.inks.map(([ink, , zone]) => ink + ' (' + zone + ')').join(', ') + '.';
   }
   if (mix && finish.slots.length > 1) message += ' De la base a la parte superior.';
   if (size) message += ' ' + size + '.';

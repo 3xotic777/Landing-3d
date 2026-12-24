@@ -127,6 +127,11 @@ export function mountGallery(openDetail) {
     stagePhoto.setAttribute('aria-label', 'Siguiente fotografía de ' + piece.title);
     $('stage-category').textContent = 'Foto ' + (photoIndex + 1) + ' / ' + piece.images.length;
     $('figure-hint').textContent = hasAngles ? 'Toca o desliza para recorrer las fotos' : 'Fotografía del taller';
+    if (designFor(piece)?.darkStudio) {
+      $('stage-category').textContent = 'Vista 3D · ' + (photoIndex + 1) + ' / ' + piece.images.length;
+      $('figure-note').textContent = designFor(piece).note;
+      return;
+    }
     if (designFor(piece)?.painted) {
       $('stage-category').textContent = 'Referencia · ' + (photoIndex + 1) + ' / ' + piece.images.length;
       $('figure-note').textContent = 'La foto muestra la referencia pintada. Los tonos y detalles pueden variar.';
@@ -181,6 +186,9 @@ export function mountGallery(openDetail) {
         : 'Vista aproximada del filamento y sus capas de color.';
     if (isEngineering(piece))
       $('figure-note').textContent = 'Modelo de referencia. Confirma medidas, material y condiciones de uso antes de imprimir.';
+    else if (finish.design?.note) $('figure-note').textContent = finish.design.note;
+    else if (designFor(piece)?.whiteBaseOnly)
+      $('figure-note').textContent = 'Pieza impresa en blanco, sin pintar. Puedes darle tu propio acabado.';
     $('stage-category').textContent = 'Cargando la figura…';
     try {
       if (!(await display.open(stageView, piece.model, { colors: hexColors(finish), design: finish.design, pose }))) return;
@@ -227,6 +235,7 @@ export function mountGallery(openDetail) {
     stage.classList.toggle('wide-piece', Boolean(design?.wide));
     stage.classList.toggle('studio-photo', design?.photo === 'studio');
     stage.classList.toggle('has-interior', Boolean(design?.detailLabel));
+    stage.classList.toggle('night-studio', Boolean(design?.darkStudio));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? initialFinish(design, piece);
     paintControls(finish, design);

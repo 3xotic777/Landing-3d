@@ -1,4 +1,5 @@
 {
+  "angel-del-ocaso": {"id": "a68a45db-8d76-47e8-a5f5-d06fc2585981", "price": 70000, "format": "STL + 3MF", "size": "182,9 × 149,9 × 220 mm", "bytes": 48228742, "revision": "4f73e28d79375f0ac02f"},
   "adaptador-de-manguera": {"id": "69b8d782-cec9-4e33-af0b-000000000018", "price": 7000, "format": "STL + 3MF", "size": "60 × 60 × 60,8 mm", "bytes": 3342003, "revision": "9d2512d09389128fb91c"},
   "ajedrez-de-sobremesa": {"id": "c3f5fa61-2c7b-463b-ada1-12b5d0000012", "price": 25000, "format": "STL + 3MF", "size": "3 bandejas · Tablero de 210 × 210 mm", "bytes": 11476807, "revision": "25ebd4ffffa7044156f3"},
   "arbol-joyero": {"id": "b6303bc6-8d14-4f20-a5d5-45ff9bc81a23", "price": 7000, "format": "STL", "size": "3 tamaños", "bytes": 9009556, "revision": "8dbafb81700fc8e522ef"},

@@ -68,6 +68,28 @@
   font-size: 12px;
 }
 #stage-view .turntable input { min-width: 0; accent-color: #087c72; }
+/* A darker backdrop separates white feathers from the edges of the viewer. */
+.figure-stage.night-studio, #detail-picture.night-studio {
+  background: radial-gradient(ellipse at 50% 40%, #35475c, #182636 48%, #0b111b 89%);
+}
+.night-studio #stage-view .turntable label { color: var(--ivory); }
+.night-studio #stage-view .turntable input { accent-color: var(--turq); }
+.night-studio #stage-view .turntable canvas { filter: drop-shadow(0 9px 9px #01050c4a); }
+#filaments:has(#mix-colors[hidden]) #finish-name { margin-top: 14px; }
+@media (min-width: 761px) and (max-width: 960px) {
+  .figure-studio:has(.night-studio) { grid-template-columns: minmax(0, 1fr); }
+  .figure-stage.night-studio { min-height: clamp(465px, 64vw, 572px); }
+  .night-studio + .figure-spec #design-legend { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .night-studio + .figure-spec #filaments { margin-top: 12px; }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  .figure-studio:has(.night-studio) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .night-studio + .figure-spec { padding: 24px; }
+}
+@media (min-width: 961px) {
+  .night-studio #stage-view .turntable { padding-inline: 4%; }
+  .night-studio #stage-view .turntable label { max-width: calc(100% - 212px); }
+}
 /* Leave the silhouettes clear of the carousel controls, even on narrow screens. */
 #stage-view:has(.pleated-bowl) { padding-top: 36px; background: transparent; }
 .wide-piece .turntable, .turntable.wide-turn { container-type: size; }

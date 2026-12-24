@@ -1,4 +1,39 @@
 {
+  "angel-del-ocaso": {
+    "name": "Oro y ámbar",
+    "inks": [
+      [
+        "Piel natural",
+        "#EBB497",
+        "Rostro, brazos y piernas"
+      ],
+      [
+        "Castaño",
+        "#583025",
+        "Cabello y base"
+      ],
+      [
+        "Blanco marfil",
+        "#FAF7F1",
+        "Vestido, venda y alas"
+      ],
+      [
+        "Oro",
+        "#DF9F3D",
+        "Aureola, cadenas y flecha"
+      ],
+      [
+        "Ámbar",
+        "#FF9011",
+        "Lágrimas y corazón"
+      ]
+    ],
+    "detailView": "Rostro, aureola y corazón de ámbar",
+    "detailLabel": "Acercar",
+    "whiteBaseOnly": true,
+    "darkStudio": true,
+    "note": "El brillo del corazón y las lágrimas es un efecto de la imagen. La pieza no incluye iluminación."
+  },
   "arbol-joyero": {
     "inks": [
       [

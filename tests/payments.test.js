@@ -31,11 +31,12 @@ const checkout = 'https://www.mercadopago.com.co/checkout/v1/redirect?order_id='
 const webhookKey = 'example-webhook-key';
 
 test('El archivo digital corresponde a la ficha exacta y nunca reemplaza un acabado', () => {
-  assert.equal(Object.keys(files).length, 110);
-  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 110);
+  assert.equal(Object.keys(files).length, 111);
+  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 111);
   for (const [key, file] of Object.entries(files)) {
     const p = { id: file.id, model: 'giro/' + key };
-    assert.ok(file.price >= 5000 && file.price <= 25000 && file.price % 1000 === 0);
+    if (key === 'angel-del-ocaso') assert.equal(file.price, 70000);
+    else assert.ok(file.price >= 5000 && file.price <= 25000 && file.price % 1000 === 0);
     assert.ok(file.bytes > 0 && file.bytes <= 48 * 1024 * 1024);
     assert.match(file.revision, /^[0-9a-f]{20}$/);
     assert.ok(['STL', 'STL + 3MF'].includes(file.format));
@@ -124,17 +125,17 @@ test('Se exige una respuesta autenticada de la orden, el vendedor, la moneda y e
   assert.ok(!validCheckout(checkout, 'ORD99999999999999'));
 });
 
-function system({ token = 'example-live-token', country = 'MCO', present = true } = {}) {
+function system({ token = 'example-live-token', country = 'MCO', present = true, product = piece } = {}) {
   const state = { row: null, charges: 0, signings: 0, status: 'created', gets: 0 };
   const store = {
-    piece: async id => id === piece.id ? piece : null,
+    piece: async id => id === product.id ? product : null,
     byId: async id => state.row?.id === id ? state.row : null,
     byPayment: async id => id === mpid ? state.row : null,
-    fileExists: async path => present && path === fileFor(piece).path,
+    fileExists: async path => present && path === fileFor(product).path,
     save: async order => state.row = structuredClone(order),
     update: async (row, status, date) => state.row = { ...row, status, mp_updated_at: date },
     sign: async path => {
-      assert.equal(path, fileFor(piece).path);
+      assert.equal(path, fileFor(product).path);
       state.signings++;
       return 'https://files.example.test/temporal';
     },
@@ -162,6 +163,45 @@ function system({ token = 'example-live-token', country = 'MCO', present = true 
   }
   return { state, request };
 }
+
+test('Ángel del ocaso distingue las dos piezas físicas de la descarga privada', async () => {
+  const angel = { id: files['angel-del-ocaso'].id, sectionSlug: 'personajes',
+    model: 'giro/angel-del-ocaso', title: 'Ángel del ocaso' };
+  const choice = { ...standard, pieceId: angel.id, quantity: 1, color: 'Blanco', expectedTotal: 100000 };
+  const decorated = { ...choice, color: null, variant: 'design', expectedTotal: 190000 };
+  const archive = { ...digital, pieceId: angel.id, expectedTotal: 70000 };
+  for (const input of [choice, decorated]) {
+    const item = resolveItem(angel, input.variant, input.color);
+    const url = new URL(purchaseUrl(angel, item.finish), shop);
+    assert.equal(url.searchParams.get('acabado'), input.variant);
+    assert.equal(url.searchParams.get('color'), input.color);
+    for (const fee of [0, 10000]) {
+      const data = fee ? { ...input, zone: 'national', department: 'Bolívar', city: 'Cartagena',
+        expectedTotal: input.expectedTotal + fee } : input;
+      const o = orderFrom(data, angel);
+      assert.equal(o.shipping, fee);
+      assert.equal(o.file_path, null);
+      assert.equal(o.unit_price, input.expectedTotal);
+      assert.equal(paymentBody(o).total_amount, String(input.expectedTotal + fee));
+    }
+  }
+  assert.equal(resolveItem(angel, 'single', 'Negro'), null);
+  assert.equal(resolveItem(angel, 'mix'), null);
+  assert.throws(() => orderFrom({ ...choice, expectedTotal: 110000 }, angel), /price/);
+  assert.throws(() => orderFrom({ ...decorated, expectedTotal: 70000 }, angel), /price/);
+  const { request, state } = system({ product: angel });
+  assert.equal((await request('checkout', archive)).data.checkout, checkout);
+  assert.equal(state.row.total, 70000);
+  assert.equal(state.row.shipping, 0);
+  assert.equal(state.row.file_path, fileFor(angel).path);
+  const claim = { reference: archive.attempt, proof };
+  assert.equal((await request('descarga', claim)).code, 403);
+  state.status = 'processed';
+  assert.equal((await request('descarga', claim)).code, 200);
+  state.status = 'refunded';
+  assert.equal((await request('descarga', claim)).code, 403);
+  assert.equal(state.signings, 1);
+});
 
 test('Si la cuenta o el archivo no están listos no hay cobros', async () => {
   for (const opts of [{ token: '' }, { token: 'TEST-dummy' }, { country: 'MLA' }]) {

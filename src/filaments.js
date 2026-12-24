@@ -117,7 +117,7 @@ export function mountFilaments(container, onChange) {
     presets.append(button);
     return button;
   });
-  single.onclick = () => select({ mix: false, slots: [finish.slots[0]] });
+  single.onclick = () => select(available?.whiteBaseOnly ? white() : { mix: false, slots: [finish.slots[0]] });
   mix.onclick = () => select({ mix: true, slots: [...finish.slots] });
 
   designed.onclick = () => {
@@ -125,9 +125,12 @@ export function mountFilaments(container, onChange) {
   };
   function show(next, design = available) {
     available = design;
+    const whiteBaseOnly = Boolean(available?.whiteBaseOnly);
+    single.textContent = whiteBaseOnly ? 'En blanco' : 'Un color';
+    mix.hidden = whiteBaseOnly;
     designed.hidden = !available;
     designed.setAttribute('aria-pressed', String(Boolean(next.design)));
-    palette.hidden = Boolean(next.design);
+    palette.hidden = whiteBaseOnly || Boolean(next.design);
     designed.textContent = available ? designLabel(available) : '';
     legend.hidden = !next.design || Boolean(next.design.painted);
     legend.replaceChildren();
@@ -153,7 +156,8 @@ export function mountFilaments(container, onChange) {
     });
     presetButtons.forEach((b, i) => b.setAttribute('aria-pressed',
       String(combinations[i][1].join() === finish.slots.join())));
-    container.querySelector('#finish-name').textContent = finish.design?.name || colorLabel(finish);
+    container.querySelector('#finish-name').textContent = finish.design?.name ||
+      (whiteBaseOnly ? 'Blanco · Sin diseño' : colorLabel(finish));
   }
   return show;
 }

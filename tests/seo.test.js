@@ -98,6 +98,34 @@ test('Las tarifas de ingeniería y las cotizaciones conservan sus restricciones'
   assert.equal(request('#figure-price .price-amount').text(), 'A cotizar');
 });
 
+test('Personajes enlaza el Ángel del ocaso con su diseño, oferta física y descarga aparte', () => {
+  const key = 'angel-del-ocaso';
+  const sample = withPaths({
+    sections: [{ id: 'p', name: 'Personajes' }],
+    pieces: [{ id: files[key].id, title: 'Ángel del ocaso', section_id: 'p',
+      model: 'giro/' + key, images: ['/media/angel-del-ocaso-blanco.webp', '/media/angel-del-ocaso-frente.webp'] }],
+  });
+  const path = '/personajes/angel-del-ocaso/';
+  const canonical = 'https://capaco3d.com' + path;
+  const list = load(catalogPage(html, sample, sample.sections[0]));
+  const $ = load(catalogPage(html, sample, sample.sections[0], sample.pieces[0]));
+  assert.equal(list('.piece-tile').attr('href'), path);
+  assert.match(list('.piece-tile img').attr('src'), /-diseno\.webp$/);
+  assert.equal($('link[rel=canonical]').attr('href'), canonical);
+  assert.equal($('#mix-colors[hidden]').length, 1);
+  assert.equal($('#single-color').text(), 'En blanco');
+  assert.equal($('#piece-design[aria-pressed=true]').text(), 'Con diseño');
+  assert.equal($('#figure-price .price-amount').text(), '$190.000 COP');
+  assert.equal($('#figure-file b').text(), '$70.000 COP');
+  assert.match($('#figure-file').attr('href'), /acabado=digital$/);
+  assert.match($('#figure-note').text(), /iluminación/);
+  assert.equal(graph($)[0].offers.price, 190000);
+  assert.equal(graph($)[0].image[0], 'https://capaco3d.com/media/angel-del-ocaso-diseno.webp');
+  assert.equal(sitemap(sample).split('<loc>' + canonical + '</loc>').length, 2);
+  assert.doesNotMatch(sitemap(sample), /\.(zip|glb|3mf|stl)|\/pago\//i);
+  assert.ok(catalogSearch('angel 3d')(sample.pieces[0], sample.sections[0]));
+});
+
 test('Las portadas en color existen y se respeta una imagen reemplazada por el taller', () => {
   for (const [original, preview] of Object.entries(previews)) {
     for (const src of [original, preview])
