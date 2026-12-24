@@ -46,6 +46,9 @@ main h2, legend { font: 700 1.86rem/1.08 var(--display); letter-spacing: -.015em
 .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
 .totals { margin-top: 23px; border-top: 1px solid #46433a; padding-top: 18px; }
 .totals p + p { margin-top: 12px; }
+.totals #saving-row { color: var(--turq); }
+.totals #saving-row[hidden] + p { margin-top: 0; }
+#price-notice { margin-top: 15px; line-height: 1.5; font-size: .94rem; color: #ffd285; }
 .totals > p > b { font-weight: 600; }
 .totals .grand { border-top: 1px solid #46433a; margin-top: 20px; padding-top: 16px; }
 .grand strong { font: 700 clamp(24px, 2.4vw, 32px)/1.12 var(--display); }

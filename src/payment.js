@@ -5,6 +5,7 @@ import { photoDesign } from './photo-design.js';
 import { coverImage, imageAlt } from './catalog-media.js';
 import { piecePath } from './catalog-paths.js';
 import { paymentAvailable, payments } from './payment-api.js';
+import { watchPrices } from './live-prices.js';
 import {
   delivery, departments, fingerprint, isAttempt, outsideShipping, resolveItem, statusText,
   totals, validProof,
@@ -45,7 +46,8 @@ async function prepare() {
     return;
   }
 
-  const { quote, file } = item;
+  const { file } = item;
+  let { quote } = item;
   const digital = Boolean(file);
   const category = data.sections.find(section => section.id === piece.section_id);
   $('return').href = piecePath(category, piece);
@@ -110,6 +112,15 @@ async function prepare() {
     const amounts = totals(quote.unitPrice, quantity, zone() || 'bogota');
     $('minus').disabled = !(quantity > 1);
     $('plus').disabled = !(quantity < 99);
+    const discount = quote.promotion && amounts;
+    $('regular-row').hidden = $('saving-row').hidden = !discount;
+    if (discount) {
+      const regular = quote.regularPrice * quantity;
+      $('regular-total').textContent = formatCOP(regular);
+      $('saving-label').textContent = quote.promotion.percent_off
+        ? 'Descuento del ' + quote.promotion.percent_off + ' %' : 'Descuento';
+      $('saving').textContent = '−' + formatCOP(regular - amounts.subtotal);
+    }
     $('subtotal').textContent = amounts ? formatCOP(amounts.subtotal) : '—';
     $('shipping').textContent = digital ? 'No aplica' : !zone() ? 'Elige el destino' :
       outside ? formatCOP(outsideShipping) : 'Gratis';
@@ -140,6 +151,22 @@ async function prepare() {
   }
   $('fields').disabled = $('fields').hidden = false;
   let last, busy = false;
+  const refreshPrices = watchPrices([piece], () => {
+    if (busy) return;
+    const current = resolveItem(piece, variant, color);
+    if (!current) return showState('Revisa tu selección', 'Vuelve a la ficha para consultar el precio vigente.');
+    const changed = current.quote.unitPrice !== quote.unitPrice;
+    const detailsChanged = current.quote.regularPrice !== quote.regularPrice ||
+      current.quote.promotion?.percent_off !== quote.promotion?.percent_off;
+    quote = current.quote;
+    if (changed) {
+      last = null;
+      fields.consent.checked = false;
+      $('price-notice').hidden = false;
+      $('price-notice').textContent = 'El precio cambió a ' + quote.amount + ' por unidad. Revisa el total antes de pagar.';
+    }
+    if (changed || detailsChanged) update();
+  });
   form.onsubmit = async event => {
     event.preventDefault();
     if (busy) return;
@@ -197,9 +224,10 @@ async function prepare() {
       $('fields').disabled = fields.quantity.disabled = false;
       update();
       $('pay-text').textContent = 'Pagar con Mercado Pago';
+      if (error.message === 'price') await refreshPrices();
       $('payment-error').textContent = ({
         storage: 'Permite que esta página guarde tu acceso a la descarga en este navegador antes de pagar.',
-        price: 'El importe cambió. Vuelve a la pieza y revisa el precio actualizado.',
+        price: 'El importe cambió. Revisa el total actualizado antes de volver a intentar el pago.',
         quote: 'Esta opción requiere cotización. Vuelve a la ficha de la pieza.',
         file: 'El archivo no está disponible. No se inició el cobro.',
         limited: 'Espera un minuto antes de reintentar.',

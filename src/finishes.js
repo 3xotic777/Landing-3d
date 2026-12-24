@@ -1,4 +1,5 @@
 import { whatsapp } from './catalog-data.js';
+import { priceFor } from './pricing.js';
 import designs from './piece-designs.json' with { type: 'json' };
 import prices from './piece-prices.json' with { type: 'json' };
 import engineering from './engineering.json' with { type: 'json' };
@@ -51,7 +52,9 @@ export function quoteFor(piece, finish) {
   const unsupported = whiteBaseOnly && !design && (finish.slots.length !== 1 || finish.slots[0] !== 0);
   // A custom mix needs a quote even while only its first color is selected.
   const variant = design?.painted ? 'painted' : design ? 'design' : 'single';
-  const rate = mix || unsupported ? null : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
+  const original = rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
+  const pricing = mix || unsupported ? { unitPrice: null } : priceFor(piece, variant, original);
+  const rate = pricing.unitPrice;
   const amount = rate ? formatCOP(rate) : 'A cotizar';
   const size = rates?.size || engineeringSpec(piece)?.size || '';
   const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + deliveryEstimate
@@ -71,5 +74,5 @@ export function quoteFor(piece, finish) {
   if (rate) message += ' Vi un precio de ' + amount + ' por unidad con impuestos incluidos. ' + shippingNote;
   const link = new URL(whatsapp);
   link.searchParams.set('text', message);
-  return { amount, size, note, label, href: link.href, unitPrice: rate || null, variant: mix ? 'mix' : variant };
+  return { amount, size, note, label, href: link.href, ...pricing, variant: mix ? 'mix' : variant };
 }

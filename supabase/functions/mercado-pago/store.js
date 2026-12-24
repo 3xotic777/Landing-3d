@@ -1,3 +1,5 @@
+import { promotionQuery } from '../../../src/catalog-data.js';
+
 // The function owns its server client. A visitor's Authorization header never reaches it.
 export function orderStore(db, catalog) {
   const table = () => db.from('shop_orders');
@@ -20,12 +22,17 @@ export function orderStore(db, catalog) {
       return signedUrl;
     },
     async piece(id) {
-      const row = unwrap(await catalog.from('catalog_pieces')
-        .select('id,title,images,model,section_id,catalog_sections(name)').eq('id', id).maybeSingle());
+      const [result, promotions] = await Promise.all([
+        catalog.from('catalog_pieces')
+          .select('id,title,images,model,section_id,price_single,price_design,price_digital,catalog_sections(name)')
+          .eq('id', id).maybeSingle(),
+        promotionQuery(catalog),
+      ]);
+      const row = unwrap(result);
       if (!row?.catalog_sections?.name) return null;
       // Match the canonical category, including the single-color rule for Ingeniería.
       const name = row.catalog_sections.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-      return { ...row, sectionSlug: name };
+      return { ...row, sectionSlug: name, promotions: unwrap(promotions) };
     },
     byId,
     async byPayment(id) {

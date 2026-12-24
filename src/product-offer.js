@@ -8,6 +8,13 @@ export function physicalOffer(url, quote) {
   return {
     '@type': 'Offer', url, name: quote.label,
     price: quote.unitPrice, priceCurrency: 'COP',
+    ...(quote.promotion && {
+      priceValidUntil: quote.promotion.ends_on || undefined,
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification', priceType: 'https://schema.org/StrikethroughPrice',
+        price: quote.regularPrice, priceCurrency: 'COP',
+      },
+    }),
     availability: 'https://schema.org/OnlineOnly',
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@id': new URL('/#taller', url).href },

@@ -44,11 +44,14 @@
             </span>
           </label>
           <div class="totals" aria-live="polite" aria-atomic="true">
+            <p id="regular-row" hidden><span>Precio habitual</span><s id="regular-total"></s></p>
+            <p id="saving-row" hidden><span id="saving-label">Descuento</span><b id="saving"></b></p>
             <p><span id="subtotal-label">Subtotal</span><b id="subtotal"></b></p>
             <p id="shipping-row"><span>Envío</span><b id="shipping"></b></p>
             <p class="grand"><strong>Total</strong><strong id="total"></strong></p>
             <small>Impuestos incluidos</small>
           </div>
+          <p id="price-notice" role="alert" hidden></p>
           <p id="delivery-estimate" hidden></p>
           <div class="package-info" hidden id="package">
             <span data-icon="download"></span>

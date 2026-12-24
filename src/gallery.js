@@ -9,6 +9,7 @@ import { track } from './analytics.js';
 import { collectionPanorama, portraitOf } from './portraits.js';
 import { catalogSearch, collectionCopy } from './collections.js';
 import { coverImage, imageAlt, posterImage, tileInfo } from './catalog-media.js';
+import { updateExamples, watchPrices } from './live-prices.js';
 
 const $ = (id) => document.getElementById(id);
 const modified = (event) => event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
@@ -438,12 +439,13 @@ export function mountGallery(openDetail) {
       const tile = el('a', 'piece-tile');
       tile.href = linkTo(p);
       const img = el('img');
-      const { src, alt, price } = tileInfo(p);
+      const { src, alt, price, badge } = tileInfo(p);
       img.alt = alt;
       img.src = src;
       img.loading = 'lazy';
       img.decoding = 'async';
       tile.append(img, el('span', '', p.title), el('small', '', price));
+      if (badge) tile.append(el('mark', '', badge));
       // Preserve normal link behavior on product pages and for new tabs.
       tile.onclick = (event) => {
         if (event.button !== 0 || modified(event)) return;
@@ -492,6 +494,19 @@ export function mountGallery(openDetail) {
     if (!wall.childElementCount && exhibit.hidden) status.textContent = 'Cargando las colecciones…';
     try {
       ({ sections, pieces } = await catalog());
+      updateExamples(pieces);
+      watchPrices(pieces, () => {
+        updateExamples(pieces);
+        if (exhibit.hidden || !results[selection]) return;
+        showQuote('figure', results[selection], finish);
+        if ($('piece-dialog').open) showQuote('detail', results[selection], finish);
+        Array.from(strip.children).forEach((tile, i) => {
+          const { price, badge } = tileInfo(results[i]);
+          tile.querySelector('small').textContent = price;
+          tile.querySelector('mark')?.remove();
+          if (badge) tile.append(el('mark', '', badge));
+        });
+      });
       for (const s of sections) sectionsById.set(s.id, s);
       wall.replaceChildren(
         ...sections.map((s) =>

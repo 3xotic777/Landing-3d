@@ -1,9 +1,14 @@
-import { icons, whatsapp } from './shared.js';
+import { catalog, icons, whatsapp } from './shared.js';
+import { updateExamples, watchPrices } from './live-prices.js';
 import { imageLimit, imageTypes, imageHint, phoneHint, validPhone } from './quote-rules.js';
 import './quote.css';
 import { track } from './analytics.js';
 
 icons();
+catalog().then(({ pieces }) => {
+  updateExamples(pieces);
+  watchPrices(pieces, () => updateExamples(pieces));
+}).catch(() => { /* The static links still lead to current product prices. */ });
 const form = document.getElementById('quote');
 const { name: nameField, phone, design } = form.elements;
 const preview = document.getElementById('preview');

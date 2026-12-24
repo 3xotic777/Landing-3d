@@ -51,6 +51,8 @@
         </div>
         <div class="admin-nav" aria-label="Vistas del panel">
           <button data-tab="pieces" aria-pressed="true">Piezas</button
+          ><button data-tab="prices" aria-pressed="false">Precios</button
+          ><button data-tab="promotions" aria-pressed="false">Promociones</button
           ><button data-tab="sections" aria-pressed="false">Secciones</button
           ><button data-tab="orders" aria-pressed="false">Pedidos</button
           ><button data-tab="account" aria-pressed="false">Cuenta</button>
@@ -62,6 +64,37 @@
             <button class="button dark" id="add-piece">Nueva pieza</button>
           </div>
           <div id="piece-list" class="admin-list"></div>
+        </section>
+        <section id="prices" hidden>
+          <div class="admin-toolbar pricing-toolbar">
+            <h2>Precios del catálogo</h2>
+            <button class="button mint" id="add-price-promo"><span data-icon="tag"></span>Nueva promoción</button>
+          </div>
+          <div class="rate-filters">
+            <label class="rate-search"><span data-icon="search"></span>
+              <input id="rate-search" type="search" aria-label="Buscar pieza" placeholder="Buscar pieza" autocomplete="off" />
+            </label>
+            <select id="rate-section" aria-label="Filtrar por colección"><option value="">Toda la tienda</option></select>
+            <select id="rate-type" aria-label="Filtrar por precio">
+              <option value="">Todos los precios</option>
+              <option value="discount">En promoción</option>
+              <option value="edited">Precios editados</option>
+              <option value="quote">A cotizar</option>
+            </select>
+          </div>
+          <p class="rate-caption"><span id="rate-count" role="status"></span><span>COP · Impuestos incluidos</span></p>
+          <div class="rate-line rate-head" aria-hidden="true">
+            <span>Pieza</span><span>Un color</span><span>Diseño o pintura</span><span>Archivo 3D</span><span></span>
+          </div>
+          <div id="rate-list"></div>
+        </section>
+        <section id="promotions" hidden>
+          <div class="admin-toolbar pricing-toolbar">
+            <h2>Promociones</h2>
+            <button class="button mint" id="add-promo"><span data-icon="tag"></span>Nueva promoción</button>
+          </div>
+          <p class="order-hint">Si coinciden varias promociones, el cliente recibe el precio más bajo. El envío se calcula aparte.</p>
+          <div id="promo-list"></div>
         </section>
         <section id="sections" hidden>
           <div class="admin-toolbar">
@@ -122,6 +155,66 @@
         <div class="editor-actions">
           <button type="button" class="soft" id="discard">Cancelar</button
           ><button id="save" class="button dark">Guardar cambios</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="rate-dialog" class="edit-dialog pricing-dialog" aria-labelledby="rate-heading">
+      <form id="rate-form" novalidate>
+        <div class="editor-head">
+          <h2 id="rate-heading">Editar precios</h2>
+          <button type="button" class="round" data-close aria-label="Cerrar precios" data-icon="close"></button>
+        </div>
+        <div class="rate-product" id="rate-product"></div>
+        <fieldset>
+          <div class="rate-entry rate-labels"><span>Opción</span><span>Precio base (COP)</span><span>Precio de venta</span></div>
+          <div id="rate-fields"></div>
+          <div class="restore-line">
+            <button type="button" class="restore-price" id="reset-rates">Restaurar precios originales</button>
+          </div>
+        </fieldset>
+        <p class="hint">Precios por unidad con impuestos incluidos. Si dejas un campo vacío, se recupera la tarifa original de esa opción.</p>
+        <p class="message" role="status"></p>
+        <div class="editor-actions">
+          <button type="button" class="soft" data-close>Cancelar</button>
+          <button type="submit" class="button dark">Guardar precios</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="promo-dialog" class="edit-dialog pricing-dialog" aria-labelledby="promo-heading">
+      <form id="promo-form" novalidate>
+        <div class="editor-head">
+          <h2 id="promo-heading">Nueva promoción</h2>
+          <button type="button" class="round" data-close aria-label="Cerrar promoción" data-icon="close"></button>
+        </div>
+        <fieldset class="promo-grid">
+          <label>Aplicar a
+            <select id="promo-scope">
+              <option value="piece">Una pieza</option>
+              <option value="section">Una colección</option>
+              <option value="store">Todo el catálogo</option>
+            </select>
+          </label>
+          <label>Tipo de promoción
+            <select id="promo-type">
+              <option value="percent">Porcentaje de descuento</option>
+              <option value="fixed">Precio final por opción</option>
+            </select>
+          </label>
+          <label class="promo-wide" id="promo-target-label"><span>Pieza</span><select id="promo-target"></select></label>
+          <label>Opción de compra<select id="promo-variant"></select></label>
+          <label><span id="promo-value-label">Descuento (%)</span>
+            <input id="promo-value" type="text" autocomplete="off" inputmode="numeric" maxlength="18" placeholder="Ej. 15" />
+          </label>
+          <label>Inicio<input id="promo-start" type="date" required /></label>
+          <label>Último día (opcional)<input id="promo-end" type="date" /></label>
+          <p class="hint promo-wide">Hora de Colombia. Si dejas la fecha final vacía, la promoción seguirá vigente hasta que la pauses.</p>
+          <label class="promo-wide promo-check"><input type="checkbox" id="promo-enabled" checked />Habilitar en las fechas elegidas</label>
+          <div class="promo-wide" id="promo-preview" aria-live="polite"></div>
+        </fieldset>
+        <p class="message" role="status"></p>
+        <div class="editor-actions">
+          <button type="button" class="soft" data-close>Cancelar</button>
+          <button type="submit" class="button dark">Guardar promoción</button>
         </div>
       </form>
     </dialog>

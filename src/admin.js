@@ -2,6 +2,7 @@ import { modelBucket, isStoredModel, inspectGlb } from './glb.js';
 import { db, catalog, el, icons, imageUrl } from './shared.js';
 import { orderPanel } from './order-panel.js';
 import './admin.css';
+import { pricePanel } from './price-panel.js';
 icons();
 const $ = (id) => document.getElementById(id);
 const orders = orderPanel();
@@ -21,10 +22,11 @@ function explain(err) {
   if (err?.code === '23503')
     return 'Esta sección contiene piezas. Muévelas o elimínalas antes de borrar la sección.';
   if (err?.code === '23505') return 'Ya existe una sección con ese nombre.';
+  if (err?.code === '23514') return 'Comprueba los precios, el descuento y las fechas.';
   if (err?.code === '42501')
     return 'Tu cuenta no tiene permiso para realizar este cambio.';
   if (err?.code === 'conflict')
-    return 'Otra persona cambió esta ficha. Cierra el editor y vuelve a abrir la versión actual.';
+    return 'Estos datos cambiaron. Vuelve a abrir el editor para ver la versión actual.';
   if (err?.code === 'invalid_credentials')
     return 'Revisa el correo y la contraseña.';
   if (err?.code === 'same_password')
@@ -44,8 +46,11 @@ const button = (label, fn, cls = 'soft') => {
   b.onclick = fn;
   return b;
 };
+const pricing = pricePanel({ refresh, message, explain, button, conflict });
+const routes = { prices: 'precios', promotions: 'promociones', orders: 'pedidos' };
+const currentTab = () => Object.keys(routes).find(key => '#' + routes[key] === location.hash) || 'pieces';
 function tab(name) {
-  for (const key of ['pieces', 'sections', 'orders', 'account'])
+  for (const key of ['pieces', 'prices', 'promotions', 'sections', 'orders', 'account'])
     $(key).hidden = key !== name;
   document
     .querySelectorAll('[data-tab]')
@@ -53,6 +58,7 @@ function tab(name) {
       n.setAttribute('aria-pressed', String(n.dataset.tab === name)),
     );
   message('notice');
+  pricing.open(name);
   if (name === 'orders') orders.open();
   else orders.clear();
 }
@@ -60,15 +66,13 @@ document
   .querySelectorAll('[data-tab]')
   .forEach((n) => (n.onclick = () => {
     const name = n.dataset.tab;
-    if (name === 'orders' || location.hash === '#pedidos') {
-      const url = new URL(location.href);
-      url.hash = name === 'orders' ? 'pedidos' : '';
-      history.replaceState(history.state, '', url);
-    }
+    const url = new URL(location.href);
+    url.hash = routes[name] || '';
+    history.replaceState(history.state, '', url);
     tab(name);
   }));
 window.addEventListener('hashchange', () => {
-  if (!$('workspace').hidden) tab(location.hash === '#pedidos' ? 'orders' : 'pieces');
+  if (!$('workspace').hidden) tab(currentTab());
 });
 function list(container, rows, kind) {
   container.replaceChildren();
@@ -107,6 +111,7 @@ function list(container, rows, kind) {
       );
     }
     info.append(group);
+    if (kind === 'piece') actions.append(button('Precios', () => pricing.edit(row)));
     actions.append(
       button('Editar', () => editor(kind, row)),
       button('Eliminar', () => removeRow(kind, row), 'soft danger'),
@@ -116,7 +121,9 @@ function list(container, rows, kind) {
   }
 }
 async function refresh() {
-  ({ sections, pieces } = await catalog());
+  const data = await catalog();
+  ({ sections, pieces } = data);
+  pricing.update(data);
   list($('piece-list'), pieces, 'piece');
   list($('section-list'), sections, 'section');
 }
@@ -151,7 +158,7 @@ async function entry() {
     await refresh();
     $('account-email').textContent = sessionUser.email;
     $('workspace').hidden = false;
-    if (location.hash === '#pedidos') tab('orders');
+    tab(currentTab());
   } catch (err) {
     $('login-box').hidden = false;
     message('login-message', explain(err), true);

@@ -3,6 +3,7 @@ import { colorLabel, colors, designFor, designLabel, quoteFor, white } from './f
 import { fileFor, fileOffer, purchaseUrl } from './purchase.js';
 import { paymentAvailable } from './payment-api.js';
 import { selectionFields } from './product-offer.js';
+import { alternateSale, saleInfo } from './catalog-media.js';
 
 const combinations = [
   ['Marea', [3, 2]], ['Atardecer', [4, 5, 6]], ['Aurora', [1, 3, 2, 0]],
@@ -32,10 +33,24 @@ function updateOffer(piece, quote, finish) {
   });
 }
 
+function showSale(container, quote) {
+  const line = container.querySelector('.sale-info');
+  const info = saleInfo(quote);
+  line.replaceChildren();
+  if (info) line.append(el('mark', '', info.label), el('s', '', info.before), info.until);
+}
+
 export function showQuote(id, piece, finish) {
   const quote = quoteFor(piece, finish);
-  if (id === 'figure') updateOffer(piece, quote, finish);
+  if (id === 'figure') {
+    updateOffer(piece, quote, finish);
+    const alternate = document.getElementById('alternate-sale');
+    alternate.textContent = alternateSale(piece, finish);
+    alternate.hidden = !alternate.textContent;
+    alternate.onclick = () => document.getElementById('single-color').click();
+  }
   const price = document.getElementById(id + '-price');
+  showSale(price, quote);
   price.querySelector('.price-amount').textContent = quote.amount;
   price.querySelector('.price-size').textContent = quote.size;
   price.querySelector('.price-note').textContent = quote.note;
@@ -65,6 +80,7 @@ export function showQuote(id, piece, finish) {
     const { info, price } = fileOffer(file);
     offer.querySelector('small').textContent = info;
     offer.querySelector('b').textContent = price;
+    showSale(offer, file);
     offer.href = file.url;
   }
   if (id === 'detail') document.getElementById('detail-finish').textContent = quote.label;

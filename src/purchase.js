@@ -1,6 +1,7 @@
 import { colors, designFor, formatCOP, pieceKey, quoteFor, white } from './finishes.js';
 import printFiles from './print-files.json' with { type: 'json' };
 import { validPhone } from './quote-rules.js';
+import { priceFor } from './pricing.js';
 
 export const outsideShipping = 10000;
 export const bogota = 'Bogotá D.C.';
@@ -26,7 +27,9 @@ export function fileFor(piece) {
   const key = pieceKey(piece);
   const file = Object.hasOwn(printFiles, key) && printFiles[key];
   if (!file || file.id !== piece.id || !Number.isSafeInteger(file.price) || file.price < 1) return null;
-  return { ...file, key, path: key + '/' + file.revision + '.zip',
+  const pricing = priceFor(piece, 'digital', file.price);
+  if (!pricing.unitPrice) return null;
+  return { ...file, ...pricing, price: pricing.unitPrice, key, path: key + '/' + file.revision + '.zip',
     url: '/pago/?pieza=' + piece.id + '&acabado=digital' };
 }
 
@@ -49,7 +52,8 @@ export function resolveItem(piece, variant, color) {
   if (variant === 'digital') {
     const file = fileFor(piece);
     if (!file || color != null) return null;
-    return { file, quote: { unitPrice: file.price, variant, amount: formatCOP(file.price),
+    return { file, quote: { unitPrice: file.price, regularPrice: file.regularPrice, promotion: file.promotion,
+      variant, amount: formatCOP(file.price),
       label: 'Solo archivo 3D · ' + file.format, size: file.size } };
   }
   const finish = white();

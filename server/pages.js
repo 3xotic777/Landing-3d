@@ -5,7 +5,7 @@ import { colorLabel, designFor, designLabel, initialFinish, pieceKey, quoteFor }
 import { fileFor, fileOffer } from '../src/purchase.js';
 import { collectionPanorama, portraitOf } from '../src/portraits.js';
 import { collectionCopy } from '../src/collections.js';
-import { coverImage, imageAlt, initialQuote, posterImage, tileInfo } from '../src/catalog-media.js';
+import { alternateSale, coverImage, imageAlt, initialQuote, posterImage, saleInfo, tileInfo } from '../src/catalog-media.js';
 import { selectionFields } from '../src/product-offer.js';
 import productCopy from './product-copy.json' with { type: 'json' };
 import { icon } from '../src/icons.js';
@@ -53,7 +53,13 @@ export function sitemap(data) {
     'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + entries.join('\n') + '\n</urlset>\n';
 }
 
-// The home and quote pages use the same catalog snapshot and initial finishes.
+function addSale($, selector, quote) {
+  const info = saleInfo(quote);
+  if (!info) return;
+  $(selector).append($('<mark></mark>').text(info.label), $('<s></s>').text(info.before), info.until);
+}
+
+// Sample images are static. Never freeze a price or a promotion at build time.
 function addExamples($, data) {
   const strip = $('.print-samples').empty();
   if (!strip.length) return;
@@ -63,10 +69,10 @@ function addExamples($, data) {
     if (!section) continue;
     const quote = initialQuote(piece);
     if (!quote.unitPrice) continue;
-    const link = $('<a class="print-sample"></a>').attr('href', piecePath(section, piece));
+    const link = $('<a class="print-sample"></a>').attr('href', piecePath(section, piece)).attr('data-sample', piece.id);
     link.append($('<img loading="lazy" decoding="async">').attr('src', coverImage(piece)).attr('alt', imageAlt(piece)));
     link.append($('<h3></h3>').text(piece.title), $('<span></span>').text(quote.size),
-      $('<span></span>').text(quote.label), $('<strong></strong>').text(quote.amount));
+      $('<span></span>').text(quote.label), $('<strong></strong>').text('Ver precio'));
     strip.append(link);
   }
   if (strip.children().length) $('.print-examples').removeAttr('hidden');
@@ -201,6 +207,9 @@ export function catalogPage(html, data, section, piece) {
     $('#feature-description').text(current.description || '');
     if (section.slug === 'ingenieria') $('.drawing-quote').removeAttr('hidden');
     $('#figure-price .price-amount').text(quote.amount);
+    addSale($, '#figure-price .sale-info', quote);
+    const alternate = alternateSale(current, finish);
+    if (alternate) $('#alternate-sale').removeAttr('hidden').text(alternate);
     $('#figure-price .price-size').text(quote.size);
     $('#figure-price .price-note').text(quote.note);
     $('#figure-order').attr('href', quote.href);
@@ -210,6 +219,7 @@ export function catalogPage(html, data, section, piece) {
       const { info, price } = fileOffer(file);
       offer.find('small').text(info);
       offer.find('b').text(price);
+      addSale($, '#figure-file .sale-info', file);
     }
     $('#single-color').attr('aria-pressed', String(!finish.design));
     $('#mix-colors').attr('aria-pressed', 'false');
@@ -225,13 +235,15 @@ export function catalogPage(html, data, section, piece) {
     $('#index-count').text(String(pieces.length));
     for (const p of pieces) {
       const tile = $('<a class="piece-tile"></a>').attr('href', piecePath(section, p));
-      const { src, alt, price } = tileInfo(p);
+      const { src, alt, price, badge } = tileInfo(p);
       tile.append($('<img loading="lazy" decoding="async">').attr('src', src).attr('alt', alt),
         $('<span></span>').text(p.title), $('<small></small>').text(price));
+      if (badge) tile.append($('<mark></mark>').text(badge));
       $('#piece-strip').append(tile);
     }
   } else $('#catalog-status').text('Aún no hay piezas en esta colección.');
   // Reuse the same public snapshot for search and viewer so they agree with this response.
-  $('body').append($('<script type="application/json" id="catalog-data"></script>').text(json(data)));
+  const snapshot = { ...data, pieces: data.pieces.map(({ promotions, ...p }) => p) };
+  $('body').append($('<script type="application/json" id="catalog-data"></script>').text(json(snapshot)));
   return $.html();
 }

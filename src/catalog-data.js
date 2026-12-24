@@ -11,8 +11,17 @@ export function imageUrl(path) {
     return supabaseUrl + '/storage/v1/object/public/catalogo/' + path;
   return '';
 }
+export const promotionQuery = db => db.from('catalog_promotions').select('*')
+  .order('created_at', { ascending: false }).order('id');
+
+// Keep one copy of the campaigns in the server snapshot, even for a site-wide sale.
+export function bindPromotions(data) {
+  for (const piece of data.pieces) piece.promotions = data.promotions || [];
+  return data;
+}
+
 export async function queryCatalog(db) {
-  const [sections, pieces] = await Promise.all([
+  const [sections, pieces, promotions] = await Promise.all([
     db
       .from('catalog_sections')
       .select('*')
@@ -25,7 +34,10 @@ export async function queryCatalog(db) {
       .order('position')
       .order('created_at', { ascending: false })
       .order('id'),
+    promotionQuery(db),
   ]);
-  if (sections.error || pieces.error) throw sections.error || pieces.error;
-  return withPaths({ sections: sections.data, pieces: pieces.data });
+  const error = sections.error || pieces.error || promotions.error;
+  if (error) throw error;
+  const data = withPaths({ sections: sections.data, pieces: pieces.data });
+  return bindPromotions({ ...data, promotions: promotions.data });
 }

@@ -43,7 +43,8 @@ export async function respond(req, res, route, template) {
       body = catalogPage(await template(), data, section, piece);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
     }
-    res.setHeader('Vercel-CDN-Cache-Control', 'public, s-maxage=120, stale-while-revalidate=300');
+    // Prices can change in the panel or at midnight, independently of a deploy.
+    res.setHeader('Vercel-CDN-Cache-Control', route.map ? 'public, s-maxage=120, stale-while-revalidate=300' : 'no-store');
     res.end(req.method === 'HEAD' ? undefined : body);
   } catch (err) {
     console.error('No se pudo mostrar el catálogo', err.message);

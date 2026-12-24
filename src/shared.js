@@ -5,7 +5,7 @@ import '@fontsource-variable/dm-sans/index.css';
 import './style.css';
 import { createClient } from '@supabase/supabase-js';
 import { icon } from './icons.js';
-import { supabaseUrl, publishableKey, queryCatalog } from './catalog-data.js';
+import { supabaseUrl, publishableKey, queryCatalog, bindPromotions } from './catalog-data.js';
 export { imageUrl, supabaseUrl, whatsapp } from './catalog-data.js';
 export { icon };
 
@@ -23,5 +23,5 @@ export function el(tag, cls, content) {
 }
 export async function catalog() {
   const initial = document.getElementById('catalog-data');
-  return initial ? JSON.parse(initial.textContent) : queryCatalog(db);
+  return initial ? bindPromotions(JSON.parse(initial.textContent)) : queryCatalog(db);
 }

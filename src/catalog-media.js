@@ -1,5 +1,7 @@
 import { imageUrl } from './catalog-data.js';
-import { designFor, initialFinish, quoteFor } from './finishes.js';
+import { designFor, formatCOP, initialFinish, quoteFor, white } from './finishes.js';
+import { saleLabel, saleDate } from './pricing.js';
+import { fileFor } from './purchase.js';
 import { portraitUrl } from './portraits.js';
 import previews from './design-previews.json' with { type: 'json' };
 import captions from './image-captions.json' with { type: 'json' };
@@ -28,5 +30,27 @@ export function initialQuote(piece) {
 
 export function tileInfo(piece) {
   const src = coverImage(piece);
-  return { src, alt: imageAlt(piece, src), price: initialQuote(piece).amount };
+  const quote = initialQuote(piece);
+  let badge = quote.promotion ? saleLabel(quote.promotion) : '';
+  if (!badge && piece.promotions?.length) {
+    if (quote.variant !== 'single' && quoteFor(piece, white()).promotion)
+      badge = designFor(piece)?.whiteBaseOnly ? 'Oferta en blanco' : 'Oferta un color';
+    else if (fileFor(piece)?.promotion) badge = 'Oferta archivo';
+  }
+  return { src, alt: imageAlt(piece, src), price: quote.amount, badge };
+}
+
+export function saleInfo({ promotion, regularPrice }) {
+  if (!promotion) return;
+  return {
+    label: saleLabel(promotion), before: formatCOP(regularPrice),
+    until: promotion.ends_on ? 'Hasta el ' + saleDate(promotion.ends_on) : '',
+  };
+}
+
+export function alternateSale(piece, finish) {
+  if (!piece.promotions?.length || !finish.design) return '';
+  const single = quoteFor(piece, white());
+  if (!single.promotion || quoteFor(piece, finish).promotion) return '';
+  return (finish.design.whiteBaseOnly ? 'En blanco' : 'Un color') + ' en oferta por ' + single.amount;
 }
