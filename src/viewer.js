@@ -132,6 +132,11 @@ export async function showModel(host, id, { still = false, colors, design, pose 
   );
   camera.lookAt(target);
   if (pose?.camera) camera.position.fromArray(pose.camera);
+  else if (Number.isFinite(pose?.azimuth)) {
+    const radius = Math.hypot(camera.position.x, camera.position.z);
+    camera.position.x = radius * Math.sin(pose.azimuth);
+    camera.position.z = radius * Math.cos(pose.azimuth);
+  }
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target);
   controls.enablePan = false;
@@ -242,7 +247,7 @@ export async function showModel(host, id, { still = false, colors, design, pose 
   resize();
   return {
     renderer,
-    getPose: () => ({ camera: camera.position.toArray() }),
+    getPose: () => ({ camera: camera.position.toArray(), azimuth: controls.getAzimuthalAngle() }),
     setColors,
     dispose() {
       cancelAnimationFrame(frameId);

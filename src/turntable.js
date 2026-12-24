@@ -20,8 +20,9 @@ const openingFrames = new Map([
 ]);
 export const openingFrame = model => openingFrames.get(model) ?? 0;
 
-export function isTurntable(model) {
-  return sheetPath.test(model);
+export function isTurntable(model, design) {
+  // Native models can have two studio cameras for the painted finish alone.
+  return sheetPath.test(model) || Boolean(design?.detailView);
 }
 
 export function filamentSheet(model) {
@@ -32,8 +33,8 @@ export function filamentSheet(model) {
   return null;
 }
 
-export function viewLabel(model) {
-  if (!isTurntable(model)) return 'Girar modelo en 3D';
+export function viewLabel(model, design) {
+  if (!isTurntable(model, design)) return 'Girar modelo en 3D';
   return model.startsWith('despiece/') ? 'Ver las piezas en 360°' : 'Girar en 360°';
 }
 
@@ -79,7 +80,7 @@ async function tintedImage(map, colors) {
 
 export async function showTurntable(host, model, { colors, design, pose } = {}) {
   const slug = sheetPath.exec(model)?.[1];
-  const path = colors ? filamentSheet(model) : slug;
+  const path = design?.key || (colors ? filamentSheet(model) : slug);
   if (!path) throw new Error('Vista no disponible');
   const sheet = new Image();
   const zoom = design?.painted?.zoom;
@@ -115,7 +116,10 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   host.classList.toggle('wide-turn', Boolean(design?.wide));
   host.replaceChildren(canvas, label);
   const firstFrame = openingFrame(model);
-  let frame = pose?.frame ?? 0;
+  // Match the orbit when a visitor switches between a GLB and a studio finish.
+  const step = 2 * Math.PI / frames;
+  const start = (design?.studioAngle ?? 0) * Math.PI / 180;
+  let frame = pose?.frame ?? Math.round(((pose?.azimuth ?? start) - start) / step);
   let closeup = false;
   let detail;
   if (zoom || design?.detailView) {
@@ -190,5 +194,5 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   canvas.onlostpointercapture = () => { drag = null; };
   if (colors && !design) setColors(colors);
   else draw(frame);
-  return { setColors, getPose: () => ({ frame }), dispose() { host.replaceChildren(); } };
+  return { setColors, getPose: () => ({ frame, azimuth: start + frame * step }), dispose() { host.replaceChildren(); } };
 }

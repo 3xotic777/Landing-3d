@@ -873,28 +873,63 @@
   "figura-anime": {
     "inks": [
       [
+        "Plata lunar",
+        "#E5E3FC",
+        "Cabello"
+      ],
+      [
         "Blanco perla",
-        "#FFFCFF",
-        "Cabello, traje, botas y estrellas"
+        "#FFFAFF",
+        "Traje, medias y botas"
       ],
       [
         "Melocotón",
-        "#FFD9C4",
+        "#FFD2AD",
         "Rostro, manos y muslos"
       ],
       [
+        "Rosa coral",
+        "#F07B84",
+        "Mejillas y sonrisa"
+      ],
+      [
+        "Violeta",
+        "#5537B1",
+        "Ojos y prendedor"
+      ],
+      [
         "Azul noche",
-        "#2B396C",
-        "Capa, bufanda, broche, ojos y peana"
+        "#211952",
+        "Capa, bufanda y peana"
       ],
       [
         "Oro rosa",
-        "#ED9B87",
+        "#F28F72",
         "Halo, puños y adornos"
+      ],
+      [
+        "Oro champaña",
+        "#FFDA89",
+        "Estrellas y ribetes"
+      ],
+      [
+        "Azul glaciar",
+        "#7AD8FF",
+        "Estela y gemas"
+      ],
+      [
+        "Lavanda",
+        "#B5AFE4",
+        "Cintura y nubes"
       ]
     ],
     "name": "Paimon estelar",
-    "paintedMesh": true
+    "detailView": "Rostro de Paimon, puños de oro rosa, constelaciones de la capa y botas",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "studioAngle": 4.5,
+    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
   },
   "frieren": {
     "inks": [

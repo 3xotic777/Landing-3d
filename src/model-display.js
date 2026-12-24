@@ -28,7 +28,8 @@ export function createModelDisplay() {
       mount = host;
       container.replaceChildren(host);
       try {
-        const show = isTurntable(id)
+        const turntable = isTurntable(id, options.design);
+        const show = turntable
           ? showTurntable
           : (await import('./viewer.js')).showModel;
         if (mount !== host) return false;
@@ -37,7 +38,7 @@ export function createModelDisplay() {
           loaded = await show(host, id, options);
         } catch (error) {
           if (mount !== host) return false;
-          if (isTurntable(id) || !colors || !filamentSheet(id)) throw error;
+          if (turntable || !colors || !filamentSheet(id)) throw error;
           loaded = await showTurntable(host, id, { ...options, colors });
         }
         if (mount !== host) {

@@ -90,7 +90,7 @@ function showPhoto(path) {
   const rotate = $('rotate');
   if (rotate) {
     rotate.disabled = false;
-    rotate.textContent = viewLabel(current.model);
+    rotate.textContent = viewLabel(current.model, currentFinish.design);
     rotate.setAttribute('aria-pressed', 'false');
   }
 }
@@ -132,7 +132,7 @@ function detail(piece, category, finish) {
   $('detail-tools').replaceChildren();
   $('detail-thumbs').replaceChildren();
   if (piece.model) {
-    const b = el('button', 'soft', viewLabel(piece.model));
+    const b = el('button', 'soft', viewLabel(piece.model, finish.design));
     b.id = 'rotate';
     b.setAttribute('aria-pressed', 'false');
     b.onclick = () => rotateModel(b);

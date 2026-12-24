@@ -30,6 +30,7 @@ const studioCovers = new Map([
   ['angel-del-ocaso', 'angel-del-ocaso-blanco'],
   ['arquera-elfa', 'arquera-elfa'],
   ['calavera-con-audifonos', 'calavera-con-audifonos'],
+  ['figura-anime', 'figura-anime'],
   ['frieren', 'frieren'],
   ['gato-mago', 'gato-mago'],
 ]);

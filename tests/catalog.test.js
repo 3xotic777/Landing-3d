@@ -5,7 +5,7 @@ import { load } from 'cheerio/slim';
 import sharp from 'sharp';
 import { withPaths, piecePath, sectionPath } from '../src/catalog-paths.js';
 import { colors, designFor, engineeringSpec, initialFinish, quoteFor, white } from '../src/finishes.js';
-import { openingFrame } from '../src/turntable.js';
+import { filamentSheet, isTurntable, openingFrame, viewLabel } from '../src/turntable.js';
 import engineering from '../src/engineering.json' with { type: 'json' };
 import prices from '../src/piece-prices.json' with { type: 'json' };
 import { matchPath } from '../server/catalog.js';
@@ -400,9 +400,10 @@ test('La portada y el giro de la Niña de las flores conservan los colores de ca
 
 test('Los personajes a todo color conservan sus precios y las dos cámaras en cada resolución', async () => {
   const meta = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url))).metadata();
-  for (const key of ['frieren', 'gato-mago', 'arquera-elfa', 'calavera-con-audifonos']) {
-    const piece = { model: 'giro/' + key, title: key };
+  for (const key of ['frieren', 'gato-mago', 'arquera-elfa', 'calavera-con-audifonos', 'figura-anime']) {
+    const piece = { model: (key === 'figura-anime' ? 'coleccion/' : 'giro/') + key, title: key };
     const design = designFor(piece);
+    assert.ok(isTurntable(piece.model, design));
     const quote = quoteFor(piece, initialFinish(design, piece));
     assert.ok(design.detailView && design.mobileSheet);
     assert.ok(new Set(design.inks.map(([, hex]) => hex)).size >= 8);
@@ -426,6 +427,29 @@ test('Los personajes a todo color conservan sus precios y las dos cámaras en ca
       assert.ok(size >= 700 && size < previous);
       previous = size;
     }
+  }
+});
+
+test('Paimon conserva el modelo de filamentos y la portada coincide con el primer ángulo de estudio', async () => {
+  const model = 'coleccion/figura-anime';
+  const design = designFor({ model });
+  assert.equal(isTurntable(model), false);
+  assert.equal(viewLabel(model), 'Girar modelo en 3D');
+  assert.equal(filamentSheet(model), 'nativos/' + model);
+  assert.equal(viewLabel(model, design), 'Girar en 360°');
+  assert.equal(design.inks.length, 10);
+  assert.equal(design.paintedMesh, undefined);
+  const native = 'coleccion/esfera-navidena';
+  assert.equal(isTurntable(native, designFor({ model: native })), false);
+  const image = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url)));
+  const preview = photo => photo.resize(240).flatten({ background: '#182636' }).raw().toBuffer();
+  const cover = await preview(image('media/figura-anime-diseno'));
+  for (const suffix of ['', '-movil']) {
+    const sheet = image('disenos/figura-anime' + suffix);
+    const side = (await sheet.metadata()).width / 6;
+    const first = await preview(sheet.extract({ left: 0, top: 0, width: side, height: side }));
+    const error = first.reduce((sum, value, i) => sum + Math.abs(value - cover[i]), 0);
+    assert.ok(error / first.length < 3, 'Paimon en portada y al empezar el giro');
   }
 });
 
