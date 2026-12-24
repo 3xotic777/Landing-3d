@@ -347,6 +347,23 @@ test('La repisa y los dos cuencos abren en el ángulo de portada y el gato tiene
   }
 });
 
+test('El Ángel del ocaso conserva las dos fotos de estudio y los giros de 24 ángulos', async () => {
+  const key = 'angel-del-ocaso';
+  const info = src => sharp(readFileSync(new URL('../public/' + src + '.webp', import.meta.url))).metadata();
+  const [color, white, rotation, detail, blank, shade] = await Promise.all([
+    'media/' + key + '-diseno', 'media/' + key + '-blanco', 'disenos/' + key,
+    'disenos/detalle/' + key, 'giros/' + key, 'filamentos/' + key,
+  ].map(info));
+  for (const photo of [color, white]) {
+    assert.equal(photo.width, photo.height);
+    assert.ok(photo.width >= 1200);
+  }
+  for (const sheet of [rotation, detail, blank, shade]) {
+    const width = sheet === blank || sheet === shade ? 500 : 800;
+    assert.deepEqual([sheet.width, sheet.height, sheet.hasAlpha], [width * 6, width * .92 * 4, true]);
+  }
+});
+
 test('La portada y el giro de la Niña de las flores conservan los colores de cada relieve', async () => {
   const key = 'maceta-nina-floral';
   const model = 'giro/' + key;

@@ -24,19 +24,21 @@ async function renderTurntable(key) {
   return sheet.extract({ top: Math.floor(frame / 6) * height, left: (frame % 6) * width, width, height });
 }
 
-// Models first published with their design already have a full-sized color cover.
+// A separately rendered color portrait can accompany an unpainted gallery image.
+// Keep the original studio shot instead of extracting a smaller transparent frame.
+const studioCovers = new Map([['angel-del-ocaso', 'angel-del-ocaso-blanco']]);
 const previews = {};
 for (const [key, design] of Object.entries(designs)) {
   if (design.defaultDesign) continue;
   const path = '/media/' + key + '-diseno.webp';
-  if (design.photo === 'studio') {
+  if (studioCovers.has(key) || design.photo === 'studio') {
     // The studio simulation is the original asset. Never repaint or re-encode it.
     await sharp('public' + path).metadata();
   } else {
     const frame = design.photo ? await renderPhoto(key, design) : await renderTurntable(key);
     await frame.webp({ quality: 94, alphaQuality: 100 }).toFile('public' + path);
   }
-  const source = key === 'joyero-sardinas' ? 'sardinas' : key;
+  const source = studioCovers.get(key) ?? (key === 'joyero-sardinas' ? 'sardinas' : key);
   previews['/media/' + source + '.webp'] = path;
 }
 await writeFile('src/design-previews.json', JSON.stringify(previews, null, 2) + '\n');

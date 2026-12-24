@@ -24,6 +24,12 @@ En `src/piece-designs.json`, la opción `monochrome` elige el fondo gris y `deta
 
 Antes de dar de alta una figura nueva, publica y comprueba las imágenes. Después del alta, vuelve a compilar para que el HTML inicial incluya el enlace de la colección. Ejecuta `npm test` para verificar el mapa, las direcciones canónicas y las imágenes de cada acabado.
 
+## Ángel del ocaso
+
+La ficha de [Ángel del ocaso](https://capaco3d.com/personajes/angel-del-ocaso/) usa la clave `giro/angel-del-ocaso`. La primera imagen de la galería muestra la pieza en blanco. La segunda muestra el acabado a color. La portada cuadrada del catálogo proviene de un render de estudio independiente y se conserva al regenerar las vistas.
+
+En `src/piece-designs.json`, `whiteBaseOnly` restringe la pieza sin diseño al color blanco. El servidor comprueba esta restricción al calcular el pedido. La versión digital se entrega como un ZIP privado con STL, 3MF y guía. Mantén el editable de Blender, el visor de taller y los archivos de impresión fuera de `public/` y de Git.
+
 ## Piezas de ingeniería y videojuegos
 
 Las variantes de Tripo en Videojuegos usan la ruta interna `giro/`. Los tres Link (`link-bosque`, `link-accion` y `link-hyrule`), los dos Kratos (`kratos-guerrero` y `kratos-mini`) y Sonic clásico (`sonic-clasico`) se abren con «Pintada a mano». Ese precio incluye impresión y pintura. Mario (`mario-aventura`) se abre con el diseño de cuatro colores. Al cambiar de nombre una ficha en el panel, conserva la clave del visor y sus imágenes para mantener sus acabados y precios.
