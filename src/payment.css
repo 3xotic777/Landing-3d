@@ -35,6 +35,33 @@ main h2, legend { font: 700 1.86rem/1.08 var(--display); letter-spacing: -.015em
 .product-option { margin: 10px 0 3px; font-size: .94rem; }
 #swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid #ffffff54; flex-shrink: 0; }
 #summary small { color: var(--muted); font-size: .875rem; }
+.basket-heading, .basket-line, .basket-line-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.basket-heading { flex-wrap: wrap; }
+.basket-heading a { color: var(--turq); font-weight: 700; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+#basket-lines {
+  max-height: clamp(190px, 100svh - 460px, 409px);
+  overflow-y: auto;
+  margin: 16px 0 0;
+  padding: 0 6px 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+.basket-line { border-top: 1px solid #46433a; padding-block: 13px; }
+.basket-line:last-child { padding-bottom: 0; }
+.basket-line img { width: clamp(48px, 5vw, 65px); height: auto; aspect-ratio: 1; object-fit: contain; background: var(--paper); border-radius: 12px; }
+.basket-line > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.basket-line small { display: block; margin: 3px 0 5px; }
+.basket-line-price { flex-wrap: wrap; gap: 3px 8px; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.basket-line-price span { color: var(--muted); }
+.basket-line-price b { white-space: nowrap; }
+@media (max-height: 680px) {
+  #summary:has(#basket-summary:not([hidden])) { position: static; }
+}
 #units, .totals > p { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #units { margin-top: 22px; }
 .stepper { display: inline-flex; border: 1px solid #716a5d; border-radius: 30px; align-items: stretch; overflow: hidden; }
@@ -120,6 +147,7 @@ main .button.dark:hover { color: var(--ink); background: var(--turq); }
   .pay-wrap { max-width: 590px; }
   #purchase { display: flex; flex-direction: column; align-items: stretch; gap: 26px; }
   #summary { position: static; }
+  #basket-lines { max-height: min(55svh, 475px); }
 }
 @media (max-width: 560px) {
   .top .brand { --symbol-size: 36px; --name-width: 125px; gap: 6px; }

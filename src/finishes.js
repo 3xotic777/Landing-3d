@@ -1,5 +1,6 @@
 import { whatsapp } from './catalog-data.js';
 import { priceFor } from './pricing.js';
+import { siestaModel, siestaPrice } from './siesta.js';
 import designs from './piece-designs.json' with { type: 'json' };
 import prices from './piece-prices.json' with { type: 'json' };
 import engineering from './engineering.json' with { type: 'json' };
@@ -35,6 +36,8 @@ export function pieceKey(piece) {
 export function designFor(piece) {
   if (isEngineering(piece)) return null;
   const key = pieceKey(piece);
+  const animal = siestaModel(piece);
+  if (animal) return { key, name: 'Modo Siesta', whiteBaseOnly: true, inks: animal.inks };
   return Object.hasOwn(designs, key) ? { ...designs[key], key } : null;
 }
 
@@ -48,15 +51,16 @@ export function quoteFor(piece, finish) {
   const rates = Object.hasOwn(prices, key) ? prices[key] : null;
   const { mix } = finish;
   const design = isEngineering(piece) ? null : finish.design;
-  const whiteBaseOnly = designs[key]?.whiteBaseOnly;
+  const animal = siestaModel(piece);
+  const whiteBaseOnly = animal || designs[key]?.whiteBaseOnly;
   const unsupported = whiteBaseOnly && !design && (finish.slots.length !== 1 || finish.slots[0] !== 0);
   // A custom mix needs a quote even while only its first color is selected.
   const variant = design?.painted ? 'painted' : design ? 'design' : 'single';
-  const original = rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
+  const original = animal ? siestaPrice : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
   const pricing = mix || unsupported ? { unitPrice: null } : priceFor(piece, variant, original);
   const rate = pricing.unitPrice;
   const amount = rate ? formatCOP(rate) : 'A cotizar';
-  const size = rates?.size || engineeringSpec(piece)?.size || '';
+  const size = animal?.size || rates?.size || engineeringSpec(piece)?.size || '';
   const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + deliveryEstimate
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';
@@ -65,7 +69,7 @@ export function quoteFor(piece, finish) {
     : whiteBaseOnly && rate ? 'En blanco · Sin diseño'
     : (mix ? 'Combinación · ' : 'Un color · ') + colorLabel(finish);
   let message = 'Hola, quiero cotizar «' + piece.title + '». ' + label + '.';
-  if (design && !design.painted) {
+  if (design && !design.painted && !animal) {
     message += (whiteBaseOnly || design.inks.length > 4 ? ' El acabado combina ' : ' Los filamentos son ') +
       design.inks.map(([ink, , zone]) => ink + ' (' + zone + ')').join(', ') + '.';
   }

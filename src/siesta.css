@@ -1,0 +1,174 @@
+#key-nav:not([hidden]) {
+  position: relative; width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1px solid #49463f; border-radius: 50%; color: var(--ivory); background: transparent;
+}
+#key-nav b {
+  position: absolute; top: -3px; right: -3px; min-width: 18px; padding: 0 3px;
+  border-radius: 10px; font-size: 11px; line-height: 18px; color: #102123; background: var(--turq);
+}
+#key-nav:hover { border-color: var(--turq); }
+@media (max-width: 1210px) {
+  .top .social-links:has(#key-nav:not([hidden])) .nav-contact { width: 42px; min-height: 42px; padding: 0; }
+  .top .social-links:has(#key-nav:not([hidden])) .social-label { display: none; }
+}
+@media (max-width: 440px) {
+  .top-inner:has(#key-nav:not([hidden])) .brand { flex: 1; min-width: 0; }
+  .top-inner:has(#key-nav:not([hidden])) .brand-name { flex: 1; }
+}
+/* Make room for the featured collection without cropping the previous artwork. */
+.collection-wall .collection-poster[data-art='blanco-y-negro']:nth-child(7n + 3):has(+ [data-art='llaveritos']) {
+  grid-column: 1 / -1;
+}
+.collection-wall .collection-poster[data-art='llaveritos'] {
+  --letter: #241e42;
+  order: -1;
+  grid-column: 1 / -1;
+  background: #dacdfb url('/media/siesta-cielo-1.webp') center 44% / cover;
+  min-height: clamp(230px, 22vw, 325px);
+}
+.collection-poster[data-art='llaveritos']::before { opacity: .06; }
+.collection-wall .collection-poster[data-art='llaveritos'] .poster-art {
+  inset: 2% 5% auto auto;
+  height: 96%;
+  width: 62%;
+  filter: none;
+}
+.collection-wall .collection-poster[data-art='llaveritos'] .poster-caption { width: 36%; }
+.collection-wall .collection-poster[data-art='llaveritos'] .poster-caption h3 {
+  font-size: min(21cqi, clamp(48px, 6vw, 90px));
+}
+.collection-poster[data-art='llaveritos'] .poster-credit { font-size: .95rem; font-weight: 650; }
+
+.figure-studio.siesta { grid-template-columns: minmax(0, 1.55fr) minmax(390px, 1fr); }
+.siesta .figure-stage {
+  background: #e6dcff var(--siesta-sky, none) center / 100% 100%;
+  scroll-margin-top: 90px;
+  color: #251f45;
+}
+.siesta .stage-readout span, .siesta .figure-hint { background: #fffcf5d9; }
+.siesta .study-photo img { padding: 12%; filter: drop-shadow(0 12px 10px #22143f40); }
+.siesta .figure-spec { padding: clamp(24px, 2.5vw, 40px); }
+.siesta #filaments > :not(#figure-price),
+.siesta .figure-actions, .siesta .figure-note { display: none; }
+.siesta #filaments { margin-top: 15px; padding-top: 14px; }
+.siesta #figure-price { margin-bottom: 18px; }
+.siesta .figure-hint { bottom: 14px; left: 16px; }
+#key-zoom { display: flex; position: absolute; bottom: 12px; right: 15px; background: #fffcf5e6; border-radius: 22px; }
+#key-zoom button { display: grid; place-items: center; height: 39px; width: 41px; background: transparent; font-size: 20px; }
+#key-zoom svg { width: 21px; }
+#key-zoom button + button { border-left: 1px solid #251f4526; }
+#key-zoom button:hover { color: var(--teal); }
+#key-shop { font-size: .875rem; }
+#key-shop button:disabled, #key-dialog button:disabled { cursor: default; opacity: .42; }
+.key-option, .key-line, .key-links, .key-step, #key-bag, #key-summary, .key-top,
+.key-option button, #key-motion, #key-dots, .key-links a { display: flex; align-items: center; }
+.key-option, .key-links, #key-summary, .key-top { justify-content: space-between; gap: 8px; }
+.key-option > span { font-weight: 680; }
+.key-option > div {
+  flex: 0 1 71%; display: grid; grid-template-columns: 1.15fr 1fr; border-radius: 30px;
+  padding: 3px; border: 1px solid #514d43; background: #151515;
+}
+.key-option button {
+  justify-content: center; border-radius: 22px; background: transparent; min-height: 35px;
+  font-size: .84rem; white-space: nowrap; padding-inline: 9px; gap: 6px;
+}
+.key-option button[aria-pressed=true] { background: var(--ivory); color: var(--ink); font-weight: 750; }
+#key-dots { padding-left: 5px; }
+#key-dots i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #251f4540; margin-left: -5px; }
+#key-motion, #key-still { min-height: 45px; font-size: .8rem; color: var(--muted); }
+#key-motion { gap: 10px; cursor: pointer; }
+#key-motion input { flex: 1; min-width: 45px; accent-color: var(--turq); height: 31px; }
+#key-motion output { font-weight: 680; width: 30px; color: var(--turq); text-align: right; }
+#key-still { display: flex; align-items: center; }
+.key-line { gap: 11px; margin: 20px 0 0; }
+.key-step { flex-shrink: 0; border: 1px solid #938977; border-radius: 25px; }
+.key-step button, .key-step input, .key-step span {
+  padding: 0; width: 37px; min-height: 38px; display: grid; place-content: center;
+  border: 0; background: transparent; color: inherit; font: 700 .94rem var(--body);
+  appearance: textfield; text-align: center;
+}
+.key-step input::-webkit-inner-spin-button, .key-step input::-webkit-outer-spin-button { appearance: none; }
+.key-step button { font-size: 1.16rem; font-weight: 500; border-radius: 50%; }
+.key-step button:not(:disabled):hover { background: #918b7f35; }
+#key-add, #key-pay { flex: 1; border-radius: 30px; min-height: 45px; padding: 8px 12px; }
+#key-notice { font-size: .8rem; color: var(--muted); margin-top: 12px; }
+#key-notice:empty { display: none; }
+#key-bag {
+  width: 100%; gap: 10px; border-radius: 12px; margin-top: 12px; padding: 14px; font-weight: 680;
+  text-align: left; color: var(--ivory); background: #34322d;
+}
+#key-bag strong { color: var(--turq); margin-left: auto; }
+#key-bag:hover { background: #45413c; }
+.key-links { margin-top: 16px; font-size: .83rem; font-weight: 630; }
+.key-links > * { background: transparent; padding: 3px 0; text-underline-offset: 4px; }
+.key-links a { gap: 5px; }
+.key-links > :is(button,a):hover, .key-remove:hover { text-decoration: underline; }
+#key-dialog {
+  margin: auto; width: min(505px, 94vw); padding: 22px 24px;
+  border-radius: 20px; overscroll-behavior: contain; border: 1px solid #49463f;
+  color: var(--ivory); background: #201f1c; color-scheme: dark;
+  max-height: 91vh; max-height: 91dvh;
+}
+body:has(#key-dialog[open]) { overflow: hidden; }
+#key-title { font-size: 2rem; }
+.key-top button { border-radius: 50%; background: #373632; width: 39px; height: 39px; display: grid; place-items: center; }
+#key-items { list-style: none; margin: 14px 0; padding: 0; max-height: min(44vh,460px); overflow: auto; scrollbar-width: thin; }
+.key-item { display: grid; grid-template-columns: 70px minmax(0,1fr) auto; gap: 13px; align-items: center; padding: 14px 0; border-top: 1px solid #504d47; }
+.key-item img { border-radius: 14px; padding: 5px; background: #e4d8f5; aspect-ratio: 1; object-fit: contain; }
+.key-item strong, .key-item small { display: block; overflow-wrap: anywhere; }
+.key-item small, #key-dialog p { color: #d5cbb9; line-height: 1.44; margin-top: 2px; font-size: .8rem; }
+.key-item .key-remove { font-size: .77rem; color: var(--turq); background: transparent; padding: 6px 0; }
+.key-cost { font-size: .88rem; text-align: right; }
+.key-cost .key-step { margin-top: 6px; }
+.key-cost .key-step > * { width: 33px; min-height: 33px; }
+#key-summary { padding: 16px 0 8px; border-top: 1px solid #504d47; font-size: .93rem; }
+#key-summary strong { font-size: 1.12rem; color: var(--turq); }
+#key-pay { width: 100%; margin-top: 17px; }
+.piece-tile[href^="/llaveritos/"] img { padding: 6%; background: #dcd0f7; }
+.piece-tile[href^="/llaveritos/"]:nth-child(4n+2) img { background: #cce6f5; }
+.piece-tile[href^="/llaveritos/"]:nth-child(4n+3) img { background: #c7efdd; }
+.piece-tile[href^="/llaveritos/"]:nth-child(4n) img { background: #ffded0; }
+.catalogue[data-keychains] #piece-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(133px, 1fr)); scroll-margin-top: 100px; overflow: visible;
+}
+.catalogue[data-keychains] .piece-tile img { height: auto; aspect-ratio: 1.15; }
+@media (max-width: 920px) and (min-width: 761px) {
+  .figure-studio.siesta { grid-template-columns: minmax(0,1fr) 345px; }
+  .siesta .figure-spec { padding: 20px; }
+}
+@media (max-width: 760px) {
+  .figure-studio.siesta { grid-template-columns: minmax(0,1fr); }
+  .siesta .figure-stage { min-height: clamp(300px,82vw,435px); scroll-margin-top: 72px; }
+  .siesta .figure-spec { padding: 19px; }
+  .siesta .figure-hint { bottom: 15px; left: 10px; font-size: 11px; }
+  #key-zoom { right: 9px; bottom: 9px; }
+  #key-zoom button { height: 36px; width: 36px; }
+  .catalogue[data-keychains] #piece-strip { grid-template-columns: repeat(auto-fit, minmax(min(99px,30%), 1fr)); gap: 7px; }
+}
+@media (max-width: 720px) {
+  .collection-wall .collection-poster[data-art='llaveritos']:not(:nth-child(7n + 1)) {
+    grid-column: 1 / -1; min-height: 220px; height: 52vw; max-height: 295px;
+  }
+  .collection-wall .collection-poster[data-art='llaveritos']:not(:nth-child(7n + 1)) .poster-art {
+    position: absolute; width: 83%; height: 71%; top: 0; right: 7%;
+  }
+  .collection-wall .collection-poster[data-art='llaveritos']:not(:nth-child(7n + 1)) .poster-caption {
+    width: 100%; display: flex; align-items: baseline; gap: 10px; justify-content: space-between;
+  }
+  .collection-wall .collection-poster[data-art='llaveritos']:not(:nth-child(7n + 1)) h3 { font-size: clamp(36px, 8vw, 49px); }
+  .collection-wall .collection-poster[data-art='llaveritos']:not(:nth-child(7n + 1)) .poster-credit { display: block; font-size: .78rem; }
+  .collection-wall .collection-poster[data-art='blanco-y-negro']:nth-child(7n+3):has(+ [data-art='llaveritos']) { grid-column: auto; }
+}
+@media (max-width: 410px) {
+  .siesta .figure-spec { padding: 15px; }
+  .key-line { gap: 8px; }
+  .key-step button, .key-step input { width: 32px; }
+  .key-option button { padding-inline: 6px; font-size: .79rem; }
+  #key-dots { display: none; }
+  #key-add { font-size: .8rem; padding-inline: 6px; gap: 5px; }
+  #key-dialog { padding: 17px 14px; }
+  .key-item { grid-template-columns: 48px minmax(0,1fr) auto; gap: 7px; }
+  .key-item strong { font-size: .9rem; }
+  .key-cost .key-step > * { width: 30px; }
+  .key-links { font-size: .75rem; }
+}

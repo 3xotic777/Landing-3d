@@ -17,6 +17,10 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const inCollection = (data, section) => data.pieces.filter(p => p.section_id === section.id);
 
 function pieceCopy(piece, quote) {
+  if (piece.sectionSlug === 'llaveritos') return {
+    title: 'Llavero 3D · ' + piece.title + ' | Modo Siesta',
+    description: piece.description + ' Elige un llavero fijo o articulado, en blanco o a color. Combina varios en un solo envío.',
+  };
   const record = productCopy[pieceKey(piece)];
   const file = fileFor(piece);
   // Changes to a product name in the shop must take effect without a rebuild.
@@ -106,7 +110,7 @@ export function homeWithLinks(html, data) {
     const top = $('<div class="poster-top"><span class="poster-count"></span><span class="poster-arrow" data-icon="upRight"></span></div>');
     top.find('.poster-count').text(pieces.length + (pieces.length === 1 ? ' pieza' : ' piezas'));
     const caption = $('<div class="poster-caption"></div>')
-      .append($('<h3></h3>').text(collectionCopy(section).card), $('<span class="poster-credit"></span>').text(panorama?.caption || cover.title));
+      .append($('<h3></h3>').text(collectionCopy(section).card), $('<span class="poster-credit"></span>').text(art === 'llaveritos' ? 'Modo Siesta' : panorama?.caption || cover.title));
     wall.append(card.append(top, caption));
   }
   addExamples($, data);
@@ -184,6 +188,7 @@ export function catalogPage(html, data, section, piece) {
   $('a[href="#inicio"]').attr('href', '/');
   $('header a[href="#catalogo"]').attr('href', '/#catalogo');
   $('#catalogo').attr('data-section-id', section.id);
+  if (section.slug === 'llaveritos') $('#catalogo').attr('data-keychains', '');
   $('#gallery-context, #collection-wall').empty().attr('hidden', '');
   $('#catalog-status').empty();
   const trail = $('<nav class="catalog-trail" aria-label="Ruta del catálogo"><a id="back-collections" class="gallery-back" href="/#catalogo"><span data-icon="left"></span>Colecciones</a></nav>');

@@ -6,6 +6,8 @@ import { coverImage, imageAlt } from './catalog-media.js';
 import { piecePath } from './catalog-paths.js';
 import { paymentAvailable, payments } from './payment-api.js';
 import { watchPrices } from './live-prices.js';
+import { decodeBasket, encodeBasket, lineAmount, lineLabel, resolveBasket } from './siesta-cart.js';
+import { siestaImage, siestaNumber } from './siesta.js';
 import {
   delivery, departments, fingerprint, isAttempt, outsideShipping, resolveItem, statusText,
   totals, validProof,
@@ -19,12 +21,53 @@ const fields = form.elements;
 const reference = query.get('pedido');
 const keyFor = id => 'capa:acceso:' + id;
 const lastPurchase = id => 'capa:compra:' + id;
+const basketKey = 'capa:llaveritos';
+const orderBasket = id => basketKey + ':' + id;
 const help = text => {
   const link = new URL(whatsapp);
   link.searchParams.set('text', text);
   return link.href;
 };
 icons();
+
+function showBasket({ lines, quantity }) {
+  $('basket-count').textContent = quantity === 1 ? '1 llaverito' : quantity + ' llaveritos';
+  $('basket-lines').replaceChildren(...lines.map(line => {
+    const row = el('li', 'basket-line');
+    const image = el('img');
+    image.src = siestaImage(line.number, line.fixed, line.white);
+    image.alt = '';
+    image.loading = 'lazy';
+    const details = el('div');
+    const price = el('div', 'basket-line-price');
+    price.append(el('span', '', line.quantity + ' × ' + formatCOP(line.unitPrice)),
+      el('b', '', formatCOP(lineAmount(line))));
+    details.append(el('strong', '', line.title), el('small', '', lineLabel(line)), price);
+    row.append(image, details);
+    return row;
+  }));
+}
+
+function rememberBasket(id, lines) {
+  try {
+    const encoded = encodeBasket(lines);
+    if (encoded && localStorage.getItem(basketKey) === encoded)
+      localStorage.setItem(orderBasket(id), encoded);
+  } catch { /* Storage is optional for physical orders. */ }
+}
+
+// Keep pending baskets and edits made in another tab. Consume a receipt at most once.
+function syncBasket(order) {
+  if (order.kind !== 'physical' || !['paid', 'failed', 'canceled', 'refunded'].includes(order.status)) return;
+  try {
+    const key = orderBasket(order.reference);
+    const paidBasket = localStorage.getItem(key);
+    if (!paidBasket) return;
+    if (order.status === 'paid' && localStorage.getItem(basketKey) === paidBasket)
+      localStorage.removeItem(basketKey);
+    localStorage.removeItem(key);
+  } catch { /* Never hide a confirmed payment because storage is blocked. */ }
+}
 
 function showState(title, detail) {
   $('loading').hidden = form.hidden = true;
@@ -35,30 +78,53 @@ function showState(title, detail) {
 }
 
 async function prepare() {
+  const isBasket = query.has('llaveritos');
+  if (isBasket) {
+    $('return').href = '/llaveritos/';
+    $('return').lastChild.textContent = 'Volver a llaveritos';
+  }
   const config = paymentAvailable();
   const data = await catalog();
-  const piece = data.pieces.find(row => row.id === query.get('pieza'));
-  const color = query.get('color');
-  const variant = query.get('acabado');
-  const item = resolveItem(piece, variant, color);
-  if (!item) {
-    showState('Revisa tu selección', 'Vuelve al catálogo y selecciona la pieza y el acabado que quieres comprar.');
+  const lines = isBasket && query.getAll('llaveritos').length === 1 && !query.has('pieza') &&
+    !query.has('acabado') && !query.has('color') ? decodeBasket(query.get('llaveritos')) : null;
+  let basket = lines && resolveBasket(lines, data.pieces);
+  const piece = isBasket ? null : data.pieces.find(row => row.id === query.get('pieza'));
+  if (siestaNumber(piece)) {
+    $('return').href = '/llaveritos/';
+    $('return').lastChild.textContent = 'Volver a llaveritos';
+    return showState('Elige tus llaveritos', 'Elige el modelo, la versión y el acabado en tu carrito antes de pagar.');
+  }
+  const color = isBasket ? null : query.get('color');
+  const variant = isBasket ? 'siesta' : query.get('acabado');
+  const item = isBasket ? null : resolveItem(piece, variant, color);
+  if (!item && !basket) {
+    showState('Revisa tu selección', isBasket
+      ? 'Vuelve a los llaveritos y revisa los modelos, los acabados y las cantidades de tu carrito.'
+      : 'Vuelve al catálogo y selecciona la pieza y el acabado que quieres comprar.');
     return;
   }
 
-  const { file } = item;
-  let { quote } = item;
+  const file = item?.file;
+  let quote = item?.quote;
   const digital = Boolean(file);
-  const category = data.sections.find(section => section.id === piece.section_id);
-  $('return').href = piecePath(category, piece);
-  $('return').lastChild.textContent = 'Volver a la pieza';
-  $('kind').textContent = digital ? 'Descarga digital' : 'Impresión 3D por encargo';
-  $('title').textContent = piece.title;
-  $('finish').textContent = quote.label;
-  $('image').src = item.finish?.design || digital ? coverImage(piece) : imageUrl(piece.images[0]);
-  $('image').alt = item.finish?.design || digital ? imageAlt(piece) : piece.title;
-  $('dimensions').textContent = quote.size;
-  $('delivery').hidden = $('delivery').disabled = $('units').hidden = digital;
+  if (basket) {
+    $('kind').textContent = 'Llaveritos · Modo Siesta';
+    $('single-product').hidden = true;
+    $('basket-summary').hidden = false;
+    showBasket(basket);
+  } else {
+    const category = data.sections.find(section => section.id === piece.section_id);
+    $('return').href = piecePath(category, piece);
+    $('return').lastChild.textContent = 'Volver a la pieza';
+    $('kind').textContent = digital ? 'Descarga digital' : 'Impresión 3D por encargo';
+    $('title').textContent = piece.title;
+    $('finish').textContent = quote.label;
+    $('image').src = item.finish?.design || digital ? coverImage(piece) : imageUrl(piece.images[0]);
+    $('image').alt = item.finish?.design || digital ? imageAlt(piece) : piece.title;
+    $('dimensions').textContent = quote.size;
+  }
+  $('units').hidden = fields.quantity.disabled = digital || isBasket;
+  $('delivery').hidden = $('delivery').disabled = digital;
   $('delivery-estimate').hidden = digital;
   $('delivery-estimate').textContent = digital ? '' : deliveryEstimate;
   $('phone-field').hidden = fields.phone.disabled = digital;
@@ -68,7 +134,9 @@ async function prepare() {
   $('national-fee').textContent = formatCOP(outsideShipping);
   $('consent-text').textContent = digital
     ? 'Entiendo que compro un archivo para imprimir y autorizo el uso de mis datos para gestionar la compra y el acceso a la descarga.'
-    : 'Confirmo el acabado y la dirección de entrega y autorizo el uso de mis datos para gestionar el pago y el envío.';
+    : isBasket
+      ? 'Confirmo los llaveritos, sus acabados, las cantidades y la dirección de entrega. Autorizo el uso de mis datos para gestionar el pago y el envío.'
+      : 'Confirmo el acabado y la dirección de entrega y autorizo el uso de mis datos para gestionar el pago y el envío.';
   if (digital) {
     try {
       const previous = localStorage.getItem(lastPurchase(piece.id));
@@ -94,14 +162,18 @@ async function prepare() {
           $('image').classList.add('tinted');
         }).catch(() => { /* Keep the catalog image and the selected swatch. */ });
       }
-    } else if (item.finish.design?.photo) {
+    } else if (item?.finish.design?.photo) {
       photoDesign(item.finish.design).then(url => { $('image').src = url; }).catch(() => {});
     }
     for (const name of departments) fields.department.append(el('option', '', name));
   }
 
-  const count = () => digital ? 1 : fields.quantity.valueAsNumber;
+  const count = () => basket ? basket.quantity : digital ? 1 : fields.quantity.valueAsNumber;
   const zone = () => digital ? 'digital' : fields.zone.value;
+  // Shipping applies once to the complete group, regardless of its number of models.
+  const amountsFor = (quantity, destination) => basket
+    ? totals(basket.subtotal, 1, destination)
+    : totals(quote.unitPrice, quantity, destination);
   function update() {
     const quantity = count();
     const outside = zone() === 'national';
@@ -109,10 +181,10 @@ async function prepare() {
       label.hidden = !outside;
       label.querySelector('input,select').disabled = !outside;
     });
-    const amounts = totals(quote.unitPrice, quantity, zone() || 'bogota');
+    const amounts = amountsFor(quantity, zone() || 'bogota');
     $('minus').disabled = !(quantity > 1);
     $('plus').disabled = !(quantity < 99);
-    const discount = quote.promotion && amounts;
+    const discount = quote?.promotion && amounts;
     $('regular-row').hidden = $('saving-row').hidden = !discount;
     if (discount) {
       const regular = quote.regularPrice * quantity;
@@ -139,43 +211,68 @@ async function prepare() {
     $('offline-text').textContent = digital
       ? 'Todavía no se puede pagar ni descargar desde la tienda. Puedes consultarnos por este archivo.'
       : 'Por ahora puedes coordinar el pedido por WhatsApp. El envío es gratis en Bogotá y cuesta $10.000 en el resto de Colombia.';
-    $('offline-wa').href = digital ? help('Hola, me interesa comprar solo el archivo de «' +
-      piece.title + '» en ' + file.format + ' por ' + quote.amount + '.') : quote.href;
+    if (basket) {
+      const selection = basket.lines.map(line => line.quantity + ' × ' + line.title + ' · ' + lineLabel(line));
+      $('offline-wa').href = help('Hola, quiero pedir estos llaveritos de Modo Siesta.\n' + selection.join('\n') +
+        '\nSubtotal de ' + formatCOP(basket.subtotal) + ' antes del envío.');
+    } else {
+      $('offline-wa').href = digital ? help('Hola, me interesa comprar solo el archivo de «' +
+        piece.title + '» en ' + file.format + ' por ' + quote.amount + '.') : quote.href;
+    }
     $('units').hidden = true;
     $('shipping-row').hidden = !digital;
     if (!digital) {
-      $('subtotal-label').textContent = 'Precio por unidad';
+      if (!basket) $('subtotal-label').textContent = 'Precio por unidad';
       $('total').parentElement.hidden = true;
     }
     return;
   }
   $('fields').disabled = $('fields').hidden = false;
   let last, busy = false;
-  const refreshPrices = watchPrices([piece], () => {
+  const watched = basket ? data.pieces.filter(p => basket.lines.some(line => line.pieceId === p.id)) : [piece];
+  function confirmPrice(message) {
+    last = null;
+    fields.consent.checked = false;
+    $('price-notice').hidden = false;
+    $('price-notice').textContent = message;
+  }
+  const refreshPrices = watchPrices(watched, () => {
     if (busy) return;
+    if (basket) {
+      const current = resolveBasket(lines, data.pieces);
+      if (!current) return showState('Revisa tu selección', 'Vuelve a los llaveritos para consultar las opciones disponibles.');
+      if (current.lines.some((line, i) => line.unitPrice !== basket.lines[i].unitPrice)) {
+        basket = current;
+        showBasket(basket);
+        confirmPrice('Cambió el precio de tu selección. Revisa los llaveritos y el total antes de pagar.');
+        update();
+      }
+      return;
+    }
     const current = resolveItem(piece, variant, color);
     if (!current) return showState('Revisa tu selección', 'Vuelve a la ficha para consultar el precio vigente.');
     const changed = current.quote.unitPrice !== quote.unitPrice;
     const detailsChanged = current.quote.regularPrice !== quote.regularPrice ||
       current.quote.promotion?.percent_off !== quote.promotion?.percent_off;
     quote = current.quote;
-    if (changed) {
-      last = null;
-      fields.consent.checked = false;
-      $('price-notice').hidden = false;
-      $('price-notice').textContent = 'El precio cambió a ' + quote.amount + ' por unidad. Revisa el total antes de pagar.';
-    }
+    if (changed) confirmPrice('El precio cambió a ' + quote.amount + ' por unidad. Revisa el total antes de pagar.');
     if (changed || detailsChanged) update();
   });
   form.onsubmit = async event => {
     event.preventDefault();
     if (busy) return;
     const quantity = count();
-    const amounts = totals(quote.unitPrice, quantity, zone());
+    const amounts = amountsFor(quantity, zone());
     const input = {
       ...Object.fromEntries(new FormData(form)), quantity, zone: zone(), variant, color,
-      consent: fields.consent.checked, pieceId: piece.id, expectedTotal: amounts?.total,
+      consent: fields.consent.checked, pieceId: basket ? basket.lines[0].pieceId : piece.id,
+      expectedTotal: amounts?.total,
     };
+    if (basket) input.lines = lines;
+    if (!input.consent) {
+      $('payment-error').textContent = 'Revisa el pedido y confirma tu autorización antes de continuar.';
+      return;
+    }
     const customer = delivery(input);
     if (!customer || !amounts) {
       $('payment-error').textContent = digital ? 'Revisa el nombre y el correo electrónico.'
@@ -186,7 +283,7 @@ async function prepare() {
     $('fields').disabled = fields.quantity.disabled = $('minus').disabled = $('plus').disabled = true;
     $('pay-text').textContent = 'Preparando el pago…';
     try {
-      const identity = await fingerprint(JSON.stringify(input));
+      const identity = await fingerprint(JSON.stringify(basket ? [input, basket.lines] : input));
       if (last?.identity !== identity) {
         last = { identity, id: crypto.randomUUID() };
         try {
@@ -210,6 +307,7 @@ async function prepare() {
       }
       const response = await payments('checkout', input);
       if (response.reference !== last.id) throw new Error('reference');
+      if (basket) rememberBasket(last.id, lines);
       if (digital) {
         try { localStorage.setItem(lastPurchase(piece.id), last.id); } catch { /* Key already saved. */ }
       }
@@ -221,14 +319,19 @@ async function prepare() {
       } else location.assign('/pago/?pedido=' + last.id);
     } catch (error) {
       busy = false;
-      $('fields').disabled = fields.quantity.disabled = false;
+      $('fields').disabled = false;
+      fields.quantity.disabled = digital || isBasket;
       update();
       $('pay-text').textContent = 'Pagar con Mercado Pago';
-      if (error.message === 'price') await refreshPrices();
+      if (error.message === 'price') {
+        fields.consent.checked = false;
+        await refreshPrices();
+      }
       $('payment-error').textContent = ({
         storage: 'Permite que esta página guarde tu acceso a la descarga en este navegador antes de pagar.',
         price: 'El importe cambió. Revisa el total actualizado antes de volver a intentar el pago.',
-        quote: 'Esta opción requiere cotización. Vuelve a la ficha de la pieza.',
+        quote: basket ? 'Revisa tu carrito. Algún llaverito ya no está disponible para compra en línea.'
+          : 'Esta opción requiere cotización. Vuelve a la ficha de la pieza.',
         file: 'El archivo no está disponible. No se inició el cobro.',
         limited: 'Espera un minuto antes de reintentar.',
         invalid: 'Revisa los datos del pedido e inténtalo de nuevo.',
@@ -257,6 +360,7 @@ async function result() {
     try {
       const order = await payments('estado', { reference });
       if (order.reference !== reference || !Object.hasOwn(statusText, order.status)) throw new Error();
+      syncBasket(order);
       const paid = order.status === 'paid';
       const digital = order.kind === 'digital';
       const pending = ['created', 'pending'].includes(order.status);

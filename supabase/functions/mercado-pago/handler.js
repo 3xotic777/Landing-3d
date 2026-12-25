@@ -1,5 +1,6 @@
 import { fingerprint, isAttempt, validProof } from '../../../src/purchase.js';
 import { publishableKey } from '../../../src/catalog-data.js';
+import { siestaId } from '../../../src/siesta.js';
 import {
   mpEndpoint, orderFrom, paymentBody, PaymentError, paymentState, redirectFor, shop,
   validCheckout, validMpOrder, validateRequest,
@@ -112,7 +113,10 @@ export function createHandler({ store, token, secret, seller, signature, fetcher
   async function checkout(data) {
     validateRequest(data);
     if (!await ready()) throw new PaymentError(503, 'unavailable');
-    const order = orderFrom(data, await store.piece(data.pieceId));
+    const selection = data.variant === 'siesta'
+      ? await store.pieces([...new Set(data.lines.map(line => siestaId(line.number)))])
+      : await store.piece(data.pieceId);
+    const order = orderFrom(data, selection);
     const previous = await store.byId(order.id);
     if (previous) return redirectFor(previous, order);
     if (order.file_path && !await store.fileExists(order.file_path)) throw new PaymentError(503, 'file');

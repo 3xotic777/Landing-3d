@@ -28,7 +28,14 @@
           <h1>Tu pedido<span>.</span></h1>
         </div>
         <aside id="summary" aria-label="Resumen del pedido">
-          <div class="order-product">
+          <div id="basket-summary" hidden>
+            <div class="basket-heading">
+              <h2 id="basket-count"></h2>
+              <a href="/llaveritos/">Editar carrito</a>
+            </div>
+            <ul id="basket-lines" tabindex="0" aria-label="Llaveritos de tu pedido"></ul>
+          </div>
+          <div id="single-product" class="order-product">
             <img id="image" alt="" width="118" height="118" />
             <div>
               <h2 id="title"></h2>

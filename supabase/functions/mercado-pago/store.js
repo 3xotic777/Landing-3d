@@ -10,6 +10,14 @@ export function orderStore(db, catalog) {
   async function byId(id) {
     return unwrap(await table().select('*').eq('id', id).maybeSingle());
   }
+  const products = () => catalog.from('catalog_pieces')
+    .select('id,title,images,model,section_id,price_single,price_design,price_digital,catalog_sections(name)');
+  function priced(row, promotions) {
+    if (!row?.catalog_sections?.name) return null;
+    // Match the canonical category, including the single-color rule for Ingeniería.
+    const name = row.catalog_sections.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    return { ...row, sectionSlug: name, promotions };
+  }
   return {
     async fileExists(path) {
       const { data, error } = await db.storage.from('print-files').exists(path);
@@ -23,16 +31,18 @@ export function orderStore(db, catalog) {
     },
     async piece(id) {
       const [result, promotions] = await Promise.all([
-        catalog.from('catalog_pieces')
-          .select('id,title,images,model,section_id,price_single,price_design,price_digital,catalog_sections(name)')
-          .eq('id', id).maybeSingle(),
+        products().eq('id', id).maybeSingle(),
         promotionQuery(catalog),
       ]);
-      const row = unwrap(result);
-      if (!row?.catalog_sections?.name) return null;
-      // Match the canonical category, including the single-color rule for Ingeniería.
-      const name = row.catalog_sections.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-      return { ...row, sectionSlug: name, promotions: unwrap(promotions) };
+      return priced(unwrap(result), unwrap(promotions));
+    },
+    async pieces(ids) {
+      const [result, promotions] = await Promise.all([
+        products().in('id', ids),
+        promotionQuery(catalog),
+      ]);
+      const offers = unwrap(promotions);
+      return unwrap(result).map(row => priced(row, offers)).filter(Boolean);
     },
     byId,
     async byPayment(id) {

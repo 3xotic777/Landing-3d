@@ -10,6 +10,8 @@ import { collectionPanorama, portraitOf } from './portraits.js';
 import { catalogSearch, collectionCopy } from './collections.js';
 import { coverImage, imageAlt, posterImage, tileInfo } from './catalog-media.js';
 import { updateExamples, watchPrices } from './live-prices.js';
+import { siestaNumber } from './siesta.js';
+import { mountKeychains } from './siesta-shop.js';
 
 const $ = (id) => document.getElementById(id);
 const modified = (event) => event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
@@ -50,7 +52,7 @@ function collectionPoster(section, pieces) {
   top.append(arrow);
   const caption = el('div', 'poster-caption');
   caption.append(el('h3', '', label));
-  if (cover) caption.append(el('span', 'poster-credit', panorama?.caption || cover.title));
+  if (cover) caption.append(el('span', 'poster-credit', portrait === 'llaveritos' ? 'Modo Siesta' : panorama?.caption || cover.title));
   card.append(top, caption);
   return card;
 }
@@ -75,6 +77,7 @@ export function mountGallery(openDetail) {
   const hasLegacyRoute = () => location.hash.startsWith('#catalogo/');
   const onPiecePage = () => page.pieceId && !search.value.trim() && !hasLegacyRoute();
   const display = createModelDisplay();
+  const keychains = mountKeychains(() => pieces);
   const stagePhoto = $('stage-photo');
   const stageView = $('stage-view');
   const picture = $('stage-image');
@@ -229,6 +232,8 @@ export function mountGallery(openDetail) {
   function showPiece(index, reveal = false, measure = true) {
     selection = index;
     const piece = results[index];
+    const animal = siestaNumber(piece);
+    keychains.close();
     const design = designFor(piece);
     const stage = stageView.closest('.figure-stage');
     stage.classList.toggle('has-painting', Boolean(design?.painted));
@@ -239,8 +244,10 @@ export function mountGallery(openDetail) {
     stage.classList.toggle('night-studio', Boolean(design?.darkStudio));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? initialFinish(design, piece);
-    paintControls(finish, design);
-    showQuote('figure', piece, finish);
+    if (!animal) {
+      paintControls(finish, design);
+      showQuote('figure', piece, finish);
+    }
     const title = $('feature-title');
     if (page.pieceId === piece.id) title.textContent = piece.title;
     else {
@@ -259,7 +266,7 @@ export function mountGallery(openDetail) {
       button.disabled = results.length < 2;
       button.title = neighbor.title;
       const preview = button.querySelector('img');
-      preview.hidden = results.length < 3 || (!piece.model && !design)
+      preview.hidden = Boolean(animal) || results.length < 3 || (!piece.model && !design)
         || Boolean(design?.wide || design?.detailLabel || design?.photo === 'studio');
       if (!preview.hidden) preview.src = coverImage(neighbor);
     }
@@ -271,7 +278,11 @@ export function mountGallery(openDetail) {
       const tile = strip.children[index];
       strip.scrollLeft = tile.offsetLeft - (strip.clientWidth - tile.clientWidth) / 2;
     }
-    showViewer(piece);
+    if (animal) {
+      ++photoRequest;
+      display.close();
+      keychains.show(piece);
+    } else showViewer(piece);
     if (measure) measurePiece(piece);
   }
   // Keep a dedicated page's URL, breadcrumb and product heading in sync.
@@ -301,7 +312,7 @@ export function mountGallery(openDetail) {
     const piece = results[selection];
     openDetail(piece, categoryOf(piece)?.name || '', finish);
   };
-  $('retry-figure').onclick = () => showViewer(results[selection]);
+  $('retry-figure').onclick = () => siestaNumber(results[selection]) ? keychains.retry() : showViewer(results[selection]);
   $('piece-prev').onclick = () => step(-1);
   $('piece-next').onclick = () => step(1);
   function stepPhoto(direction) {
@@ -347,6 +358,7 @@ export function mountGallery(openDetail) {
   }
 
   function render() {
+    keychains.close();
     viewedPiece = null;
     const query = search.value.trim();
     const matches = query && catalogSearch(query);
@@ -355,6 +367,7 @@ export function mountGallery(openDetail) {
       ? location.hash.slice('#catalogo/'.length).split('/')
       : [page.sectionId, page.pieceId];
     section = sectionsById.get(scope);
+    $('catalogo').toggleAttribute('data-keychains', section?.slug === 'llaveritos' && !query);
     const all = scope === 'todas';
     const overview = !query && !section && !all;
     wall.hidden = $('gallery-foot').hidden = !overview;
@@ -452,6 +465,7 @@ export function mountGallery(openDetail) {
         if (onPiecePage() && i !== selection) return;
         event.preventDefault();
         if (i !== selection) showPiece(i);
+        if (siestaNumber(p)) keychains.focus();
       };
       return tile;
     });
@@ -494,11 +508,13 @@ export function mountGallery(openDetail) {
     if (!wall.childElementCount && exhibit.hidden) status.textContent = 'Cargando las colecciones…';
     try {
       ({ sections, pieces } = await catalog());
+      keychains.restore();
       updateExamples(pieces);
       watchPrices(pieces, () => {
         updateExamples(pieces);
         if (exhibit.hidden || !results[selection]) return;
-        showQuote('figure', results[selection], finish);
+        if (siestaNumber(results[selection])) keychains.refresh();
+        else showQuote('figure', results[selection], finish);
         if ($('piece-dialog').open) showQuote('detail', results[selection], finish);
         Array.from(strip.children).forEach((tile, i) => {
           const { price, badge } = tileInfo(results[i]);

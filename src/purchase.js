@@ -2,6 +2,7 @@ import { colors, designFor, formatCOP, pieceKey, quoteFor, white } from './finis
 import printFiles from './print-files.json' with { type: 'json' };
 import { validPhone } from './quote-rules.js';
 import { priceFor } from './pricing.js';
+import { siestaNumber } from './siesta.js';
 
 export const outsideShipping = 10000;
 export const bogota = 'Bogotá D.C.';
@@ -34,6 +35,7 @@ export function fileFor(piece) {
 }
 
 export function purchaseUrl(piece, finish) {
+  if (siestaNumber(piece)) return null; // Only the basket captures both options.
   const quote = quoteFor(piece, finish);
   if (!quote.unitPrice) return null;
   const params = new URLSearchParams({ pieza: piece.id, acabado: quote.variant });

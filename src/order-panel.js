@@ -2,12 +2,14 @@ import { db, el } from './shared.js';
 import { payments } from './payment-api.js';
 import { statusText } from './purchase.js';
 import { formatCOP } from './finishes.js';
+import { lineAmount, lineLabel } from './siesta-cart.js';
 
 const $ = id => document.getElementById(id);
 const date = new Intl.DateTimeFormat('es-CO', {
   timeZone: 'America/Bogota', dateStyle: 'medium', timeStyle: 'short',
 });
 const pageSize = 25;
+const columns = 'id,created_at,kind,title,finish,size,unit_price,quantity,shipping,total,customer,mp_order_id,status';
 
 function orderEntry(row) {
   const card = el('details', 'purchase-row');
@@ -19,7 +21,10 @@ function orderEntry(row) {
   }
   setStatus(row.status);
   const digital = row.kind === 'digital';
-  head.append(status, el('strong', '', row.quantity + ' × ' + row.title + ' · ' + formatCOP(row.total)),
+  const items = Array.isArray(row.items) && row.items.length ? row.items : null;
+  // Mixed prices are billed as a single set. Show the actual number to prepare.
+  const quantity = items ? items.reduce((count, item) => count + item.quantity, 0) : row.quantity;
+  head.append(status, el('strong', '', quantity + ' × ' + row.title + ' · ' + formatCOP(row.total)),
     el('br'), el('small', '', date.format(new Date(row.created_at)) + ' · ' + row.finish));
   card.append(head);
   const line = text => card.append(el('p', '', text));
@@ -28,8 +33,18 @@ function orderEntry(row) {
   if (digital) line('Descarga digital sin envío.');
   else {
     line([address, city, city !== department && department].filter(Boolean).join(' · '));
-    line(row.size + ' · ' + formatCOP(row.unit_price) + ' por unidad · Envío ' +
-      (row.shipping ? formatCOP(row.shipping) : 'gratis'));
+    if (items) {
+      for (const item of items) {
+        const entry = el('p');
+        entry.append(el('strong', '', item.quantity + ' × ' + item.title),
+          ' · ' + lineLabel(item) + ' · ' + formatCOP(item.unitPrice) + ' c/u · ' + formatCOP(lineAmount(item)));
+        card.append(entry);
+      }
+      line('Subtotal ' + formatCOP(row.total - row.shipping) + ' · Envío ' + (row.shipping ? formatCOP(row.shipping) : 'gratis'));
+    } else {
+      line(row.size + ' · ' + formatCOP(row.unit_price) + ' por unidad · Envío ' +
+        (row.shipping ? formatCOP(row.shipping) : 'gratis'));
+    }
   }
   line('Referencia ' + row.id);
   line('Mercado Pago · ' + row.mp_order_id);
@@ -63,9 +78,12 @@ export function orderPanel() {
     const current = version;
     list.textContent = 'Consultando pedidos…';
     const from = index * pageSize;
-    const { data, error } = await db.from('shop_orders')
-      .select('id,created_at,kind,title,finish,size,unit_price,quantity,shipping,total,customer,mp_order_id,status')
+    const fetchPage = fields => db.from('shop_orders').select(fields)
       .order('created_at', { ascending: false }).order('id').range(from, from + pageSize);
+    let { data, error } = await fetchPage(columns + ',items');
+    // An installation still running the previous schema can show ordinary orders.
+    if (current === version && ['42703', 'PGRST204'].includes(error?.code) && /\bitems\b/.test(error.message))
+      ({ data, error } = await fetchPage(columns));
     if (current !== version) return;
     if (error) {
       list.textContent = 'No pudimos leer los pedidos. Actualiza para volver a intentarlo.';

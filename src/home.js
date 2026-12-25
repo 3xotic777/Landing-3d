@@ -2,6 +2,7 @@ import { el, icons, icon, imageUrl, whatsapp } from './shared.js';
 import { mountGallery } from './gallery.js';
 import './gallery.css';
 import './figure-studio.css';
+import './siesta.css';
 import { createModelDisplay } from './model-display.js';
 import { studioPrint, viewLabel } from './turntable.js';
 import { hexColors, isStudioPhoto, showQuote } from './filaments.js';

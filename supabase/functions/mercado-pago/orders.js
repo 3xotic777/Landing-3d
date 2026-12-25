@@ -1,4 +1,6 @@
 import { delivery, isAttempt, resolveItem, totals, validId, validProof } from '../../../src/purchase.js';
+import { siestaId, siestaNumber } from '../../../src/siesta.js';
+import { basketQuantity, lineLabel, resolveBasket } from '../../../src/siesta-cart.js';
 
 export const shop = 'https://capaco3d.com';
 export const mpEndpoint = 'https://api.mercadopago.com';
@@ -17,11 +19,40 @@ export function validateRequest(data) {
       !totals(1, data.quantity, data.zone) ||
       (data.variant === 'digital' ? !validProof(data.claimHash) : data.claimHash != null))
     throw new PaymentError(422, 'invalid');
+  if (data.variant === 'siesta') {
+    if (data.color != null || basketQuantity(data.lines) !== data.quantity ||
+        data.lines.some(line => Object.keys(line).length !== 4) ||
+        siestaId(data.lines[0].number) !== data.pieceId) throw new PaymentError(422, 'invalid');
+  } else if (data.lines !== undefined) throw new PaymentError(422, 'invalid');
+}
+
+function basketOrder(data, pieces) {
+  const basket = resolveBasket(data.lines, pieces);
+  if (!basket) throw new PaymentError(422, 'quote');
+  const { lines, quantity, subtotal } = basket;
+  const first = lines[0];
+  const uniform = lines.every(line => line.unitPrice === first.unitPrice);
+  // A selection with different promotional prices is billed as one set. Its
+  // exact counts and prices live in items even when no integer average exists.
+  const units = uniform ? quantity : 1;
+  const price = uniform ? first.unitPrice : subtotal;
+  const { shipping, total } = totals(price, units, data.zone);
+  if (total !== data.expectedTotal) throw new PaymentError(409, 'price');
+  const finish = lines.length === 1
+    ? first.title.slice(0, 45) + ' · ' + lineLabel(first)
+    : quantity + ' llaveros · ' + lines.length + ' variantes';
+  return {
+    id: data.attempt, piece_id: first.pieceId, title: 'Llaveros Modo Siesta', finish,
+    size: '4 a 5 cm por llavero', items: lines, unit_price: price, quantity: units,
+    zone: data.zone, shipping, total, customer: delivery(data), kind: 'physical',
+    file_path: null, claim_hash: null,
+  };
 }
 
 export function orderFrom(data, piece) {
   validateRequest(data);
-  const item = piece?.id === data.pieceId && resolveItem(piece, data.variant, data.color);
+  if (data.variant === 'siesta') return basketOrder(data, piece);
+  const item = piece?.id === data.pieceId && !siestaNumber(piece) && resolveItem(piece, data.variant, data.color);
   if (!item) throw new PaymentError(422, 'quote');
   const { unitPrice, label, size } = item.quote;
   const { shipping, total } = totals(unitPrice, data.quantity, data.zone);
@@ -93,10 +124,17 @@ export function paymentState(order, remote, seller) {
   }
 }
 
+// JSONB may return object keys in a different order after saving the selection.
+function sameItems(existing, next) {
+  if (existing == null || next == null) return existing == null && next == null;
+  return Array.isArray(existing) && existing.length === next.length &&
+    next.every((line, i) => Object.keys(line).every(key => existing[i]?.[key] === line[key]));
+}
+
 export function samePurchase(existing, next) {
   return ['id','piece_id','title','finish','size','unit_price','quantity','zone','shipping','total',
     'kind','file_path','claim_hash']
-    .every(k => existing[k] === next[k]) &&
+    .every(k => existing[k] === next[k]) && sameItems(existing.items, next.items) &&
     Object.keys(next.customer).every(k => existing.customer?.[k] === next.customer[k]);
 }
 

@@ -1,6 +1,7 @@
 // Each studio portrait belongs to a specific model and its original cover.
 // Edited covers and new collections use the images chosen in the panel.
 const portraits = [
+  [null, 'siesta-01', 'llaveritos'],
   ['marea', 'marea', 'marea'],
   ['giro/escudo-millonarios', 'escudo-millonarios', 'futbol'],
   ['dragon-cristal', 'dragon-cristal', 'cristal'],
