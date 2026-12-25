@@ -66,7 +66,7 @@
           ><a href="#contacto">Contacto</a>
         </nav>
         <div class="social-links">
-          <button type="button" id="key-nav" aria-haspopup="dialog" title="Carrito de llaveritos" hidden>
+          <button type="button" id="key-nav" aria-haspopup="dialog" title="Carrito" hidden>
             <span data-icon="bag"></span><b></b>
           </button>
           <a class="button nav-contact" data-wa href="https://wa.me/573115482946" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
@@ -216,6 +216,8 @@
                     <button id="key-white" aria-pressed="false">Blanco</button>
                   </div>
                 </div>
+              </div>
+              <div class="cart-controls" id="cart-controls" hidden>
                 <div class="key-line">
                   <div class="key-step">
                     <button id="key-minus" aria-label="Disminuir cantidad">−</button>
@@ -226,7 +228,7 @@
                 </div>
                 <p id="key-notice" role="status"></p>
                 <button id="key-bag" aria-haspopup="dialog" hidden><span></span><strong></strong><span data-icon="right"></span></button>
-                <div class="key-links">
+                <div class="key-links" id="key-links" hidden>
                   <a href="/llaveritos/#piece-strip" id="key-all">Ver todos los llaveritos</a>
                   <a id="key-wa" target="_blank" rel="noopener">WhatsApp <span data-icon="upRight"></span></a>
                 </div>
@@ -243,6 +245,7 @@
                   <b></b><span data-icon="right"></span>
                   <span class="sale-info"></span>
                 </a>
+                <button type="button" class="file-add" id="figure-file-add" hidden><span data-icon="bag"></span><span>Agregar archivo al carrito</span></button>
             </article>
           </div>
           <div class="figure-index">
@@ -252,13 +255,14 @@
         </div>
       </section>
       <dialog id="key-dialog" aria-labelledby="key-title">
-        <div class="key-top"><h2 id="key-title">Tus llaveritos</h2>
+        <div class="key-top"><h2 id="key-title">Tu carrito</h2>
           <button data-icon="close" id="key-close" aria-label="Cerrar carrito"></button>
         </div>
         <ul id="key-items"></ul>
         <div id="key-summary" aria-live="polite"><span></span><strong></strong></div>
-        <p>Envío gratis en Bogotá. Para el resto de Colombia, $10.000 por todo el pedido.</p>
-        <a class="button mint" id="key-pay" rel="nofollow">Ir al pago <span data-icon="right"></span></a>
+        <p id="cart-delivery"></p>
+        <p id="cart-quotes" hidden></p>
+        <a class="button mint" id="key-pay" rel="nofollow"><span>Ir al pago</span> <span data-icon="right"></span></a>
         <div class="key-links"><button id="key-more">Seguir eligiendo</button><a id="key-chat" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
       </dialog>
       <section class="wrap print-examples" aria-labelledby="examples-title" hidden>
@@ -364,22 +368,37 @@
           <p id="detail-description"></p>
           <div id="detail-tools"></div>
           <small id="detail-credit"></small>
-          <a class="button dark buy-link" id="detail-buy" rel="nofollow" hidden><span data-icon="bag"></span>Comprar ahora</a>
-          <a
-            id="detail-order"
-            class="button dark"
-            target="_blank"
-            rel="noopener"
-            ><span data-icon="chat"></span><span>Cotizar esta pieza</span><span
-              data-icon="upRight"
-            ></span
-            ></a>
+          <div class="cart-controls">
+            <div class="key-line">
+              <div class="key-step">
+                <button id="detail-minus" aria-label="Disminuir cantidad">−</button>
+                <input type="number" aria-label="Unidades para agregar" inputmode="numeric" value="1" min="1" max="99" id="detail-qty" />
+                <button id="detail-plus" aria-label="Aumentar cantidad">+</button>
+              </div>
+              <button class="button dark" id="detail-add"><span data-icon="bag"></span>Agregar al carrito</button>
+            </div>
+            <p id="detail-notice" role="status"></p>
+            <button id="detail-bag" aria-haspopup="dialog" hidden><span></span><strong></strong><span data-icon="right"></span></button>
+          </div>
+          <div class="detail-actions">
+            <a class="button dark buy-link" id="detail-buy" rel="nofollow" hidden><span data-icon="bag"></span>Comprar ahora</a>
+            <a
+              id="detail-order"
+              class="button dark"
+              target="_blank"
+              rel="noopener"
+              ><span data-icon="chat"></span><span>Cotizar esta pieza</span><span
+                data-icon="upRight"
+              ></span
+              ></a>
+          </div>
             <a class="file-offer" id="detail-file" rel="nofollow" hidden>
               <span data-icon="download"></span>
               <span><strong>Solo archivo 3D</strong><small></small></span>
               <b></b><span data-icon="right"></span>
               <span class="sale-info"></span>
             </a>
+            <button type="button" class="file-add" id="detail-file-add" hidden><span data-icon="bag"></span><span>Agregar archivo al carrito</span></button>
         </div>
       </div>
     </dialog>

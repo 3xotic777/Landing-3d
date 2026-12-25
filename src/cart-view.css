@@ -1,0 +1,8 @@
+.cart-colors { display: inline-flex; margin-right: 6px; vertical-align: middle; }
+.cart-colors i {
+  width: 12px; height: 12px; border-radius: 50%; border: 1px solid #ffffff70;
+}
+.cart-colors i + i { margin-left: -2px; }
+.key-item img.piece.tinted, .basket-line img.piece.tinted {
+  padding: 5px; background: radial-gradient(ellipse at 50% 78%,#cfc6b3,#fffaf0);
+}

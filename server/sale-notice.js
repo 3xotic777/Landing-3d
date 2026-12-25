@@ -27,15 +27,41 @@ export function saleMail(notice) {
       || !Number.isSafeInteger(s.total) || s.total <= 0 || !Number.isInteger(s.quantity) || s.quantity < 1 || s.quantity > 99)
     throw new Error('invalid sale');
   const digital = s.kind === 'digital';
-  const total = '$' + format.format(s.total) + ' COP';
+  const money = value => '$' + format.format(value) + ' COP';
+  const total = money(s.total);
+  const detail = [];
+  let subject = digital ? 'Archivo 3D' : 'Pieza impresa';
+  if (s.items) {
+    if (!Array.isArray(s.items) || !s.items.length || s.items.length > 80) throw new Error('invalid items');
+    let quantity = 0, downloads = 0, subtotal = 0;
+    for (const item of s.items) {
+      if (!Number.isInteger(item.quantity) || item.quantity < 1 || !Number.isSafeInteger(item.unitPrice) ||
+          item.unitPrice <= 0 || typeof item.digital !== 'boolean' || (item.digital && item.quantity !== 1))
+        throw new Error('invalid item');
+      quantity += item.quantity;
+      if (item.digital) downloads++;
+      const amount = item.quantity * item.unitPrice;
+      subtotal += amount;
+      detail.push(item.quantity + ' × ' + line(item.title) + ' · ' + line(item.label) + ' · ' + money(amount));
+    }
+    if (quantity !== s.quantity || (downloads === quantity) !== digital || subtotal > s.total)
+      throw new Error('invalid sale total');
+    const printed = quantity - downloads;
+    const label = [printed && (printed === 1 ? '1 pieza impresa' : printed + ' piezas impresas'),
+      downloads && (downloads === 1 ? '1 archivo 3D' : downloads + ' archivos 3D')].filter(Boolean).join(' · ');
+    subject = label;
+    detail.unshift(label, '');
+    if (printed) detail.push('', 'Envío · ' + (subtotal === s.total ? 'Gratis' : money(s.total - subtotal)));
+  } else {
+    detail.push('Pieza · ' + line(s.title), (digital ? 'Formato · ' : 'Acabado · ') + line(s.finish),
+      'Cantidad · ' + s.quantity);
+  }
   return {
-    subject: 'Compra aprobada · ' + (digital ? 'Archivo 3D' : 'Pieza impresa') + ' · ' + total,
+    subject: 'Compra aprobada · ' + subject + ' · ' + total,
     messageId: '<venta-' + s.id + '@capaco3d.com>',
     text: [
       'Mercado Pago confirmó el pago de un pedido de Capa a Capa 3D.',
-      '', 'Pieza · ' + line(s.title),
-      (digital ? 'Formato · ' : 'Acabado · ') + line(s.finish),
-      'Cantidad · ' + s.quantity,
+      '', ...detail,
       'Total pagado · ' + total, 'Referencia · ' + s.id,
       '', digital ? 'Es una descarga digital. No requiere envío.'
         : 'Antes de imprimir y despachar, revisa el estado y los datos de entrega en Pedidos.',

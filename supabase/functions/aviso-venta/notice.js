@@ -27,7 +27,17 @@ export function createNoticeHandler(store) {
         return denied();
       }
       const { id, title, finish, quantity, total, kind } = paid;
-      return reply({ sale: { id, title, finish, quantity, total, kind } });
+      const sale = { id, title, finish, quantity, total, kind };
+      if (Array.isArray(paid.items) && paid.items.length) {
+        // Keep buyer data, file paths and payment credentials out of email.
+        sale.items = paid.items.map(item => ({
+          title: item.title, quantity: item.quantity, unitPrice: item.unitPrice,
+          label: item.label || ((item.fixed ? 'Fijo' : 'Articulado') + (item.white ? ' · Blanco' : ' · A color')),
+          digital: item.variant === 'digital',
+        }));
+        sale.quantity = sale.items.reduce((sum, item) => sum + item.quantity, 0);
+      }
+      return reply({ sale });
     } catch {
       return reply({ ok: false }, 503);
     }

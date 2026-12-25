@@ -170,3 +170,10 @@ main .button.dark:hover { color: var(--ink); background: var(--turq); }
   .top .brand { --name-width: 98px; }
   .zone-grid { grid-template-columns: 1fr; }
 }
+#summary .basket-line .is-file { color: #75e4d8; }
+#summary .basket-line .line-size { margin-top: -2px; font-size: .79rem; }
+.basket-line-price s { font-size: .8rem; color: var(--muted); }
+#downloads-list { display: grid; gap: 10px; }
+#downloads-list button { justify-content: flex-start; text-align: left; overflow-wrap: anywhere; }
+#downloads-list button > span { flex: none; }
+#purchase:has(#basket-summary:not([hidden])) #summary:has(#package:not([hidden])) { position: static; }

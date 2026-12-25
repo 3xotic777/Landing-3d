@@ -18,7 +18,7 @@ Deno.serve(createNoticeHandler({
   },
   async paid(orderId: string) {
     const { data, error } = await db.from('shop_orders')
-      .select('id,title,finish,quantity,total,kind').eq('id', orderId).eq('status', 'paid').maybeSingle();
+      .select('id,title,finish,quantity,total,kind,items').eq('id', orderId).eq('status', 'paid').maybeSingle();
     if (error) throw new Error('order');
     return data;
   },

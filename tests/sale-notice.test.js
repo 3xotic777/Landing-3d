@@ -104,3 +104,21 @@ test('Un rechazo SMTP o un acuse perdido nunca reenvían el correo', async () =>
     assert.equal(log.messages.length, 1);
   }
 });
+
+test('Un solo aviso separa los artículos a imprimir de los archivos, sin rutas ni datos privados', async () => {
+  const items = [
+    { title: 'Panda', fixed: false, white: false, quantity: 2, unitPrice: 5000 },
+    { title: 'Pieza', label: 'Un color · Azul', variant: 'single', quantity: 1, unitPrice: 20000 },
+    { title: 'Motor', label: 'Solo archivo 3D · STL', variant: 'digital', quantity: 1, unitPrice: 8000, path: 'privado' },
+  ];
+  const sale = { ...sample, items, quantity: 1, download_paths: ['privado'] };
+  const { log, handle } = flow({ sale });
+  assert.equal((await handle(make({ ticket }))).status, 204);
+  const [mail] = log.messages;
+  assert.match(mail.subject, /3 piezas impresas · 1 archivo 3D · \$48\.000 COP/);
+  assert.match(mail.text, /2 × Panda · Articulado · A color · \$10\.000/);
+  assert.match(mail.text, /1 × Pieza · Un color · Azul/);
+  assert.match(mail.text, /1 × Motor · Solo archivo 3D · STL/);
+  assert.match(mail.text, /Envío · \$10\.000 COP/);
+  assert.doesNotMatch(JSON.stringify(mail), /privado|Omitir|download_paths|claim_hash/);
+});

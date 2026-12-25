@@ -61,10 +61,10 @@ export async function studioPrint(path, colors) {
   return tintedImage(map, colors);
 }
 
-export function orderThumbnail(slug, hex) {
+export function orderThumbnail(slug, colors) {
   const map = new Image();
   map.src = '/filamentos/vistas/' + slug + '.webp';
-  return tintedImage(map, [hex]);
+  return tintedImage(map, colors);
 }
 
 async function tintedImage(map, colors) {

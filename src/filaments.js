@@ -40,6 +40,19 @@ function showSale(container, quote) {
   if (info) line.append(el('mark', '', info.label), el('s', '', info.before), info.until);
 }
 
+// The direct purchase and the WhatsApp link use the same count as the cart button.
+export function setOrderQuantity(id, quantity) {
+  const buy = document.getElementById(id + '-buy');
+  if (!buy.hidden && buy.dataset.selection)
+    buy.href = buy.dataset.selection + (quantity > 1 ? '&cantidad=' + quantity : '');
+  const contact = document.getElementById(id + '-order');
+  if (!contact.dataset.selection) return;
+  const link = new URL(contact.dataset.selection);
+  if (quantity > 1)
+    link.searchParams.set('text', link.searchParams.get('text') + ' Necesito ' + quantity + ' unidades.');
+  contact.href = link.href;
+}
+
 export function showQuote(id, piece, finish) {
   const quote = quoteFor(piece, finish);
   if (id === 'figure') {
@@ -55,7 +68,8 @@ export function showQuote(id, piece, finish) {
   price.querySelector('.price-size').textContent = quote.size;
   price.querySelector('.price-note').textContent = quote.note;
   const contact = document.getElementById(id + '-order');
-  contact.href = quote.href;
+  contact.href = contact.dataset.selection = quote.href;
+  const count = () => Number(document.getElementById(id === 'detail' ? 'detail-qty' : 'key-qty').value) || 1;
   const buy = document.getElementById(id + '-buy');
   const url = purchaseUrl(piece, finish);
   buy.hidden = true;
@@ -68,10 +82,12 @@ export function showQuote(id, piece, finish) {
       if (enabled && buy.dataset.selection === url) {
         buy.href = url;
         buy.hidden = false;
+        setOrderQuantity(id, count());
         caption.textContent = 'WhatsApp';
       }
     });
   } else delete buy.dataset.selection;
+  setOrderQuantity(id, count());
   const offer = document.getElementById(id + '-file');
   const file = fileFor(piece);
   offer.hidden = !file;

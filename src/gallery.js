@@ -11,6 +11,7 @@ import { catalogSearch, collectionCopy } from './collections.js';
 import { coverImage, imageAlt, posterImage, tileInfo } from './catalog-media.js';
 import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
+import { mountCart } from './cart-shop.js';
 import { mountKeychains } from './siesta-shop.js';
 
 const $ = (id) => document.getElementById(id);
@@ -77,7 +78,8 @@ export function mountGallery(openDetail) {
   const hasLegacyRoute = () => location.hash.startsWith('#catalogo/');
   const onPiecePage = () => page.pieceId && !search.value.trim() && !hasLegacyRoute();
   const display = createModelDisplay();
-  const keychains = mountKeychains(() => pieces);
+  const cart = mountCart(() => pieces);
+  const keychains = mountKeychains(cart);
   const stagePhoto = $('stage-photo');
   const stageView = $('stage-view');
   const picture = $('stage-image');
@@ -90,6 +92,7 @@ export function mountGallery(openDetail) {
     finish = next;
     finishByPiece.set(piece.id, next);
     showQuote('figure', piece, next);
+    cart.select(piece, next);
     if (changeView || !piece.model) showViewer(piece, display.getPose());
     else display.setColors(hexColors(next));
   });
@@ -249,6 +252,7 @@ export function mountGallery(openDetail) {
     if (!animal) {
       paintControls(finish, design);
       showQuote('figure', piece, finish);
+      cart.select(piece, finish);
     }
     const title = $('feature-title');
     if (page.pieceId === piece.id) title.textContent = piece.title;
@@ -510,10 +514,10 @@ export function mountGallery(openDetail) {
     if (!wall.childElementCount && exhibit.hidden) status.textContent = 'Cargando las colecciones…';
     try {
       ({ sections, pieces } = await catalog());
-      keychains.restore();
       updateExamples(pieces);
       watchPrices(pieces, () => {
         updateExamples(pieces);
+        cart.refresh();
         if (exhibit.hidden || !results[selection]) return;
         if (siestaNumber(results[selection])) keychains.refresh();
         else showQuote('figure', results[selection], finish);
@@ -540,6 +544,7 @@ export function mountGallery(openDetail) {
         ' · ' +
         pieceCount(pieces.length);
       render();
+      cart.restore();
       if (hasLegacyRoute()) focusHeading();
     } catch {
       const retry = el('button', 'gallery-link', 'Volver a intentar');

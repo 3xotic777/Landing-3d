@@ -1,6 +1,7 @@
-import { delivery, isAttempt, resolveItem, totals, validId, validProof } from '../../../src/purchase.js';
+import { delivery, fileFor, isAttempt, resolveItem, totals, validId, validProof } from '../../../src/purchase.js';
 import { siestaId, siestaNumber } from '../../../src/siesta.js';
 import { basketQuantity, lineLabel, resolveBasket } from '../../../src/siesta-cart.js';
+import { cartLabel, decodeCart, isFile, productId, resolveCart } from '../../../src/cart.js';
 
 export const shop = 'https://capaco3d.com';
 export const mpEndpoint = 'https://api.mercadopago.com';
@@ -15,7 +16,21 @@ export class PaymentError extends Error {
 
 export function validateRequest(data) {
   if (!data || !isAttempt(data.attempt) || !validId(data.pieceId) ||
-      data.consent !== true || !delivery(data) || !Number.isSafeInteger(data.expectedTotal) ||
+      data.consent !== true || !Number.isSafeInteger(data.expectedTotal))
+    throw new PaymentError(422, 'invalid');
+  if (data.variant === 'cart') {
+    const lines = decodeCart(data.cart);
+    if (!lines || data.lines !== undefined || data.color != null ||
+        productId(lines[0]) !== data.pieceId || lines.some(line => line.variant === 'mix') ||
+        lines.reduce((n, line) => n + line.quantity, 0) !== data.quantity ||
+        !Array.isArray(data.prices) || data.prices.length !== lines.length ||
+        !data.prices.every(price => Number.isSafeInteger(price) && price > 0) ||
+        lines.every(isFile) !== (data.zone === 'digital') ||
+        (lines.some(isFile) ? !validProof(data.claimHash) : data.claimHash != null) ||
+        !cartDelivery(data)) throw new PaymentError(422, 'invalid');
+    return lines;
+  }
+  if (data.cart !== undefined || data.prices !== undefined || !delivery(data) ||
       !totals(1, data.quantity, data.zone) ||
       (data.variant === 'digital' ? !validProof(data.claimHash) : data.claimHash != null))
     throw new PaymentError(422, 'invalid');
@@ -49,8 +64,41 @@ function basketOrder(data, pieces) {
   };
 }
 
+// Only an all-download selection is allowed to omit the address.
+function cartDelivery(data) {
+  return delivery({ ...data, variant: data.zone === 'digital' ? 'digital' : 'cart' });
+}
+
+function cartOrder(data, selections, pieces) {
+  const basket = resolveCart(selections, pieces);
+  if (!basket || basket.quoted) throw new PaymentError(422, 'quote');
+  const { lines, subtotal, physical, digital } = basket;
+  const amounts = totals(subtotal, 1, data.zone);
+  if (!amounts || amounts.total !== data.expectedTotal ||
+      lines.some((item, index) => item.unitPrice !== data.prices[index]))
+    throw new PaymentError(409, 'price');
+  const first = lines[0];
+  const summary = [physical && (physical === 1 ? '1 pieza impresa' : physical + ' piezas impresas'),
+    digital && (digital === 1 ? '1 archivo 3D' : digital + ' archivos 3D')].filter(Boolean).join(' · ');
+  // Private, revision-specific paths are kept out of the staff-visible item list.
+  const byId = new Map(pieces.map(piece => [piece.id, piece]));
+  const paths = lines.filter(isFile).map(item => fileFor(byId.get(item.pieceId))?.path);
+  if (paths.some(path => !path)) throw new PaymentError(422, 'file');
+  return {
+    id: data.attempt, piece_id: first.pieceId, kind: physical ? 'physical' : 'digital',
+    title: lines.length === 1 ? first.title : 'Pedido de Capa a Capa 3D',
+    finish: lines.length === 1 ? cartLabel(first) : summary,
+    size: lines.length === 1 ? first.size : 'Ver detalle de artículos',
+    items: lines, unit_price: subtotal, quantity: 1, zone: data.zone,
+    shipping: amounts.shipping, total: amounts.total, customer: cartDelivery(data),
+    file_path: null, download_paths: digital ? paths : null,
+    claim_hash: digital ? data.claimHash : null,
+  };
+}
+
 export function orderFrom(data, piece) {
-  validateRequest(data);
+  const selections = validateRequest(data);
+  if (data.variant === 'cart') return cartOrder(data, selections, piece);
   if (data.variant === 'siesta') return basketOrder(data, piece);
   const item = piece?.id === data.pieceId && !siestaNumber(piece) && resolveItem(piece, data.variant, data.color);
   if (!item) throw new PaymentError(422, 'quote');
@@ -67,7 +115,13 @@ export function orderFrom(data, piece) {
 
 export function paymentBody(order) {
   const result = shop + '/pago/?pedido=' + order.id;
-  const items = [{
+  // Legacy keychain sets have no label and keep their original billing format.
+  const items = order.items?.[0]?.label ? order.items.map(line => ({
+    title: (line.title + ' · ' + line.label).slice(0, 120),
+    description: isFile(line) ? 'Archivo descargable para impresión 3D, sin envío'
+      : [line.size, 'Impresión 3D en Colombia'].filter(Boolean).join(' · '),
+    quantity: line.quantity, unit_price: String(line.unitPrice),
+  })) : [{
     title: order.title + ' · ' + order.finish,
     description: order.kind === 'digital' ? 'Archivo descargable para impresión 3D, sin envío' :
       order.size + ' · Impresión 3D en Colombia',
@@ -135,6 +189,7 @@ export function samePurchase(existing, next) {
   return ['id','piece_id','title','finish','size','unit_price','quantity','zone','shipping','total',
     'kind','file_path','claim_hash']
     .every(k => existing[k] === next[k]) && sameItems(existing.items, next.items) &&
+    JSON.stringify(existing.download_paths ?? null) === JSON.stringify(next.download_paths ?? null) &&
     Object.keys(next.customer).every(k => existing.customer?.[k] === next.customer[k]);
 }
 

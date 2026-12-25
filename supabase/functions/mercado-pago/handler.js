@@ -1,6 +1,6 @@
 import { fingerprint, isAttempt, validProof } from '../../../src/purchase.js';
 import { publishableKey } from '../../../src/catalog-data.js';
-import { siestaId } from '../../../src/siesta.js';
+import { isFile, productId } from '../../../src/cart.js';
 import {
   mpEndpoint, orderFrom, paymentBody, PaymentError, paymentState, redirectFor, shop,
   validCheckout, validMpOrder, validateRequest,
@@ -111,15 +111,21 @@ export function createHandler({ store, token, secret, seller, signature, fetcher
   }
 
   async function checkout(data) {
-    validateRequest(data);
+    const cart = validateRequest(data);
     if (!await ready()) throw new PaymentError(503, 'unavailable');
-    const selection = data.variant === 'siesta'
-      ? await store.pieces([...new Set(data.lines.map(line => siestaId(line.number)))])
+    const lines = cart || data.lines;
+    const selection = lines
+      ? await store.pieces([...new Set(lines.map(productId))])
       : await store.piece(data.pieceId);
     const order = orderFrom(data, selection);
     const previous = await store.byId(order.id);
     if (previous) return redirectFor(previous, order);
-    if (order.file_path && !await store.fileExists(order.file_path)) throw new PaymentError(503, 'file');
+    const paths = order.download_paths || (order.file_path ? [order.file_path] : []);
+    // Verify every ZIP before creating the charge, without a burst of 80 requests.
+    for (let i = 0; i < paths.length; i += 8) {
+      const available = await Promise.all(paths.slice(i, i + 8).map(path => store.fileExists(path)));
+      if (!available.every(Boolean)) throw new PaymentError(503, 'file');
+    }
     const remote = await mercado('/v1/orders', paymentBody(order), order.id);
     if (!validCheckout(remote.checkout_url, remote.id)) throw new PaymentError(502, 'mismatch');
     order.mp_order_id = remote.id;
@@ -169,17 +175,26 @@ export function createHandler({ store, token, secret, seller, signature, fetcher
       if (!isAttempt(data?.reference)) throw new PaymentError(400, 'invalid');
       const row = await store.byId(data.reference);
       if (!row) throw new PaymentError(404, 'not_found');
+      const ownsDownloads = Boolean(row.claim_hash && validProof(data.proof) &&
+        await fingerprint(data.proof) === row.claim_hash);
       if (route === 'descarga') {
-        if (row.kind !== 'digital' || !row.file_path || !validProof(data.proof) ||
-            await fingerprint(data.proof) !== row.claim_hash)
+        const index = data.index === undefined ? 0 : data.index;
+        const paths = row.download_paths || (row.kind === 'digital' && row.file_path ? [row.file_path] : []);
+        if (!ownsDownloads || !Number.isInteger(index) || index < 0 || index >= paths.length || !paths[index])
           throw new PaymentError(403, 'forbidden');
         const verified = await refresh(row);
         if (verified.status !== 'paid') throw new PaymentError(403, 'unpaid');
-        return reply({ url: await store.sign(verified.file_path) });
+        return reply({ url: await store.sign(paths[index]) });
       }
       const fresh = await refresh(row);
-      return reply({ reference: fresh.id, total: fresh.total, status: fresh.status,
-        kind: fresh.kind, title: fresh.title });
+      const result = { reference: fresh.id, total: fresh.total, status: fresh.status,
+        kind: fresh.kind, title: fresh.title };
+      if (fresh.download_paths?.length) {
+        result.hasDownloads = true;
+        if (ownsDownloads && fresh.status === 'paid')
+          result.files = fresh.items.filter(isFile).map(item => item.title);
+      }
+      return reply(result);
     } catch (error) {
       if (error instanceof PaymentError) return reply({ error: error.message }, error.status);
       return reply({ error: 'unavailable' }, 503);

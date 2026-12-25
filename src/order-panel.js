@@ -2,7 +2,7 @@ import { db, el } from './shared.js';
 import { payments } from './payment-api.js';
 import { statusText } from './purchase.js';
 import { formatCOP } from './finishes.js';
-import { lineAmount, lineLabel } from './siesta-cart.js';
+import { cartLabel, isFile } from './cart.js';
 
 const $ = id => document.getElementById(id);
 const date = new Intl.DateTimeFormat('es-CO', {
@@ -24,27 +24,29 @@ function orderEntry(row) {
   const items = Array.isArray(row.items) && row.items.length ? row.items : null;
   // Mixed prices are billed as a single set. Show the actual number to prepare.
   const quantity = items ? items.reduce((count, item) => count + item.quantity, 0) : row.quantity;
-  head.append(status, el('strong', '', quantity + ' × ' + row.title + ' · ' + formatCOP(row.total)),
-    el('br'), el('small', '', date.format(new Date(row.created_at)) + ' · ' + row.finish));
+  const label = items?.length > 1 && items[0].label ? row.finish : quantity + ' × ' + row.title;
+  head.append(status, el('strong', '', label + ' · ' + formatCOP(row.total)),
+    el('br'), el('small', '', date.format(new Date(row.created_at)) + ' · ' + (label === row.finish ? row.title : row.finish)));
   card.append(head);
   const line = text => card.append(el('p', '', text));
   const { name, phone, email, address, city, department } = row.customer;
   line([name, email, phone].filter(Boolean).join(' · '));
   if (digital) line('Descarga digital sin envío.');
-  else {
-    line([address, city, city !== department && department].filter(Boolean).join(' · '));
-    if (items) {
-      for (const item of items) {
-        const entry = el('p');
-        entry.append(el('strong', '', item.quantity + ' × ' + item.title),
-          ' · ' + lineLabel(item) + ' · ' + formatCOP(item.unitPrice) + ' c/u · ' + formatCOP(lineAmount(item)));
-        card.append(entry);
-      }
-      line('Subtotal ' + formatCOP(row.total - row.shipping) + ' · Envío ' + (row.shipping ? formatCOP(row.shipping) : 'gratis'));
-    } else {
-      line(row.size + ' · ' + formatCOP(row.unit_price) + ' por unidad · Envío ' +
-        (row.shipping ? formatCOP(row.shipping) : 'gratis'));
+  else line([address, city, city !== department && department].filter(Boolean).join(' · '));
+  if (items) {
+    for (const item of items) {
+      const entry = el('p');
+      entry.append(el('strong', '', item.quantity + ' × ' + item.title),
+        ' · ' + [cartLabel(item), !isFile(item) && item.size,
+          item.quantity > 1 && formatCOP(item.unitPrice) + ' c/u',
+          formatCOP(item.unitPrice * item.quantity)].filter(Boolean).join(' · '));
+      card.append(entry);
     }
+    if (!digital) line('Subtotal ' + formatCOP(row.total - row.shipping) + ' · Envío ' +
+      (row.shipping ? formatCOP(row.shipping) : 'gratis'));
+  } else if (!digital) {
+    line(row.size + ' · ' + formatCOP(row.unit_price) + ' por unidad · Envío ' +
+      (row.shipping ? formatCOP(row.shipping) : 'gratis'));
   }
   line('Referencia ' + row.id);
   line('Mercado Pago · ' + row.mp_order_id);

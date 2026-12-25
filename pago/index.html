@@ -31,9 +31,9 @@
           <div id="basket-summary" hidden>
             <div class="basket-heading">
               <h2 id="basket-count"></h2>
-              <a href="/llaveritos/">Editar carrito</a>
+              <a id="basket-edit" href="/#carrito">Editar carrito</a>
             </div>
-            <ul id="basket-lines" tabindex="0" aria-label="Llaveritos de tu pedido"></ul>
+            <ul id="basket-lines" tabindex="0" aria-label="Artículos de tu pedido"></ul>
           </div>
           <div id="single-product" class="order-product">
             <img id="image" alt="" width="118" height="118" />
@@ -65,7 +65,7 @@
             <div><strong id="archive"></strong>
               <p id="format-note"></p>
               <p>Abre el modelo en tu laminador y ajusta el material, la escala y los soportes a tu impresora.</p>
-              <p>Es una compra digital. No recibirás una pieza física.</p>
+              <p id="digital-only">Es una compra digital. No recibirás una pieza física.</p>
             </div>
           </div>
           <p id="technical-note" hidden>El precio corresponde al modelo con las medidas indicadas. Si necesitas otro ajuste o material, cotiza antes de comprar.</p>
@@ -91,8 +91,8 @@
               </label>
             </div>
             <div id="digital-notes" hidden>
-              <h2>Cómo descargar tu diseño</h2>
-              <p>Después del pago, vuelve a esta página en el mismo navegador. Encontrarás el botón de descarga y podrás guardar tu enlace privado.</p>
+              <h2>Tus descargas</h2>
+              <p>Vuelve a la tienda con el mismo navegador después de pagar. Cuando se apruebe el pago podrás descargar cada archivo y guardar tu enlace privado.</p>
             </div>
             <fieldset id="delivery">
               <legend>¿Dónde lo entregamos?</legend>
@@ -131,6 +131,7 @@
         </div>
         <div id="download-tools" hidden>
           <button class="button dark" id="download"><span data-icon="download"></span>Descargar archivo 3D</button>
+          <div id="downloads-list"></div>
           <button id="copy" class="secondary">Copiar enlace privado</button>
           <p class="payment-note">Guarda este enlace para volver a descargar. Cualquier persona que lo tenga podrá acceder a tu compra.</p>
           <p id="download-message" role="status"></p>
