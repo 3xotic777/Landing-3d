@@ -2,10 +2,11 @@
 const prefix = '8c6b4680-e46d-4f1e-bc23-c78e3b0000';
 const twoDigits = n => String(n).padStart(2, '0');
 export const siestaId = number => prefix + twoDigits(number);
+export const isSiestaNumber = n => Number.isInteger(n) && n >= 1 && n <= models.length;
 export function siestaNumber(piece) {
   if (!piece?.id?.startsWith(prefix)) return 0;
   const n = Number(piece.id.slice(prefix.length));
-  return Number.isInteger(n) && n >= 1 && n <= models.length && siestaId(n) === piece.id ? n : 0;
+  return isSiestaNumber(n) && siestaId(n) === piece.id ? n : 0;
 }
 
 export const siestaImage = (number, fixed = false, white = false) =>
@@ -34,4 +35,6 @@ const models = [
   { size: '4,7 × 2,8 × 2,2 cm', inks: [['Avellana', '#995031'], ['Nata', '#FFF5E2'], ['Canela', '#BF7245'], ['Trufa', '#4D3031'], ['Mango', '#FFAE2D']] }, // Búho
   { size: '4,6 × 3,0 × 2,2 cm', inks: [['Uva', '#694393'], ['Noche', '#242535'], ['Lila', '#C3A3F6'], ['Nata', '#FFF5E2']] }, // Murciélago
   { size: '4,9 × 2,8 × 2,2 cm', inks: [['Jade', '#239F89'], ['Menta', '#73DECD'], ['Trufa', '#4D3031'], ['Crema', '#FFE3A7']] }, // Dragón
+  { size: '5 × 3 × 2,2 cm', inks: [['Amarillo sol', '#FFD043'], ['Tinta', '#2A2837'], ['Rosa té', '#FC9AA0'], ['Papaya', '#FF8027']] }, // Pato
 ];
+export const siestaCount = models.length;

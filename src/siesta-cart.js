@@ -1,5 +1,8 @@
 import { designFor, initialFinish, quoteFor, white } from './finishes.js';
-import { siestaId, siestaNumber } from './siesta.js';
+import { isSiestaNumber, siestaId, siestaNumber } from './siesta.js';
+
+// shop_orders.items accepts up to 80 different selections per order.
+export const maxBasketLines = 80;
 
 export const lineLabel = line => (line.fixed ? 'Fijo' : 'Articulado') +
   (line.white ? ' · Blanco' : ' · A color');
@@ -10,11 +13,11 @@ const code = line => String(line.number).padStart(2, '0') +
   (line.fixed ? 'f' : 'a') + (line.white ? 'b' : 'c');
 
 export function basketQuantity(lines) {
-  if (!Array.isArray(lines) || !lines.length || lines.length > 80) return null;
+  if (!Array.isArray(lines) || !lines.length || lines.length > maxBasketLines) return null;
   const seen = new Set();
   let total = 0;
   for (const line of lines) {
-    if (!line || !Number.isInteger(line.number) || line.number < 1 || line.number > 20 ||
+    if (!line || !isSiestaNumber(line.number) ||
         typeof line.fixed !== 'boolean' || typeof line.white !== 'boolean' ||
         !Number.isInteger(line.quantity) || line.quantity < 1) return null;
     const key = code(line);
@@ -33,7 +36,7 @@ export function encodeBasket(lines) {
 }
 
 export function decodeBasket(value) {
-  if (typeof value !== 'string' || value.length > 80 * 7) return null;
+  if (typeof value !== 'string' || value.length > maxBasketLines * 7) return null;
   const lines = [];
   for (const part of value.split('.')) {
     const match = /^(\d{2})([af])([bc])([1-9]\d?)$/.exec(part);

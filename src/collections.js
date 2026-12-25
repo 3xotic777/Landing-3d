@@ -1,11 +1,13 @@
+import { siestaCount } from './siesta.js';
+
 // Slugs identify existing collections. Editing the display copy never changes their URLs.
 const sections = {
   llaveritos: {
     card: 'Llaveritos',
     heading: 'Llaveritos',
     title: 'Llaveritos de animales en 3D · Modo Siesta',
-    intro: 'Modo Siesta reúne 20 animalitos de 4 a 5 cm. Elige tus favoritos, fijos o articulados, y llévalos juntos en un solo pedido.',
-    description: 'Llaveritos de animales impresos en 3D. Elige panda, pingüino, capibara y más, en blanco o a color. Combina varios en un solo envío a cualquier lugar de Colombia.',
+    intro: 'Modo Siesta reúne ' + siestaCount + ' animalitos de 4 a 5 cm. Elige tus favoritos, fijos o articulados, y llévalos juntos en un solo pedido.',
+    description: 'Llaveritos de animales impresos en 3D. Elige pato, panda, pingüino, capibara y más, en blanco o a color. Combina varios en un solo envío a cualquier lugar de Colombia.',
   },
   'hogar-decoracion-y-plantas': {
     card: 'Macetas y decoración',
@@ -95,7 +97,8 @@ export function catalogSearch(input) {
     const card = section ? collectionCopy(section).card : '';
     const extra = section?.slug === 'llaveritos' ? 'modo siesta llaveros animales animalitos fijos articulados'
       : group === 'Motores' ? 'soportes para motores' : group;
-    const text = normalize([piece.title, section?.name, card, extra].join(' '));
+    const alias = section?.slug === 'llaveritos' && piece.title === 'Pato' ? 'patito amarillo' : '';
+    const text = normalize([piece.title, section?.name, card, extra, alias].join(' '));
     if (text.includes(query)) return true;
     if (!words.length) return generic;
     const compact = text.replace(/[\s-]/g, '');

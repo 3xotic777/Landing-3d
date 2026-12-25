@@ -2,11 +2,11 @@ import { el, whatsapp } from './shared.js';
 import { showQuote } from './filaments.js';
 import { designFor, initialFinish, white, formatCOP } from './finishes.js';
 import { siestaImage, siestaNumber, siestaModel } from './siesta.js';
-import { encodeBasket, decodeBasket, lineLabel, lineAmount, resolveBasket } from './siesta-cart.js';
+import { encodeBasket, decodeBasket, lineLabel, lineAmount, maxBasketLines, resolveBasket } from './siesta-cart.js';
 
 const $ = id => document.getElementById(id);
 const storageKey = 'capa:llaveritos';
-const skies = [1,4,2,1,3,3,4,2,1,3,2,1,4,3,2,4,1,2,3,4];
+const skies = [1,4,2,1,3,3,4,2,1,3,2,1,4,3,2,4,1,2,3,4,4];
 const chat = message => {
   const url = new URL(whatsapp);
   url.searchParams.set('text', message);
@@ -138,6 +138,10 @@ export function mountKeychains(catalog) {
     const existing = next.find(x => x.number === number && x.white === plain && x.fixed === fixed);
     if (existing) existing.quantity += item.quantity;
     else next.push(item);
+    if (next.length > maxBasketLines) {
+      notice.textContent = 'Puedes combinar hasta ' + maxBasketLines + ' variantes diferentes por pedido.';
+      return;
+    }
     if (!resolveBasket(next, catalog())) {
       notice.textContent = 'Revisa las cantidades. El máximo es de 99 por pedido.';
       return;

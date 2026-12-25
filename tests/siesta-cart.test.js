@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { publishableKey } from '../src/catalog-data.js';
-import { siestaId } from '../src/siesta.js';
+import { siestaCount, siestaId } from '../src/siesta.js';
 import { decodeBasket, encodeBasket, lineAmount, lineLabel, resolveBasket } from '../src/siesta-cart.js';
 import { orderStore } from '../supabase/functions/mercado-pago/store.js';
 import { createHandler } from '../supabase/functions/mercado-pago/handler.js';
 import { mpEndpoint, orderFrom, paymentBody, samePurchase, shop } from '../supabase/functions/mercado-pago/orders.js';
 
-const products = Array.from({ length: 20 }, (_, i) => ({
-  id: siestaId(i + 1), title: ['Panda', 'Pingüino'][i] || 'Llavero ' + (i + 1),
+const products = Array.from({ length: siestaCount }, (_, i) => ({
+  id: siestaId(i + 1), title: ({ 0: 'Panda', 1: 'Pingüino', 20: 'Pato' })[i] || 'Llavero ' + (i + 1),
   sectionSlug: 'llaveritos', section_id: '304fa027-47ef-4792-9a9b-000000000013',
   images: ['/media/siesta-' + String(i + 1).padStart(2, '0') + '.webp'], model: null,
 }));
@@ -25,10 +25,13 @@ const input = {
 };
 const outside = { ...input, zone: 'national', city: 'Cali', department: 'Valle del Cauca', expectedTotal: 30000 };
 
-test('La selección conserva las cuatro variantes de cada animal sin pasar precios por la URL', () => {
-  const all = products.flatMap((_, i) => Array.from({ length: 4 }, (_, j) => ({
+test('La selección conserva las cuatro variantes de cada animal y respeta el límite de líneas de la tienda', () => {
+  const variants = products.flatMap((_, i) => Array.from({ length: 4 }, (_, j) => ({
     number: i + 1, fixed: j > 1, white: j % 2 === 1, quantity: 1,
   })));
+  for (const line of variants) assert.deepEqual(decodeBasket(encodeBasket([line])), [line]);
+  assert.equal(resolveBasket(variants.slice(0, 81), products), null);
+  const all = [...variants.slice(0, 4), ...variants.slice(-76)];
   all[0].quantity = 20;
   const basket = resolveBasket(all, products);
   assert.equal(basket.quantity, 99);
@@ -47,10 +50,25 @@ test('La selección conserva las cuatro variantes de cada animal sin pasar preci
   assert.equal(paymentBody(order).items.length, 1);
 });
 
+test('El pato se puede cobrar solo y con las demás figuras, con envío por pedido', () => {
+  const duck = products[20];
+  const options = decodeBasket('21ac1.21ab1.21fc1.21fb1');
+  const base = { ...input, lines: options, pieceId: duck.id };
+  assert.equal(orderFrom(base, products).total, 20000);
+  const single = orderFrom({ ...base, lines: options.slice(0, 1), expectedTotal: 5000, quantity: 1 }, products);
+  assert.match(single.finish, /Pato · Articulado · A color/);
+  const mixed = decodeBasket('12ac2.09ac2.11ac1.01ac2.02ac1.08ac1.15ac1.13ac1.16ac1.17ac1.20ac1.21ac1.03ac1');
+  const order = orderFrom({ ...outside, lines: mixed, pieceId: siestaId(12), quantity: 16, expectedTotal: 90000 }, products);
+  assert.equal(order.shipping, 10000);
+  assert.equal(order.items.find(x => x.pieceId === duck.id).unitPrice, 5000);
+  assert.equal(order.total, 90000);
+  assert.throws(() => orderFrom({ ...base, expectedTotal: 5000 }, products), /price/);
+});
+
 test('No se aceptan enlaces truncados, líneas duplicadas, modelos ajenos o cantidades fuera de rango', () => {
-  for (const raw of ['', null, 1, '01ac01', '01fc2.', '00ac1', '21ac1', '01ab0', '01ac1.01ac1',
+  for (const raw of ['', null, 1, '01ac01', '01fc2.', '00ac1', (siestaCount + 1) + 'ac1', '01ab0', '01ac1.01ac1',
     '01ac100', '01ac99.02fc1', '01AC1', '01ac1\n', '01aa1', '01ac1.']) assert.equal(decodeBasket(raw), null);
-  for (const patch of [{ number: 1.1 }, { number: 0 }, { number: 21 }, { number: '1' },
+  for (const patch of [{ number: 1.1 }, { number: 0 }, { number: siestaCount + 1 }, { number: '1' },
     { fixed: 0 }, { white: null }, { quantity: 98 }, { quantity: 1.1 }, { quantity: -1 }, { quantity: '1' }]) {
     const bad = [{ ...lines[0], ...patch }, ...lines.slice(1)];
     assert.equal(resolveBasket(bad, products), null);

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { unzlibSync } from 'three/addons/libs/fflate.module.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { isSiestaNumber } from './siesta.js';
 
 // Each preview contains open exterior skins, without the print model's joints.
 // One skin for a fixed charm, three independently posed skins for an articulated one.
@@ -140,7 +141,7 @@ function gestures(canvas, spin, zoomBy, home, signal) {
 }
 
 export async function openSiesta(node, { number, fixed, white, angle = 0, signal, onContextLost }) {
-  if (!Number.isInteger(number) || number < 1 || number > 20) throw Error('Modelo desconocido');
+  if (!isSiestaNumber(number)) throw Error('Modelo desconocido');
   const path = '/siesta/' + String(number).padStart(2, '0') + (fixed ? '-f.bin' : '-a.bin');
   const response = await fetch(path, { signal });
   if (!response.ok) throw Error('No se pudo cargar el llavero');

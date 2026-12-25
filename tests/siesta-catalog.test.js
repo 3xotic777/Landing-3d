@@ -7,26 +7,27 @@ import { withPaths } from '../src/catalog-paths.js';
 import { catalogSearch } from '../src/collections.js';
 import { designFor, initialFinish, quoteFor, white } from '../src/finishes.js';
 import { fileFor, purchaseUrl } from '../src/purchase.js';
-import { siestaId, siestaImage, siestaModel } from '../src/siesta.js';
+import { siestaCount, siestaId, siestaImage, siestaModel } from '../src/siesta.js';
 
 const section = { id: 's', name: 'Llaveritos' };
 const data = withPaths({
   sections: [section],
-  pieces: Array.from({ length: 20 }, (_, i) => ({
+  pieces: Array.from({ length: siestaCount }, (_, i) => ({
     id: siestaId(i + 1), section_id: section.id, model: null,
-    title: i === 0 ? 'Panda' : i === 19 ? 'Dragón' : 'Animal ' + i,
+    title: ({ 0: 'Panda', 19: 'Dragón', 20: 'Pato' })[i] || 'Animal ' + i,
     description: 'Modo Siesta', images: [siestaImage(i + 1)],
   })),
 });
 const template = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
-test('Llaveritos enlaza los 20 animalitos y comparte precio y dirección con la ficha y el mapa', () => {
+test('Llaveritos enlaza a todos los animalitos y comparte precio y dirección con la ficha y el mapa', () => {
   const home = homeWithLinks(template, data);
   const poster = load(home)('#collection-wall a[href="/llaveritos/"]');
   assert.equal(poster.attr('data-art'), 'llaveritos');
   assert.equal(poster.find('h3').text(), 'Llaveritos');
   const $ = load(catalogPage(home, data, section));
-  assert.equal($('#catalogo[data-keychains] #piece-strip .piece-tile').length, 20);
+  assert.equal($('#catalogo[data-keychains] #piece-strip .piece-tile').length, siestaCount);
+  assert.equal($('#piece-strip [href="/llaveritos/pato/"]').length, 1);
   assert.equal($('#piece-strip [href="/llaveritos/dragon/"]').length, 1);
   assert.equal($('#figure-price .price-amount').text(), '$5.000 COP');
   const product = load(catalogPage(home, data, section, data.pieces[0]));
@@ -34,7 +35,16 @@ test('Llaveritos enlaza los 20 animalitos y comparte precio y dirección con la 
   assert.equal(offer.offers.price, 5000);
   assert.equal(offer.offers.priceCurrency, 'COP');
   assert.equal(product('link[rel=canonical]').attr('href'), 'https://capaco3d.com/llaveritos/panda/');
-  assert.equal(sitemap(data).match(/<loc>https:\/\/capaco3d.com\/llaveritos\//g)?.length, 21);
+  assert.equal(sitemap(data).match(/<loc>https:\/\/capaco3d.com\/llaveritos\//g)?.length, siestaCount + 1);
+  assert.ok(sitemap(data).includes('<loc>https://capaco3d.com/llaveritos/pato/</loc>'));
+  const duck = data.pieces.find(p => p.id === siestaId(21));
+  const page = load(catalogPage(home, data, section, duck));
+  assert.equal(page('link[rel=canonical]').attr('href'), 'https://capaco3d.com/llaveritos/pato/');
+  assert.equal(JSON.parse(page('script[type="application/ld+json"]').text())['@graph'][0].offers.price, 5000);
+  assert.equal(siestaModel(duck).inks.length, 4);
+  assert.equal(siestaModel(duck).size, '5 × 3 × 2,2 cm');
+  for (const q of ['pato', 'llavero patito', 'patito amarillo']) assert.ok(catalogSearch(q)(duck, section));
+  assert.ok(!catalogSearch('patito')(data.pieces[0], section));
   for (const q of ['panda', 'llaveros', 'llaveritos', 'modo siesta']) {
     assert.ok(catalogSearch(q)(data.pieces[0], section));
   }
