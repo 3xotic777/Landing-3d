@@ -1,5 +1,5 @@
 import { catalog, el, icons, imageUrl, supabaseUrl, whatsapp } from './shared.js';
-import { colors, deliveryEstimate, formatCOP, isEngineering, pieceKey } from './finishes.js';
+import { colors, deliveryEstimate, deliveryBreakdown, formatCOP, isEngineering, pieceKey } from './finishes.js';
 import { filamentSheet, orderThumbnail } from './turntable.js';
 import { photoDesign } from './photo-design.js';
 import { coverImage, imageAlt } from './catalog-media.js';
@@ -24,6 +24,7 @@ const fields = form.elements;
 const reference = query.get('pedido');
 const keyFor = id => 'capa:acceso:' + id;
 const lastPurchase = id => 'capa:compra:' + id;
+const receiptKey = id => 'capa:productos:' + id;
 const help = text => {
   const link = new URL(whatsapp);
   link.searchParams.set('text', text);
@@ -111,7 +112,7 @@ async function prepare() {
   $('units').hidden = fields.quantity.disabled = digital || isBasket;
   $('delivery').hidden = $('delivery').disabled = digital;
   $('delivery-estimate').hidden = digital;
-  $('delivery-estimate').textContent = digital ? '' : deliveryEstimate;
+  $('delivery-estimate').textContent = digital ? '' : deliveryEstimate + ' ' + deliveryBreakdown;
   $('phone-field').hidden = fields.phone.disabled = digital;
   $('email-field').classList.toggle('wide', digital);
   $('package').hidden = $('digital-notes').hidden = !hasDownloads;
@@ -304,6 +305,10 @@ async function prepare() {
       }
       const response = await payments('checkout', input);
       if (response.reference !== last.id) throw new Error('reference');
+      try {
+        const ids = basket ? [...new Set(basket.lines.map(line => line.pieceId))] : [piece.id];
+        sessionStorage.setItem(receiptKey(last.id), JSON.stringify(ids));
+      } catch { /* Product shortcuts are optional. Never block a checkout. */ }
       if (basket) rememberBasket(last.id, lines);
       if (hasDownloads) {
         try {
@@ -340,6 +345,29 @@ async function prepare() {
   };
 }
 
+// These links are just shortcuts, never evidence of payment. Only a paid order
+// verified against its line items and the original email can submit a review.
+async function receiptLinks() {
+  const list = $('purchased-pieces');
+  try {
+    const ids = JSON.parse(sessionStorage.getItem(receiptKey(reference)));
+    if (!Array.isArray(ids) || !ids.length) return;
+    const data = await catalog();
+    list.replaceChildren();
+    for (const id of ids) {
+      const piece = data.pieces.find(row => row.id === id);
+      if (!piece) continue;
+      const link = el('a', '', piece.title + ' ↗');
+      link.href = piecePath(data.sections.find(s => s.id === piece.section_id), piece) + '#resenas';
+      link.referrerPolicy = 'no-referrer';
+      link.onclick = () => {
+        try { sessionStorage.setItem('capa:resena:' + id, reference); } catch { /* Enter it by hand. */ }
+      };
+      list.append(link);
+    }
+  } catch { /* A receipt still shows its reference on a different device. */ }
+}
+
 async function result() {
   if (!isAttempt(reference)) return showState('Pedido inválido', 'Comprueba el enlace de tu pedido.');
   const fragment = new URLSearchParams(location.hash.slice(1)).get('clave');
@@ -352,16 +380,27 @@ async function result() {
       sessionStorage.removeItem('capa:intento');
   } catch { /* A private link can be opened without browser storage. */ }
   $('ref').textContent = 'Referencia ' + reference;
+  $('copy-reference').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(reference);
+      $('copy-reference-status').textContent = 'Referencia copiada.';
+    } catch { $('copy-reference-status').textContent = 'Selecciona la referencia de arriba y cópiala.'; }
+  };
   let timer, retry = 0;
   async function refresh() {
     clearTimeout(timer);
     $('check').disabled = true;
     $('download-tools').hidden = true;
+    $('paid-reviews').hidden = true;
     try {
       const order = await payments('estado', validProof(proof) ? { reference, proof } : { reference });
       if (order.reference !== reference || !Object.hasOwn(statusText, order.status)) throw new Error();
       syncBasket(order);
       const paid = order.status === 'paid';
+      if (paid) {
+        $('paid-reviews').hidden = false;
+        void receiptLinks();
+      }
       const digital = order.kind === 'digital';
       const pending = ['created', 'pending'].includes(order.status);
       const downloads = digital || order.hasDownloads;

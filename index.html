@@ -31,6 +31,7 @@
             "description": "Taller de impresión 3D personalizada con atención en línea y envíos a toda Colombia.",
             "areaServed": { "@type": "Country", "name": "Colombia" },
             "email": "capa3d@capaco3d.com",
+            "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "merchantReturnLink": "https://capaco3d.com/devoluciones/" },
             "sameAs": ["https://www.instagram.com/capaa3d/"],
             "contactPoint": {
               "@type": "ContactPoint",
@@ -177,6 +178,10 @@
             <article class="figure-spec" aria-labelledby="feature-title">
               <h3 id="feature-title" aria-live="polite"></h3>
               <p id="feature-description"></p>
+              <div class="piece-links">
+                <a id="review-link" href="#resenas">Reseñas</a>
+                <a href="/devoluciones/" target="_blank" rel="noopener">Envíos y devoluciones ↗</a>
+              </div>
               <a class="drawing-quote" href="/cotizar/" hidden>Enviar una foto o croquis con medidas ↗</a>
               <div id="filaments">
                 <div id="figure-price" class="piece-price" role="status" aria-atomic="true">
@@ -252,6 +257,18 @@
             <div class="figure-index-heading"><h3 id="index-title">Piezas de la colección</h3><span id="index-count"></span></div>
             <div class="piece-strip" id="piece-strip" role="group" aria-labelledby="index-title"></div>
           </div>
+          <section class="reviews" id="resenas" tabindex="-1" aria-labelledby="reviews-title">
+            <div class="reviews-overview">
+              <div>
+                <h2 id="reviews-title">Reseñas de <span id="review-piece"></span></h2>
+                <p id="review-summary" role="status"></p>
+              </div>
+              <button type="button" class="review-write" id="review-open" hidden>Escribir reseña</button>
+            </div>
+            <ul id="review-list"></ul>
+            <button type="button" class="review-more" id="review-more" hidden>Ver más reseñas</button>
+            <p id="review-load-status" role="status"></p>
+          </section>
         </div>
       </section>
       <dialog id="key-dialog" aria-labelledby="key-title">
@@ -304,7 +321,8 @@
               <span class="step-icon" data-icon="layers"></span>
               <h3>Capa por capa</h3>
               <p>
-                El plazo estimado de fabricación y entrega es de 5 a 15 días hábiles desde la aprobación del pago.
+                Desde la aprobación del pago, la entrega tarda de 5 a 15 días hábiles
+                (3 a 10 de preparación y 2 a 5 de transporte).
                 Si eliges «Solo archivo 3D», puedes descargar el diseño en cuanto se apruebe tu pago.
               </p>
             </article>
@@ -340,9 +358,54 @@
           <img class="brand-name" src="/marca-nombre.svg" alt="Capa a Capa 3D" width="124" height="17" />
         </a>
         <button type="button" hidden data-privacy>Privacidad</button>
+        <a href="/devoluciones/">Envíos y devoluciones</a>
         <a href="/admin/">Administración<span data-icon="upRight"></span></a>
       </div>
     </footer>
+    <dialog id="review-dialog" aria-labelledby="review-dialog-title">
+      <form id="review-form" method="dialog">
+        <button type="button" id="review-close" aria-label="Cerrar el formulario de reseña">×</button>
+        <p class="eyebrow"><i></i>Tu reseña</p>
+        <h2 id="review-dialog-title"></h2>
+        <fieldset class="review-scale">
+          <legend>¿Qué te pareció?</legend>
+          <div id="review-stars">
+            <label><input required type="radio" name="rating" value="1" aria-label="1 estrella" /><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="2" aria-label="2 estrellas" /><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="3" aria-label="3 estrellas" /><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="4" aria-label="4 estrellas" /><span aria-hidden="true">★</span></label>
+            <label><input type="radio" name="rating" value="5" aria-label="5 estrellas" /><span aria-hidden="true">★</span></label>
+            <span id="rating-label" aria-live="polite"></span>
+          </div>
+        </fieldset>
+        <label>Nombre público o seudónimo
+          <input name="author" maxlength="45" minlength="2" autocomplete="off" placeholder="Ej. Lina M." required />
+        </label>
+        <label>Tu experiencia con esta pieza
+          <textarea name="body" rows="3" minlength="5" maxlength="800" required placeholder="Cuéntanos qué te gustó o qué mejorarías. Evita incluir datos personales."></textarea>
+        </label>
+        <fieldset class="review-proof">
+          <legend>Verifica tu compra</legend>
+          <p>Estos datos son privados. La referencia aparece al volver de Mercado Pago.</p>
+          <label>Referencia del pedido
+            <input name="reference" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código de 36 caracteres" required />
+          </label>
+          <label>Correo de la compra
+            <input name="email" type="email" maxlength="200" autocomplete="email" required />
+          </label>
+        </fieldset>
+        <label class="review-consent"><input name="consent" type="checkbox" required />
+          <span>Autorizo verificar mi compra y publicar mi nombre público, calificación y comentario tras la revisión del taller. <a href="/devoluciones/#resenas" target="_blank" rel="noopener noreferrer">Cómo usamos tus datos ↗</a></span>
+        </label>
+        <p id="review-error" role="alert"></p>
+        <button type="submit" class="button dark" id="review-send">Enviar reseña</button>
+      </form>
+      <div id="review-received" hidden>
+        <h2 id="review-thanks" tabindex="-1">¡Gracias por tu reseña!</h2>
+        <p>Verificamos tu compra. Revisaremos el comentario antes de publicarlo.</p>
+        <button type="button" class="button dark" id="review-done">Volver a la pieza</button>
+      </div>
+    </dialog>
     <dialog id="piece-dialog" aria-labelledby="detail-title">
       <div class="detail-layout">
         <div class="detail-visual">

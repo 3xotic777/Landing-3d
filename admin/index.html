@@ -55,6 +55,7 @@
           ><button data-tab="promotions" aria-pressed="false">Promociones</button
           ><button data-tab="sections" aria-pressed="false">Secciones</button
           ><button data-tab="orders" aria-pressed="false">Pedidos</button
+          ><button data-tab="reviews" aria-pressed="false">Reseñas</button
           ><button data-tab="account" aria-pressed="false">Cuenta</button>
         </div>
         <p id="notice" class="message" role="status"></p>
@@ -113,6 +114,26 @@
           <div class="order-pages">
             <button class="soft" id="prev-orders" hidden>Anterior</button>
             <button class="soft" id="next-orders" hidden>Siguiente</button>
+          </div>
+        </section>
+        <section id="reviews" hidden>
+          <div class="admin-toolbar">
+            <h2>Reseñas</h2>
+            <button type="button" id="reload-reviews" class="soft">Actualizar</button>
+          </div>
+          <p class="order-hint">Todas corresponden a compras verificadas. Publica también las críticas. Oculta solo datos personales, insultos, contenido ajeno a la pieza o reseñas que el autor solicite retirar.</p>
+          <label class="review-filter">Mostrar
+            <select id="review-status">
+              <option value="pending">Pendientes</option>
+              <option value="published">Publicadas</option>
+              <option value="hidden">Ocultas</option>
+            </select>
+          </label>
+          <p role="status" id="reviews-notice"></p>
+          <div class="admin-list" id="admin-reviews"></div>
+          <div class="order-pages">
+            <button type="button" class="soft" id="prev-reviews" hidden>Anterior</button>
+            <button type="button" class="soft" id="next-reviews" hidden>Siguiente</button>
           </div>
         </section>
         <section id="account" hidden>

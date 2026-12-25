@@ -1,6 +1,7 @@
 import { modelBucket, isStoredModel, inspectGlb } from './glb.js';
 import { db, catalog, el, icons, imageUrl } from './shared.js';
 import { orderPanel } from './order-panel.js';
+import { reviewPanel } from './review-panel.js';
 import './admin.css';
 import { pricePanel } from './price-panel.js';
 icons();
@@ -47,10 +48,11 @@ const button = (label, fn, cls = 'soft') => {
   return b;
 };
 const pricing = pricePanel({ refresh, message, explain, button, conflict });
-const routes = { prices: 'precios', promotions: 'promociones', orders: 'pedidos' };
+const reviews = reviewPanel({ button, explain, conflict });
+const routes = { prices: 'precios', promotions: 'promociones', orders: 'pedidos', reviews: 'resenas' };
 const currentTab = () => Object.keys(routes).find(key => '#' + routes[key] === location.hash) || 'pieces';
 function tab(name) {
-  for (const key of ['pieces', 'prices', 'promotions', 'sections', 'orders', 'account'])
+  for (const key of ['pieces', 'prices', 'promotions', 'sections', 'orders', 'reviews', 'account'])
     $(key).hidden = key !== name;
   document
     .querySelectorAll('[data-tab]')
@@ -61,6 +63,8 @@ function tab(name) {
   pricing.open(name);
   if (name === 'orders') orders.open();
   else orders.clear();
+  if (name === 'reviews') reviews.open(pieces);
+  else reviews.clear();
 }
 document
   .querySelectorAll('[data-tab]')
@@ -159,6 +163,7 @@ async function entry() {
     $('account-email').textContent = sessionUser.email;
     $('workspace').hidden = false;
     tab(currentTab());
+    if (currentTab() !== 'reviews') void reviews.refreshBadge();
   } catch (err) {
     $('login-box').hidden = false;
     message('login-message', explain(err), true);

@@ -8,3 +8,8 @@ verify_jwt = false
 # Only a short-lived, single-use ticket issued after payment authorizes the mail server.
 [functions.aviso-venta]
 verify_jwt = false
+
+# Guest checkout. The order reference, paid line and buyer email are verified
+# together on the server before a single moderated review can be registered.
+[functions.resenas]
+verify_jwt = false

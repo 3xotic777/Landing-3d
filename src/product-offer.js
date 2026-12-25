@@ -1,6 +1,25 @@
 import { colorLabel, deliveryEstimate, shippingNote } from './finishes.js';
 import { outsideShipping } from './purchase.js';
 
+const days = (minValue, maxValue) => ({ '@type': 'QuantitativeValue', minValue, maxValue, unitCode: 'DAY' });
+export const policyLink = 'https://capaco3d.com/devoluciones/';
+export const workshopPolicy = {
+  '@type': 'MerchantReturnPolicy', merchantReturnLink: policyLink,
+};
+
+// The five calendar days describe the workshop's defect-return service. The
+// statutory warranty and any applicable withdrawal rights are separate.
+const defectReturns = {
+  ...workshopPolicy, applicableCountry: 'CO', returnPolicyCountry: 'CO',
+  name: 'Devoluciones por defectos de fabricación',
+  description: 'Reporta defectos de impresión o pintura en los 5 días calendario siguientes a la entrega. ' +
+    'Reparación gratuita y, si no es posible, reposición o reembolso. Se conservan la garantía legal y el retracto cuando aplique.',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 5, returnMethod: 'https://schema.org/ReturnByMail',
+  itemDefectReturnFees: 'https://schema.org/FreeReturn',
+  customerRemorseReturnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+};
+
 // One physical selection per canonical product page. The cheaper digital download
 // is a separate purchase, never a lower bound for the price of a printed object.
 export function physicalOffer(url, quote) {
@@ -19,14 +38,16 @@ export function physicalOffer(url, quote) {
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@id': new URL('/#taller', url).href },
     eligibleRegion: { '@type': 'Country', name: 'Colombia' },
-    // Use the national range. The workshop quotes a total lead time, without a
-    // separate production/transit breakdown or a flat fee for every destination.
+    hasMerchantReturnPolicy: defectReturns,
     shippingDetails: {
       '@type': 'OfferShippingDetails',
       shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CO' },
       shippingRate: { '@type': 'MonetaryAmount', minValue: 0, maxValue: outsideShipping, currency: 'COP' },
       description: shippingNote,
-      deliveryTime: { '@type': 'ShippingDeliveryTime', description: deliveryEstimate },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime', description: deliveryEstimate,
+        handlingTime: days(3, 10), transitTime: days(2, 5),
+      },
     },
   };
 }

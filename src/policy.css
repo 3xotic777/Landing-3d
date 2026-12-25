@@ -1,0 +1,37 @@
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource-variable/dm-sans/index.css';
+@import './style.css';
+
+.policy-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(40px,7vw,108px); align-items: start; padding-block: clamp(38px,5.2vw,80px); }
+.policy-start { position: sticky; top: 38px; }
+.policy h1 { max-width: 10em; font-size: clamp(3.5rem,6.2vw,6rem); margin: 22px 0; text-wrap: balance; }
+.policy h1 span, .policy-start .eyebrow, .back-catalog:hover, .policy-copy a:hover { color: var(--turq); }
+.policy-start > p:not(.eyebrow) { max-width: 37ch; line-height: 1.6; font-size: 1.08rem; }
+.policy-contact, .policy-law { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 22px; margin-top: 24px; font-size: .93rem; }
+.policy-contact a:not(.button), .policy-copy a { text-decoration: underline; text-underline-offset: .22em; }
+.policy-copy { min-width: 0; line-height: 1.65; color: #d7cebb; overflow-wrap: anywhere; }
+.policy-copy section { border-bottom: 1px solid #48453f; padding-block: 30px; scroll-margin-top: 16px; }
+.policy-copy section:first-child { padding-top: 0; }
+.policy h2 { font-size: clamp(1.85rem,2.65vw,2.55rem); line-height: 1.04; text-wrap: balance; }
+.policy h2, .policy-copy strong { color: var(--paper); }
+.policy-copy p, .policy-copy ol { margin: 14px 0 0; }
+.policy-copy ol { padding-inline-start: 1.5em; }
+.policy-copy li { padding: 3px 0 5px 6px; }
+.policy-copy li::marker { color: var(--turq); font-weight: 700; }
+.delivery-stages { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin: 23px 0; }
+.delivery-stages div { border-top: 3px solid var(--turq); padding-top: 9px; }
+.delivery-stages dt { font-size: .88rem; }
+.delivery-stages dd { margin: 4px 0 0; font: 700 clamp(1.38rem,2.1vw,2rem)/1.1 var(--display); color: var(--paper); }
+.policy-law { font-size: .82rem; color: var(--muted); }
+@media (max-width: 870px) {
+  .policy-grid { display: block; max-width: 730px; }
+  .policy-start { position: static; margin-bottom: 38px; }
+  .policy-start > p:not(.eyebrow) { max-width: 57ch; }
+}
+@media (max-width: 390px) {
+  .policy h1 { font-size: 3rem; }
+  .policy .top-inner { gap: 8px; font-size: .88rem; }
+  .policy .brand.small { --name-width: 103px; }
+  .delivery-stages { grid-template-columns: 1fr; }
+}
+@media (max-height: 580px) { .policy-start { position: static; } }

@@ -13,6 +13,7 @@ import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
 import { mountCart } from './cart-shop.js';
 import { mountKeychains } from './siesta-shop.js';
+import { mountReviews } from './reviews.js';
 
 const $ = (id) => document.getElementById(id);
 const modified = (event) => event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
@@ -80,6 +81,7 @@ export function mountGallery(openDetail) {
   const display = createModelDisplay();
   const cart = mountCart(() => pieces);
   const keychains = mountKeychains(cart);
+  const reviews = mountReviews();
   const stagePhoto = $('stage-photo');
   const stageView = $('stage-view');
   const picture = $('stage-image');
@@ -264,6 +266,7 @@ export function mountGallery(openDetail) {
       title.replaceChildren(link);
     }
     $('feature-description').textContent = piece.description;
+    reviews.show(piece);
     document.querySelector('.drawing-quote').hidden = !isEngineering(piece);
     $('stage-page').textContent = pad(index + 1) + ' / ' + pad(results.length);
     for (const [direction, offset] of [['prev', -1], ['next', 1]]) {

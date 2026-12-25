@@ -84,7 +84,13 @@ En [Promociones](https://capaco3d.com/admin/#promociones), selecciona **Nueva pr
 
 La migración `precios_promociones` añade tarifas opcionales en `catalog_pieces` y reglas en `catalog_promotions`. El panel guarda únicamente los campos modificados y comprueba la revisión de cada registro. Las políticas RLS limitan la escritura a los editores y la lectura pública a las ofertas vigentes. El servidor recalcula los importes con `src/pricing.js`. Cambiar una tarifa en el panel no habilita acabados inexistentes, mezclas personalizadas ni archivos sin una descarga verificada.
 
-El plazo de 5 a 15 días hábiles incluye fabricación y entrega desde la aprobación del pago. No aplica a descargas. La información del producto identifica al taller como fabricante de la pieza impresa y usa la referencia de catálogo de cada pieza. En los datos de envío se publica el rango de tarifas de Colombia y la estimación total. Si cambian los plazos, revisa `src/finishes.js`, la portada y las preguntas de cotización.
+El plazo de 5 a 15 días hábiles desde la aprobación del pago incluye 3 a 10 de preparación y 2 a 5 de transporte. No aplica a descargas. La ficha identifica al taller como fabricante de la pieza y usa su referencia de catálogo. Si cambian los plazos, revisa `src/finishes.js`, `src/product-offer.js`, `devoluciones/index.html`, la portada y las preguntas de cotización. El plazo comercial de 5 días calendario para informar defectos es independiente del retracto y la garantía legal.
+
+### Reseñas por modelo
+
+En `/admin/#resenas` el taller puede publicar u ocultar opiniones sin cambiar notas ni textos. Las críticas se tratan igual que las opiniones favorables. Para separar reseñas de datos privados se muestra únicamente el nombre público, el comentario, la nota, el tipo de compra y la fecha. No publiques datos de contacto ni referencias de pedido.
+
+La migración `resenas_compra_verificada` y la función de Supabase `resenas` se instalan antes de la web. La función recibe la referencia y el correo por POST y verifica en la base que el pedido esté pagado y contenga el modelo. No usa la clave de descarga. Los permisos de columna y RLS limitan la lectura pública a las reseñas publicadas, y solo los editores pueden cambiar su estado. El promedio usa todas las opiniones publicadas de la pieza. La ficha muestra seis por página y genera `review` y `aggregateRating` solo cuando hay opiniones visibles. Para probar usa datos locales y `npm test`.
 
 ### Pedidos y descargas
 

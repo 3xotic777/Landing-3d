@@ -6,7 +6,8 @@ import { fileFor, fileOffer } from '../src/purchase.js';
 import { collectionPanorama, portraitOf } from '../src/portraits.js';
 import { collectionCopy } from '../src/collections.js';
 import { alternateSale, coverImage, imageAlt, initialQuote, posterImage, saleInfo, tileInfo } from '../src/catalog-media.js';
-import { selectionFields } from '../src/product-offer.js';
+import { selectionFields, workshopPolicy } from '../src/product-offer.js';
+import { reviewFields, reviewRows, reviewSummary } from '../src/review-data.js';
 import productCopy from './product-copy.json' with { type: 'json' };
 import { icon } from '../src/icons.js';
 
@@ -47,6 +48,7 @@ export function sitemap(data) {
   };
   add('/');
   add('/cotizar/');
+  add('/devoluciones/');
   for (const section of data.sections) {
     const pieces = inCollection(data, section);
     if (!pieces.length) continue;
@@ -149,6 +151,7 @@ function metadata($, section, pieces, piece, { title, description }, selection) 
     image: photos, category: section.name, description: piece.description || description,
     size: selection.quote.size || undefined,
     ...selectionFields(url, selection.quote, selection.finish),
+    ...reviewFields(selection.reviews),
   } : piece ? {
     '@type': 'Service', name: 'Impresión 3D de ' + piece.title, url,
     category: section.name, description, image: photos,
@@ -167,7 +170,8 @@ function metadata($, section, pieces, piece, { title, description }, selection) 
   };
   const graph = [
     main,
-    { '@type': 'OnlineStore', '@id': site + '/#taller', name: 'Capa a Capa 3D', url: site + '/' },
+    { '@type': 'OnlineStore', '@id': site + '/#taller', name: 'Capa a Capa 3D', url: site + '/',
+      hasMerchantReturnPolicy: workshopPolicy },
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, link], i) => ({
       '@type': 'ListItem', position: i + 1, name, item: absolute(link),
     })) },
@@ -175,7 +179,7 @@ function metadata($, section, pieces, piece, { title, description }, selection) 
   $('script[type="application/ld+json"]').text(json({ '@context': 'https://schema.org', '@graph': graph }));
 }
 
-export function catalogPage(html, data, section, piece) {
+export function catalogPage(html, data, section, piece, reviews) {
   const pieces = inCollection(data, section);
   const category = collectionCopy(section, pieces.length);
   const current = piece || pieces[0];
@@ -183,7 +187,7 @@ export function catalogPage(html, data, section, piece) {
   const finish = current && initialFinish(design, current);
   const quote = current && quoteFor(current, finish);
   const $ = load(html);
-  metadata($, section, pieces, piece, piece ? pieceCopy(piece, quote) : category, { quote, finish });
+  metadata($, section, pieces, piece, piece ? pieceCopy(piece, quote) : category, { quote, finish, reviews });
   $('link[rel=preload], .hero, .print-examples').remove();
   $('a[href="#inicio"]').attr('href', '/');
   $('header a[href="#catalogo"]').attr('href', '/#catalogo');
@@ -210,6 +214,14 @@ export function catalogPage(html, data, section, piece) {
     if (piece) $('#feature-title').replaceWith($('<h1 id="feature-title" aria-live="polite"></h1>').text(piece.title));
     else $('#feature-title').append($('<a class="piece-permalink"></a>').attr('href', piecePath(section, current)).text(current.title));
     $('#feature-description').text(current.description || '');
+    $('#review-piece').text(current.title);
+    if (reviews) {
+      const summary = reviewSummary(reviews);
+      $('#resenas').attr('data-for-piece', current.id).attr('data-total', String(reviews.count));
+      $('#review-link').text(summary.link);
+      $('#review-summary').text(summary.text);
+      $('#review-list').html(reviewRows(reviews.entries));
+    }
     if (section.slug === 'ingenieria') $('.drawing-quote').removeAttr('hidden');
     $('#figure-price .price-amount').text(quote.amount);
     addSale($, '#figure-price .sale-info', quote);

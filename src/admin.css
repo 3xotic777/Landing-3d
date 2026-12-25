@@ -120,6 +120,12 @@
 }
 .order-hint, .purchase-row { font-size: .93rem; line-height: 1.55; }
 .order-hint { margin-bottom: 18px; color: var(--muted); }
+.review-filter { display: flex; gap: 10px; align-items: center; font-size: .9rem; }
+.review-filter #review-status { max-width: 200px; }
+#reviews-notice { margin: 14px 0; color: var(--muted); font-size: .9rem; }
+.admin-review a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.admin-review strong { color: var(--turq); padding-left: 12px; white-space: nowrap; }
+.admin-review .review-body { white-space: pre-line; max-width: 72ch; }
 .purchase-row { border-top: 1px solid var(--line); padding: 18px 0; overflow-wrap: anywhere; }
 .purchase-row summary { cursor: pointer; }
 .purchase-row summary strong { font-size: 1.04rem; }

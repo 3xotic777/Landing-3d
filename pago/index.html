@@ -112,6 +112,7 @@
                 </label>
               </div>
             </fieldset>
+            <a class="order-policy" href="/devoluciones/" target="_blank" rel="noopener noreferrer">Envíos, devoluciones y garantía ↗</a>
             <label class="terms">
               <input name="consent" type="checkbox" required />
               <span id="consent-text"></span>
@@ -137,6 +138,13 @@
           <p id="download-message" role="status"></p>
         </div>
         <p id="ref"></p>
+        <div id="paid-reviews" hidden>
+          <h2>Reseñas de tu compra</h2>
+          <p>Cuando recibas tu pedido, vuelve a la ficha de cada producto y elige «Escribir reseña». Necesitarás la referencia y el correo de compra.</p>
+          <button class="secondary" id="copy-reference" type="button">Copiar referencia</button>
+          <p role="status" id="copy-reference-status"></p>
+          <div id="purchased-pieces"></div>
+        </div>
         <div class="state-actions">
           <button id="check" class="secondary" hidden>Volver a consultar</button>
           <a id="help" target="_blank" rel="noopener noreferrer">Ayuda por WhatsApp ↗</a>

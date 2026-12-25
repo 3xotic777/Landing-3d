@@ -45,6 +45,7 @@ const pesos = new Intl.NumberFormat('es-CO');
 export const formatCOP = value => '$' + pesos.format(value) + ' COP';
 export const shippingNote = 'Envío gratis en Bogotá. Al resto de Colombia, $10.000 por pedido.';
 export const deliveryEstimate = 'Entrega estimada en 5 a 15 días hábiles desde la aprobación del pago.';
+export const deliveryBreakdown = 'Preparación de 3 a 10 días hábiles y transporte de 2 a 5 días hábiles.';
 
 export function quoteFor(piece, finish) {
   const key = pieceKey(piece);

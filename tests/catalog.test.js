@@ -32,6 +32,7 @@ test('Direcciones únicas, sin colisiones con rutas reservadas', () => {
   assert.equal(matchPath('/admin/'), null);
   assert.equal(matchPath('/api/cotizaciones'), null);
   assert.equal(matchPath('/cotizar/'), null);
+  assert.equal(matchPath('/devoluciones/'), null);
   assert.equal(matchPath('/media/dragon.webp'), null);
   assert.equal(matchPath(piecePath(section, two)).piece, two.slug);
 });
@@ -39,7 +40,7 @@ test('Direcciones únicas, sin colisiones con rutas reservadas', () => {
 test('El mapa solo enlaza direcciones públicas y colecciones con piezas', () => {
   const xml = load(sitemap(data), { xmlMode: true });
   const pages = xml('loc').toArray().map(el => new URL(xml(el).text()).pathname);
-  assert.deepEqual(pages, ['/', '/cotizar/', '/dragones/', piecePath(section, one), piecePath(section, two)]);
+  assert.deepEqual(pages, ['/', '/cotizar/', '/devoluciones/', '/dragones/', piecePath(section, one), piecePath(section, two)]);
   assert.equal(render(empty)('meta[name=robots]').attr('content'), 'noindex, follow');
 });
 

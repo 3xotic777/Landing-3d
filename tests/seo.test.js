@@ -65,6 +65,22 @@ test('La ficha, la colección y el mapa enlazan la misma imagen con diseño y la
   assert.equal(shipping.shippingRate.maxValue, 10000);
   assert.match(shipping.description, /gratis en Bogotá/);
   assert.match(shipping.deliveryTime.description, /5 a 15 días hábiles/);
+  assert.deepEqual(shipping.deliveryTime.handlingTime, {
+    '@type': 'QuantitativeValue', minValue: 3, maxValue: 10, unitCode: 'DAY',
+  });
+  assert.deepEqual(shipping.deliveryTime.transitTime, {
+    '@type': 'QuantitativeValue', minValue: 2, maxValue: 5, unitCode: 'DAY',
+  });
+  const policy = product.offers.hasMerchantReturnPolicy;
+  assert.equal(policy.applicableCountry, 'CO');
+  assert.equal(policy.merchantReturnDays, 5);
+  assert.equal(policy.returnPolicyCategory, 'https://schema.org/MerchantReturnFiniteReturnWindow');
+  assert.equal(policy.itemDefectReturnFees, 'https://schema.org/FreeReturn');
+  assert.equal(policy.merchantReturnLink, 'https://capaco3d.com/devoluciones/');
+  assert.equal(policy.merchantReturnLink, store.hasMerchantReturnPolicy.merchantReturnLink);
+  assert.ok($('.piece-links a[href="/devoluciones/"]').length);
+  assert.ok(!product.review && !product.aggregateRating);
+  assert.ok(!$('#review-list li').length);
   assert.ok($('#figure-price .price-note').text().includes(shipping.deliveryTime.description));
   assert.doesNotMatch($('#figure-file').text(), /días/);
   assert.equal(product.offers.price, 56000);

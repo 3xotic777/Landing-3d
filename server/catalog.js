@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { publishableKey, queryCatalog, supabaseUrl } from '../src/catalog-data.js';
 import { catalogPage, sitemap } from './pages.js';
+import { publicReviews } from '../src/review-data.js';
 
 const db = createClient(supabaseUrl, publishableKey, {
   auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -12,7 +13,7 @@ export const publicCatalog = () => queryCatalog(db);
 export function matchPath(pathname) {
   if (pathname === '/sitemap.xml') return { map: true };
   const parts = /^\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(pathname);
-  if (!parts || ['api', 'admin', 'cotizar', 'pago'].includes(parts[1])) return null;
+  if (!parts || ['api', 'admin', 'cotizar', 'pago', 'devoluciones'].includes(parts[1])) return null;
   return { section: parts[1], piece: parts[2] };
 }
 
@@ -40,7 +41,9 @@ export async function respond(req, res, route, template) {
       const section = data.sections.find(s => s.slug === route.section);
       const piece = route.piece && data.pieces.find(p => p.section_id === section?.id && p.slug === route.piece);
       if (!section || (route.piece && !piece)) return fail(404, 'Página no encontrada');
-      body = catalogPage(await template(), data, section, piece);
+      const current = piece || data.pieces.find(p => p.section_id === section.id);
+      const [html, reviews] = await Promise.all([template(), current && publicReviews(db, current.id)]);
+      body = catalogPage(html, data, section, piece, reviews);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
     }
     // Prices can change in the panel or at midnight, independently of a deploy.
