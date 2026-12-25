@@ -122,7 +122,7 @@ body:has(#key-dialog[open]) { overflow: hidden; }
 .key-cost .key-step { margin-top: 6px; }
 .key-cost .key-step > * { width: 33px; min-height: 33px; }
 #key-summary { padding: 16px 0 8px; border-top: 1px solid #504d47; font-size: .93rem; }
-#key-summary strong { font-size: 1.12rem; color: var(--turq); }
+#key-summary strong { font-size: 1.12rem; color: var(--turq); white-space: nowrap; }
 #key-pay { width: 100%; margin-top: 17px; }
 .piece-tile[href^="/llaveritos/"] img { padding: 6%; background: #dcd0f7; }
 .piece-tile[href^="/llaveritos/"]:nth-child(4n+2) img { background: #cce6f5; }
@@ -171,4 +171,10 @@ body:has(#key-dialog[open]) { overflow: hidden; }
   .key-item strong { font-size: .9rem; }
   .key-cost .key-step > * { width: 30px; }
   .key-links { font-size: .75rem; }
+}
+@media (max-height: 640px) {
+  #key-items { max-height: clamp(100px, 91dvh - 326px, 44dvh); margin: 8px 0; }
+  .key-item { padding-block: 8px; }
+  #key-summary { padding-block: 8px 4px; }
+  #key-pay, #key-dialog .key-links { margin-top: 10px; }
 }
