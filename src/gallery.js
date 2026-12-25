@@ -242,6 +242,8 @@ export function mountGallery(openDetail) {
     stage.classList.toggle('studio-photo', design?.photo === 'studio');
     stage.classList.toggle('has-interior', Boolean(design?.detailLabel));
     stage.classList.toggle('night-studio', Boolean(design?.darkStudio));
+    // The two-camera viewer needs space for a long legend on either backdrop.
+    stage.classList.toggle('studio-palette', Boolean(design?.detailView && design.inks?.length >= 5));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? initialFinish(design, piece);
     if (!animal) {

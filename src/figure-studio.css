@@ -78,22 +78,22 @@
 .night-studio #stage-view .turntable canvas { filter: drop-shadow(0 9px 9px #01050c4a); }
 #filaments:has(#mix-colors[hidden]) #finish-name { margin-top: 14px; }
 @media (min-width: 761px) and (max-width: 960px) {
-  .figure-studio:has(.night-studio) { grid-template-columns: minmax(0, 1fr); }
-  .figure-stage.night-studio { min-height: clamp(465px, 64vw, 572px); }
-  .night-studio + .figure-spec #design-legend { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .night-studio + .figure-spec #filaments { margin-top: 12px; }
+  .figure-studio:has(.studio-palette) { grid-template-columns: minmax(0, 1fr); }
+  .figure-stage.studio-palette { min-height: clamp(465px, 64vw, 572px); }
+  .studio-palette + .figure-spec #design-legend { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .studio-palette + .figure-spec #filaments { margin-top: 12px; }
 }
 @media (min-width: 961px) and (max-width: 1180px) {
-  .figure-studio:has(.night-studio) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .night-studio + .figure-spec { padding: 24px; }
+  .figure-studio:has(.studio-palette) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .studio-palette + .figure-spec { padding: 24px; }
 }
 @media (min-width: 961px) {
-  .night-studio #stage-view .turntable { padding-inline: 4%; }
-  .night-studio #stage-view .turntable label { max-width: calc(100% - 212px); }
+  .studio-palette #stage-view .turntable { padding-inline: 4%; }
+  .studio-palette #stage-view .turntable label { max-width: calc(100% - 212px); }
   /* A long palette can be taller than a laptop screen. Keep the studio
      view and its controls together while the buyer reads the finishes. */
-  .figure-studio:has(.night-studio), .figure-stage.night-studio { overflow: clip; }
-  .figure-studio:has(#piece-design[aria-pressed="true"]) .night-studio .stage-viewport {
+  .figure-studio:has(.studio-palette), .figure-stage.studio-palette { overflow: clip; }
+  .figure-studio:has(#piece-design[aria-pressed="true"]) .studio-palette .stage-viewport {
     display: grid;
     place-items: center;
     position: sticky;
@@ -416,15 +416,15 @@
   #piece-next { right: 7px; }
   .stage-readout { inset: 10px 9px auto; }
   /* Keep the edges of the sculpture and the close-up clear of the arrows. */
-  .night-studio.has-interior .stage-readout {
+  .studio-palette.has-interior .stage-readout {
     inset: 6px 49px auto;
     min-height: 36px;
     align-items: center;
     justify-content: center;
     gap: 10px;
   }
-  .night-studio.has-interior .figure-arrow { top: 6px; }
-  .night-studio.has-interior #stage-view .turntable { padding-top: 45px; }
+  .studio-palette.has-interior .figure-arrow { top: 6px; }
+  .studio-palette.has-interior #stage-view .turntable { padding-top: 45px; }
   .figure-index { margin-top: 18px; }
 }
 @media (max-width: 440px) {

@@ -1181,26 +1181,61 @@
     "inks": [
       [
         "Oro solar",
-        "#FFCB24",
-        "Cabello, cejas, aura y cordones"
+        "#FFDD28",
+        "Cabello y cejas"
+      ],
+      [
+        "Ámbar",
+        "#FF960E",
+        "Llamas del aura"
       ],
       [
         "Melocotón",
-        "#FFD2AC",
+        "#F7A874",
         "Rostro, torso y manos"
       ],
       [
-        "Mandarina",
-        "#FF751F",
-        "Pantalón y lengua"
+        "Turquesa",
+        "#18DCC4",
+        "Iris"
       ],
       [
-        "Azul intenso",
-        "#1544BD",
-        "Iris, muñequeras, cinturón, botas y peana"
+        "Mandarina",
+        "#FC5E0C",
+        "Pantalón rasgado"
+      ],
+      [
+        "Azul cobalto",
+        "#1645BD",
+        "Faja y muñequeras"
+      ],
+      [
+        "Añil",
+        "#192972",
+        "Botas y peana"
+      ],
+      [
+        "Carmesí",
+        "#D4241C",
+        "Ribetes de las botas"
+      ],
+      [
+        "Oro miel",
+        "#FFC64C",
+        "Cordones y relieves"
+      ],
+      [
+        "Tierra tostada",
+        "#8D5C45",
+        "Terreno rocoso"
       ]
     ],
-    "name": "Despertar en Namek"
+    "name": "Despertar en Namek",
+    "detailView": "Rostro de Goku, cabello dorado, aura, faja y botas con cordones dorados",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
   },
   "hollow-knight": {
     "inks": [
@@ -1761,27 +1796,56 @@
   "vecna": {
     "inks": [
       [
-        "Arcilla oscura",
-        "#A45449",
+        "Caoba",
+        "#60332C",
         "Piel"
       ],
       [
-        "Raíz",
-        "#542F3C",
-        "Surcos"
+        "Granate",
+        "#77232B",
+        "Venas"
       ],
       [
-        "Sangre seca",
-        "#BE6356",
-        "Tendones"
+        "Siena",
+        "#A85943",
+        "Tendones en relieve"
+      ],
+      [
+        "Borgoña",
+        "#38151F",
+        "Surcos y cuencas"
+      ],
+      [
+        "Obsidiana",
+        "#0B0A0F",
+        "Ojos brillantes"
       ],
       [
         "Ceniza",
-        "#D9C7B8",
-        "Ojos y base"
+        "#B9ABA2",
+        "Frente y mentón"
+      ],
+      [
+        "Hueso",
+        "#B38F77",
+        "Uñas y garras"
+      ],
+      [
+        "Basalto",
+        "#251921",
+        "Peana"
+      ],
+      [
+        "Cobre",
+        "#B34D34",
+        "Anillos de la peana"
       ]
     ],
-    "name": "Venas del revés"
+    "name": "Venas del revés",
+    "detailView": "Ojos negros de Vecna, venas de la frente, relieves de la nuca y garras",
+    "detailLabel": "Acercar",
+    "mobileSheet": true,
+    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
   },
   "yoshi-en-huevo": {
     "inks": [

@@ -400,7 +400,7 @@ test('La portada y el giro de la Niña de las flores conservan los colores de ca
 
 test('Los personajes a todo color conservan sus precios y las dos cámaras en cada resolución', async () => {
   const meta = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url))).metadata();
-  for (const key of ['frieren', 'gato-mago', 'arquera-elfa', 'calavera-con-audifonos', 'figura-anime']) {
+  for (const key of ['frieren', 'gato-mago', 'arquera-elfa', 'calavera-con-audifonos', 'figura-anime', 'goku-namek', 'vecna']) {
     const piece = { model: (key === 'figura-anime' ? 'coleccion/' : 'giro/') + key, title: key };
     const design = designFor(piece);
     assert.ok(isTurntable(piece.model, design));
@@ -430,7 +430,7 @@ test('Los personajes a todo color conservan sus precios y las dos cámaras en ca
   }
 });
 
-test('Paimon conserva el modelo de filamentos y la portada coincide con el primer ángulo de estudio', async () => {
+test('Paimon conserva el modelo de filamentos al alternar con las vistas de estudio', () => {
   const model = 'coleccion/figura-anime';
   const design = designFor({ model });
   assert.equal(isTurntable(model), false);
@@ -441,15 +441,20 @@ test('Paimon conserva el modelo de filamentos y la portada coincide con el prime
   assert.equal(design.paintedMesh, undefined);
   const native = 'coleccion/esfera-navidena';
   assert.equal(isTurntable(native, designFor({ model: native })), false);
+});
+
+test('La portada y el primer ángulo de estudio coinciden en móvil y escritorio', async () => {
   const image = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url)));
   const preview = photo => photo.resize(240).flatten({ background: '#182636' }).raw().toBuffer();
-  const cover = await preview(image('media/figura-anime-diseno'));
-  for (const suffix of ['', '-movil']) {
-    const sheet = image('disenos/figura-anime' + suffix);
-    const side = (await sheet.metadata()).width / 6;
-    const first = await preview(sheet.extract({ left: 0, top: 0, width: side, height: side }));
-    const error = first.reduce((sum, value, i) => sum + Math.abs(value - cover[i]), 0);
-    assert.ok(error / first.length < 3, 'Paimon en portada y al empezar el giro');
+  for (const key of ['figura-anime', 'goku-namek', 'vecna']) {
+    const cover = await preview(image('media/' + key + '-diseno'));
+    for (const suffix of ['', '-movil']) {
+      const sheet = image('disenos/' + key + suffix);
+      const side = (await sheet.metadata()).width / 6;
+      const first = await preview(sheet.extract({ left: 0, top: 0, width: side, height: side }));
+      const error = first.reduce((sum, value, i) => sum + Math.abs(value - cover[i]), 0);
+      assert.ok(error / first.length < 3, key + suffix + ' en portada y al empezar el giro');
+    }
   }
 });
 

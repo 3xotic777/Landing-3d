@@ -33,6 +33,8 @@ const studioCovers = new Map([
   ['figura-anime', 'figura-anime'],
   ['frieren', 'frieren'],
   ['gato-mago', 'gato-mago'],
+  ['goku-namek', 'goku-namek'],
+  ['vecna', 'vecna'],
 ]);
 const previews = {};
 for (const [key, design] of Object.entries(designs)) {
