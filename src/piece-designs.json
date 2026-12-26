@@ -1,4 +1,84 @@
 {
+  "spider-man-con-audifonos": {
+    "name": "Pulso urbano",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Telaraña sobre la máscara roja, lentes blancas y audífonos de Peter Parker",
+    "inks": [
+      [
+        "Negro",
+        "#191C23",
+        "Chaqueta, pantalón, mochila y telarañas"
+      ],
+      [
+        "Rojo",
+        "#CF132F",
+        "Máscara, capucha, tirantes y suelas"
+      ],
+      [
+        "Blanco",
+        "#FAFAF6",
+        "Lentes, cordones de la capucha y hebillas"
+      ]
+    ],
+    "studio": true,
+    "note": "Impresión en 3 colores de PLA. El archivo digital incluye el proyecto 3MF con los colores asignados y un STL para un solo tono."
+  },
+  "spider-man-miles-morales": {
+    "name": "Chaqueta jade",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Lentes de borde rojo y entramado en relieve sobre la máscara negra de Miles",
+    "inks": [
+      [
+        "Negro",
+        "#191C23",
+        "Máscara, guantes, pantalón y zapatillas"
+      ],
+      [
+        "Rojo",
+        "#CF132F",
+        "Telaraña, emblema y contorno de las lentes"
+      ],
+      [
+        "Blanco",
+        "#FAFAF6",
+        "Lentes y suelas"
+      ],
+      [
+        "Verde jade",
+        "#00876F",
+        "Capucha, chaqueta y puños"
+      ]
+    ],
+    "studio": true,
+    "note": "Impresión en 4 colores de PLA. El archivo digital incluye el proyecto 3MF con los colores asignados y un STL para un solo tono."
+  },
+  "spider-man-simbionte": {
+    "name": "Simbionte",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Máscara negra en relieve y lentes blancas de Spider-Man simbionte",
+    "inks": [
+      [
+        "Negro",
+        "#191C23",
+        "Máscara, chaqueta, guantes y pantalón"
+      ],
+      [
+        "Rojo",
+        "#CF132F",
+        "Letras VENOM en la espalda"
+      ],
+      [
+        "Blanco",
+        "#FAFAF6",
+        "Lentes, araña, insignias, cordones y suelas"
+      ]
+    ],
+    "studio": true,
+    "note": "Impresión en 3 colores de PLA. El archivo digital incluye el proyecto 3MF con los colores asignados y un STL para un solo tono."
+  },
   "angel-del-ocaso": {
     "name": "Oro y ámbar",
     "inks": [

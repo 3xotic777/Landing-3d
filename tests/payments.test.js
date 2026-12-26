@@ -31,8 +31,8 @@ const checkout = 'https://www.mercadopago.com.co/checkout/v1/redirect?order_id='
 const webhookKey = 'example-webhook-key';
 
 test('El archivo digital corresponde a la ficha exacta y nunca reemplaza un acabado', () => {
-  assert.equal(Object.keys(files).length, 111);
-  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 111);
+  assert.equal(Object.keys(files).length, 114);
+  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 114);
   for (const [key, file] of Object.entries(files)) {
     const p = { id: file.id, model: 'giro/' + key };
     if (key === 'angel-del-ocaso') assert.equal(file.price, 70000);

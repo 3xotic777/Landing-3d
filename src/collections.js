@@ -109,6 +109,11 @@ function relatedTerms(piece, section) {
   }
   if (key === 'teemo-explorador' || key === 'veigar-hechicero') return 'LoL';
   if (key === 'hermione-crookshanks' || key === 'harry-potter-hedwig') return 'Harry Potter Hogwarts';
+  if (key.startsWith('spider-man-')) {
+    const character = key === 'spider-man-simbionte' ? 'Venom traje negro'
+      : key === 'spider-man-miles-morales' ? 'capucha verde' : 'Peter Parker mochila auriculares';
+    return 'Spiderman Hombre Araña Marvel ' + character;
+  }
   if (key.startsWith('repisa-')) return 'repisas castillos bibliotecas estanterías estantes libros';
   if (key.startsWith('castillo-')) return 'castillos decorativos';
   return '';

@@ -83,8 +83,8 @@ test('Las combinaciones y piezas sin tarifa se cotizan sin arrastrar un importe'
   assert.equal($('#piece-design[hidden]').length, 1);
 });
 
-test('Las 121 tarifas base incluyen precios en un color y en su acabado correspondiente', () => {
-  assert.equal(Object.keys(prices).length, 121);
+test('Las 124 tarifas base incluyen precios en un color y en su acabado correspondiente', () => {
+  assert.equal(Object.keys(prices).length, 124);
   let painted = 0;
   for (const [key, rates] of Object.entries(prices)) {
     const piece = { model: 'giro/' + key, title: key };
