@@ -94,7 +94,7 @@ export function showQuote(id, piece, finish) {
   offer.removeAttribute('href');
   if (file) {
     const { info, price } = fileOffer(file);
-    offer.querySelector('small').textContent = info;
+    offer.querySelector('small').textContent = file.projects ? file.format + ' · ' + file.projects + ' · Sin envío' : info;
     offer.querySelector('b').textContent = price;
     showSale(offer, file);
     offer.href = file.url;

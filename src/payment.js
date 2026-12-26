@@ -12,7 +12,7 @@ import { cartMessage, countLabel, decodeCart, encodeCart, isFile, resolveCart } 
 import { rememberBasket, syncBasket } from './cart-storage.js';
 import { cartDetails, cartImage } from './cart-view.js';
 import {
-  delivery, departments, fingerprint, isAttempt, outsideShipping, resolveItem, statusText,
+  delivery, departments, fileFor, fingerprint, isAttempt, outsideShipping, resolveItem, statusText,
   totals, validProof,
 } from './purchase.js';
 import './payment.css';
@@ -25,6 +25,7 @@ const reference = query.get('pedido');
 const keyFor = id => 'capa:acceso:' + id;
 const lastPurchase = id => 'capa:compra:' + id;
 const receiptKey = id => 'capa:productos:' + id;
+const projectNote = 'Cada ZIP incluye el STL, una guía y dos proyectos 3MF para SPARKX i7, uno en marfil y otro a cuatro colores. También incluye una prueba del CFS. El acabado de la foto requiere pintura a mano.';
 const help = text => {
   const link = new URL(whatsapp);
   link.searchParams.set('text', text);
@@ -129,8 +130,13 @@ async function prepare() {
       : 'Confirmo los acabados, las cantidades y la dirección de entrega. Autorizo el uso de mis datos para gestionar el pago y el envío.';
   if (basket?.digital) {
     $('archive').textContent = basket.digital === 1 ? '1 archivo 3D' : basket.digital + ' archivos 3D';
-    $('format-note').textContent = 'Cada diseño incluye un ZIP con el modelo y la guía de impresión. ' +
-      (digital ? 'Descarga sin gastos de envío.' : 'El envío solo corresponde a las piezas impresas.');
+    const projects = basket.lines.filter(isFile).map(line => data.pieces.find(p => p.id === line.pieceId))
+      .filter(p => fileFor(p)?.projects);
+    const note = projects.length
+      ? projects.map(p => p.title).join(' · ') + '. ' + projectNote
+      : 'Cada diseño incluye un ZIP con el modelo y la guía de impresión.';
+    $('format-note').textContent = note +
+      (digital ? ' Descarga sin gastos de envío.' : ' El envío solo corresponde a las piezas impresas.');
   }
   if (file) {
     try {
@@ -140,7 +146,8 @@ async function prepare() {
         $('previous').hidden = false;
       }
     } catch { /* Private browsing may prevent access to prior purchases. */ }
-    $('format-note').textContent = file.format === 'STL' ? 'Incluye geometría sin color y una guía de impresión.'
+    $('format-note').textContent = file.projects ? projectNote
+      : file.format === 'STL' ? 'Incluye geometría sin color y una guía de impresión.'
       : 'Incluye STL sin color, 3MF con materiales y una guía de impresión.';
     $('archive').textContent = 'ZIP · ' + file.format + ' · ' +
       (file.bytes / 1048576).toLocaleString('es-CO', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' MB';

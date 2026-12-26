@@ -6,7 +6,8 @@ import { withPaths } from '../src/catalog-paths.js';
 import { designFor, includesShelf, pieceKey } from '../src/finishes.js';
 import { physicalOffer } from '../src/product-offer.js';
 import { catalogSearch, accessoryGroup } from '../src/collections.js';
-import { resolveItem } from '../src/purchase.js';
+import { fileFor, resolveItem, totals } from '../src/purchase.js';
+import { decodeCart, encodeCart, resolveCart } from '../src/cart.js';
 import { siestaId } from '../src/siesta.js';
 import { resolveBasket } from '../src/siesta-cart.js';
 import { imageAlt, initialQuote } from '../src/catalog-media.js';
@@ -72,6 +73,32 @@ test('Los dos Mario separan la piel del marfil y ofrecen una vista de detalle', 
     assert.ok(d.inks.find(ink => ink[0] === 'Marfil')[2].includes('Guantes'));
     assert.ok(d.mobileSheet && d.detailView);
   }
+});
+
+test('Harry y Hermione entregan su propio ZIP de taller sin cambiar los precios de las figuras', () => {
+  const figures = [
+    ['harry-potter-hedwig', '5540f6c1-0167-4788-a3c8-848e275c342e', 12000, 47000, 156000],
+    ['hermione-crookshanks', '859d2e1b-ce34-4644-a72f-70f71a8289f2', 13000, 52000, 162000],
+  ];
+  const pieces = figures.map(([key, id]) => ({ ...model(key), id }));
+  const selections = pieces.map(p => ({ pieceId: p.id, variant: 'digital', quantity: 1 }));
+  for (const [i, piece] of pieces.entries()) {
+    const [key, , price, single, design] = figures[i];
+    const { file, quote } = resolveItem(piece, 'digital');
+    assert.equal(file.path, key + '/' + files[key].revision + '.zip');
+    assert.equal(file.format, 'STL + 3MF');
+    assert.match(file.projects, /SPARKX i7.*[Mm]arfil.*4 colores/);
+    assert.equal(fileFor({ ...piece, id: pieces[1 - i].id }), null);
+    assert.equal(quote.unitPrice, price);
+    assert.equal(totals(price, 1, 'digital').shipping, 0);
+    assert.equal(resolveItem(piece, 'single', 'Blanco').quote.unitPrice, single);
+    assert.equal(resolveItem(piece, 'design').quote.unitPrice, design);
+  }
+  const basket = resolveCart(decodeCart(encodeCart(selections)), pieces);
+  assert.equal(basket.subtotal, 25000);
+  assert.equal(basket.digital, 2);
+  assert.equal(basket.physical, 0);
+  assert.notEqual(fileFor(pieces[0]).revision, fileFor(pieces[1]).revision);
 });
 
 test('El ajuste de pintura se respeta en la ficha y en el pago sin encarecer el blanco ni la descarga', () => {
