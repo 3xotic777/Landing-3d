@@ -1,0 +1,102 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
+import { withPaths } from '../src/catalog-paths.js';
+import { designFor, pieceKey } from '../src/finishes.js';
+import { catalogSearch, accessoryGroup } from '../src/collections.js';
+import { resolveItem } from '../src/purchase.js';
+import { imageAlt, initialQuote } from '../src/catalog-media.js';
+import { replacementPath, matchPath } from '../server/catalog.js';
+import { sitemap } from '../server/pages.js';
+import copy from '../server/product-copy.json' with { type: 'json' };
+
+const keys = {
+  Personajes: ['harry-potter-hedwig', 'hermione-crookshanks'],
+  Videojuegos: ['teemo-explorador', 'veigar-hechicero'],
+  Accesorios: [
+    'portacelular-bonsai', 'portacelular-eclipse', 'portacelular-kraken', 'portacelular-orbita',
+    'portacelular-draco', 'soporte-ps5-ronin', 'organizador-arcade', 'separador-fenix', 'separador-gato',
+    'carcasa-brisa-tropical', 'carcasa-pixel-rush', 'soporte-portal-arcade', 'soporte-costa-neon',
+  ],
+  'Hogar, decoración y plantas': ['repisa-fortaleza', 'repisa-shiro', 'repisa-zahara', 'jarron-lirio-de-seda'],
+  'Blanco y negro': ['castillo-luna', 'castillo-invierno', 'castillo-niebla'],
+};
+const sections = Object.keys(keys).map(name => ({ name, id: name }));
+const model = key => ({
+  id: key, title: copy[key].name, model: 'giro/' + key,
+  images: ['', '-perfil', '-reverso', '-detalle'].map(s => '/media/' + key + s + '.webp'),
+});
+const data = withPaths({
+  sections,
+  pieces: sections.flatMap(s => keys[s.id].map(key => ({ ...model(key), section_id: s.id }))),
+});
+const search = query => data.pieces.filter(p => catalogSearch(query)(p, sections.find(s => s.id === p.section_id)));
+
+test('Accesorios separa 5 celulares, 5 controles, 1 organizador y 2 separadores', () => {
+  const items = data.pieces.filter(p => p.sectionSlug === 'accesorios');
+  for (const [group, total] of Object.entries({ Celulares: 5, Controles: 5, Juegos: 1, Lectura: 2 })) {
+    assert.equal(items.filter(p => accessoryGroup(p) === group).length, total);
+  }
+  assert.equal(search('soportes para celulares').length, 5);
+  assert.equal(search('controles PS5').length, 5);
+  assert.equal(search('repisas castillo').length, 3);
+  assert.equal(search('LoL').length, 2);
+  assert.equal(search('Harry Potter').length, 2);
+  assert.equal(search('marcapáginas').length, 2);
+});
+
+test('Los enlaces anteriores llevan a la ficha correcta y el mapa usa solo la ruta nueva', () => {
+  const xml = sitemap(data);
+  for (const key of keys.Accesorios.slice(-4)) {
+    const from = '/videojuegos/' + key + '/';
+    const to = '/accesorios/' + key + '/';
+    assert.equal(replacementPath(data, matchPath(from)), to);
+    assert.ok(!xml.includes(from) && xml.includes(to));
+  }
+  const route = matchPath('/hogar-decoracion-y-plantas/jarron-marea/');
+  assert.equal(replacementPath(data, route), '/hogar-decoracion-y-plantas/jarron-lirio-de-seda/');
+  assert.equal(replacementPath({ pieces: [] }, route), null);
+  assert.equal(replacementPath(data, matchPath('/videojuegos/jefe-maestro-halo/')), null);
+});
+
+test('Los dos Mario separan la piel del marfil y ofrecen una vista de detalle', () => {
+  for (const key of ['mario-clasico', 'mario-aventura']) {
+    const d = designFor(model(key));
+    assert.equal(new Set(d.inks.map(ink => ink[1])).size, 5);
+    assert.deepEqual(d.inks.find(ink => ink[0] === 'Piel durazno'), ['Piel durazno', '#FF9965', 'Rostro, nariz y orejas']);
+    assert.ok(d.inks.find(ink => ink[0] === 'Marfil')[2].includes('Guantes'));
+    assert.ok(d.mobileSheet && d.detailView);
+  }
+});
+
+test('Las veinte novedades tienen fotos, dos giros de 24 ángulos y precios válidos en el pago', async () => {
+  const newPieces = data.pieces.filter(p => !keys.Accesorios.slice(-4).includes(pieceKey(p)));
+  assert.equal(newPieces.length, 20);
+  const info = path => sharp(readFileSync(new URL('../public' + path, import.meta.url))).metadata();
+  for (const piece of newPieces) {
+    const key = pieceKey(piece);
+    const d = designFor(piece);
+    assert.ok(d.detailView && d.mobileSheet && d.defaultDesign, key);
+    if (key.startsWith('castillo-')) assert.ok(d.monochrome && d.inks.length === 2);
+    if (key.startsWith('repisa-')) assert.equal(d.detailLabel, 'Sin libros');
+    if (key.startsWith('portacelular-')) assert.equal(d.detailLabel, 'Sin celular');
+    const quote = initialQuote(piece);
+    assert.ok(quote.unitPrice > 0 && quote.size.endsWith(' cm'));
+    assert.equal(resolveItem(piece, 'design', null).quote.unitPrice, quote.unitPrice);
+    assert.ok(resolveItem(piece, 'single', 'Blanco').quote.unitPrice > 0);
+    assert.equal(resolveItem(piece, 'digital', null), null);
+    for (const path of piece.images) {
+      assert.ok(imageAlt(piece, path).length > 12);
+      assert.equal((await info(path)).format, 'webp');
+      if (d.studio) assert.ok((await info(path.replace('/media/', '/filamentos/fotos/'))).width > 0);
+    }
+    for (const name of ['giros/', 'filamentos/', 'disenos/', 'disenos/detalle/']) {
+      for (const suffix of name.startsWith('disenos') ? ['', '-movil'] : ['']) {
+        const image = await info('/' + name + key + suffix + '.webp');
+        assert.equal(image.width / 6, image.height / 4);
+        assert.ok(image.width >= 6 * 480 && image.hasAlpha);
+      }
+    }
+  }
+});

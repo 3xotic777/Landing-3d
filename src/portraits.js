@@ -2,13 +2,13 @@
 // Edited covers and new collections use the images chosen in the panel.
 const portraits = [
   [null, 'siesta-01', 'llaveritos'],
-  ['marea', 'marea', 'marea'],
+  ['giro/jarron-lirio-de-seda', 'jarron-lirio-de-seda', 'lirio'],
   ['giro/escudo-millonarios', 'escudo-millonarios', 'futbol'],
   ['dragon-cristal', 'dragon-cristal', 'cristal'],
   ['giro/mano-anillos', 'mano-anillos', 'joyas'],
   ['coleccion/figura-anime', 'figura-anime', 'personajes'],
   ['coleccion/esfera-navidena', 'esfera-navidena', 'navidad'],
-  ['calavera', 'calavera', 'halloween'],
+  ['giro/portacelular-bonsai', 'portacelular-bonsai', 'accesorios'],
   ['giro/link-bosque', 'link-bosque', 'videojuegos'],
   ['giro/escuadra-ranurada', 'escuadra-ranurada', 'ingenieria'],
   ['giro/gato-de-schrodinger', 'gato-de-schrodinger', 'blanco-y-negro'],

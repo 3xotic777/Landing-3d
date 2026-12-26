@@ -7,7 +7,7 @@ import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
 import { collectionPanorama, portraitOf } from './portraits.js';
-import { catalogSearch, collectionCopy } from './collections.js';
+import { accessoryGroup, catalogSearch, collectionCopy } from './collections.js';
 import { coverImage, imageAlt, posterImage, tileInfo } from './catalog-media.js';
 import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
@@ -64,9 +64,11 @@ export function mountGallery(openDetail) {
   const search = $('piece-search');
   const wall = $('collection-wall');
   const exhibit = $('exhibit');
-  const filters = $('engineering-filters');
-  const groups = Array.from(filters.children);
-  const groupLink = hash => groups.find(link => link.hash === hash);
+  const menus = new Map([
+    ['ingenieria', { nav: $('engineering-filters'), groupOf: p => engineeringSpec(p)?.group }],
+    ['accesorios', { nav: $('accessory-filters'), groupOf: accessoryGroup }],
+  ]);
+  const groupLink = (menu, hash) => Array.from(menu.nav.children).find(link => link.hash === hash);
   const strip = $('piece-strip');
   const status = $('catalog-status');
   let sections, pieces;
@@ -351,11 +353,12 @@ export function mountGallery(openDetail) {
     if (!skipPhotoClick || !event.detail) stepPhoto(1);
     skipPhotoClick = false;
   };
-  function filterEngineering(list) {
-    const active = groupLink(location.hash);
+  function filterCollection(list, menu) {
+    const groups = Array.from(menu.nav.children);
+    const active = groupLink(menu, location.hash);
     for (const link of groups) {
       const group = link.dataset.group;
-      const count = group ? list.filter(p => engineeringSpec(p)?.group === group).length : list.length;
+      const count = group ? list.filter(p => menu.groupOf(p) === group).length : list.length;
       link.hidden = !count;
       link.querySelector('span').textContent = count;
       link.removeAttribute('aria-current');
@@ -363,7 +366,7 @@ export function mountGallery(openDetail) {
     const selected = active && !active.hidden ? active : groups[0];
     selected.setAttribute('aria-current', 'true');
     const group = selected.dataset.group;
-    return group ? list.filter(p => engineeringSpec(p)?.group === group) : list;
+    return group ? list.filter(p => menu.groupOf(p) === group) : list;
   }
 
   function render() {
@@ -393,7 +396,8 @@ export function mountGallery(openDetail) {
     const intro = document.querySelector('.collection-description');
     if (intro) intro.hidden = Boolean(query || legacy);
     exhibit.hidden = overview;
-    filters.hidden = section?.slug !== 'ingenieria' || Boolean(query || requestedKey);
+    const filter = !query && !requestedKey && menus.get(section?.slug);
+    for (const menu of menus.values()) menu.nav.hidden = filter !== menu;
     status.replaceChildren();
     if (overview) {
       display.close();
@@ -409,7 +413,7 @@ export function mountGallery(openDetail) {
       : section
         ? pieces.filter((p) => p.section_id === section.id)
         : pieces;
-    if (!filters.hidden) results = filterEngineering(results);
+    if (filter) results = filterCollection(results, filter);
     $('index-title').textContent = query
       ? 'Coincidencias'
       : all
@@ -564,8 +568,9 @@ export function mountGallery(openDetail) {
   window.addEventListener('hashchange', (event) => {
     if (!pieces) return;
     const previous = new URL(event.oldURL).hash;
-    const groupChange = sectionsById.get(page.sectionId)?.slug === 'ingenieria' &&
-      !page.pieceId && (groupLink(location.hash) || (!location.hash && groupLink(previous)));
+    const menu = menus.get(sectionsById.get(page.sectionId)?.slug);
+    const groupChange = menu && !page.pieceId &&
+      (groupLink(menu, location.hash) || (!location.hash && groupLink(menu, previous)));
     if (page.sectionId && !groupChange && !hasLegacyRoute() && !previous.startsWith('#catalogo/')) return;
     search.value = '';
     render();

@@ -92,8 +92,9 @@
   .studio-palette #stage-view .turntable label { max-width: calc(100% - 212px); }
   /* A long palette can be taller than a laptop screen. Keep the studio
      view and its controls together while the buyer reads the finishes. */
-  .figure-studio:has(.studio-palette), .figure-stage.studio-palette { overflow: clip; }
-  .figure-studio:has(#piece-design[aria-pressed="true"]) .studio-palette .stage-viewport {
+  .figure-studio:has(.studio-palette, .has-interior),
+  .figure-stage:is(.studio-palette, .has-interior) { overflow: clip; }
+  .figure-studio:has(#piece-design[aria-pressed="true"]) :is(.studio-palette, .has-interior) .stage-viewport {
     display: grid;
     place-items: center;
     position: sticky;
@@ -101,7 +102,7 @@
     top: 0;
     width: 100%;
     height: 100%;
-    max-height: max(350px, 100svh - 20px);
+    max-height: max(350px, 100svh - 96px);
   }
 }
 /* Leave the silhouettes clear of the carousel controls, even on narrow screens. */
@@ -401,7 +402,7 @@
   .figure-studio { grid-template-columns: minmax(0,1fr); }
   .figure-stage { min-height: clamp(260px, 70vw, 420px); }
   .figure-stage.has-painting, .figure-stage.has-monochrome { min-height: clamp(324px, 95vw, 480px); }
-  .figure-stage.has-interior { min-height: clamp(320px, 100vw, 480px); }
+  .figure-stage.has-interior, .figure-stage.studio-palette { min-height: clamp(320px, 100vw, 480px); }
   .figure-stage.wide-piece { min-height: clamp(272px, 86vw, 570px); }
   .figure-stage.wide-piece:has(.pleated-bowl) { min-height: clamp(292px, 96vw, 630px); }
   .figure-stage.studio-photo { aspect-ratio: 1; min-height: 0; width: 100%; }
@@ -416,15 +417,15 @@
   #piece-next { right: 7px; }
   .stage-readout { inset: 10px 9px auto; }
   /* Keep the edges of the sculpture and the close-up clear of the arrows. */
-  .studio-palette.has-interior .stage-readout {
+  .studio-palette .stage-readout {
     inset: 6px 49px auto;
     min-height: 36px;
     align-items: center;
     justify-content: center;
     gap: 10px;
   }
-  .studio-palette.has-interior .figure-arrow { top: 6px; }
-  .studio-palette.has-interior #stage-view .turntable { padding-top: 45px; }
+  .studio-palette .figure-arrow { top: 6px; transform: none; }
+  .studio-palette #stage-view .turntable { padding-top: 45px; }
   .figure-index { margin-top: 18px; }
 }
 @media (max-width: 440px) {

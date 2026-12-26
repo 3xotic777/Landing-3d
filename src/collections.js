@@ -12,8 +12,8 @@ const sections = {
   'hogar-decoracion-y-plantas': {
     card: 'Macetas y decoración',
     heading: 'Macetas y decoración impresas en 3D',
-    intro: 'Compara las macetas con forma de dinosaurio, gato o manos y revisa sus medidas. También encontrarás jarrones, bandejas y organizadores para la casa.',
-    description: 'Elige una maceta impresa en 3D, un jarrón o una bandeja para tu casa. Revisa las medidas y los colores. Envío gratis en Bogotá.',
+    intro: 'Compara las repisas de castillo con y sin libros. También encontrarás el jarrón Lirio de Seda, macetas con forma de animales y organizadores para la casa.',
+    description: 'Elige entre macetas, jarrones y repisas de castillo impresas en 3D. Compara tamaños y acabados para decorar tu casa. Envío gratis en Bogotá.',
   },
   dragones: {
     card: 'Dragones 3D',
@@ -36,8 +36,8 @@ const sections = {
   personajes: {
     card: 'Personajes 3D',
     heading: 'Figuras 3D de anime, videojuegos y fantasía',
-    intro: 'Gira el Ángel del ocaso para ver sus alas y su corazón de ámbar. También encontrarás a Frieren, Goku y Paimon. Pide tu figura con diseño, en un solo color para pintarla o descarga el modelo 3D.',
-    description: 'Figuras de colección impresas en 3D. Descubre a Goku, Frieren, Kuromi y más personajes. Pide tu figura en Colombia o descarga el modelo para imprimir.',
+    intro: 'Acércate para ver a Hedwig en el guante de Harry Potter o busca a Crookshanks a los pies de Hermione. También encontrarás figuras de Frieren, Goku y Paimon.',
+    description: 'Figuras de Harry Potter, Hermione Granger, Goku, Frieren y otros personajes en 3D. Elige un acabado a color o un solo tono para pintar.',
   },
   navidad: {
     card: 'Navidad en 3D',
@@ -45,17 +45,18 @@ const sections = {
     intro: 'Busca una esfera para colgar del árbol, un pino de sobremesa o una placa para la puerta. Gira las figuras para ver la escena dentro de la esfera y el relieve de las letras.',
     description: 'Decora el árbol y la mesa con esferas, letreros y figuras navideñas impresas en 3D. Compra el adorno o descarga el diseño. Envíos a toda Colombia.',
   },
-  halloween: {
-    card: 'Halloween 3D',
-    heading: 'Figuras de Halloween impresas en 3D',
-    intro: 'Compara la calavera y la bruja del gran sombrero. Elige la figura con los colores de la imagen, pídela en un tono para pintarla o imprime el diseño en casa.',
-    description: 'Calavera y bruja con sombrero para decorar en Halloween. Elige tu figura impresa en 3D o su archivo digital. Envío gratis en Bogotá.',
+  accesorios: {
+    card: 'Accesorios',
+    heading: 'Accesorios impresos en 3D',
+    title: 'Portacelulares, soportes para PS5 y separadores de libros',
+    intro: 'Elige dónde apoyar el celular, guardar los controles o marcar tu última página. Gira cada soporte y retira el objeto de muestra para ver los apoyos.',
+    description: 'Portacelulares con forma de bonsái, dragón y pulpo, soportes para controles de PS5, organizadores de videojuegos y separadores de libros en 3D.',
   },
   videojuegos: {
     card: 'Videojuegos',
-    heading: 'Figuras de videojuegos y soportes para controles en 3D',
-    intro: 'Compara las figuras pintadas a mano de Link, Kratos y Sonic con los diseños en varios colores. Para elegir una carcasa o un soporte, revisa primero el modelo de tu control.',
-    description: 'Explora figuras de videojuegos impresas en 3D, acabados pintados a mano, soportes y carcasas para controles. Compra en línea desde Colombia.',
+    heading: 'Figuras de videojuegos impresas en 3D',
+    intro: 'Descubre a Teemo y Veigar de League of Legends. Compara las dos poses de Mario y gira las figuras de Link, Kratos y Sonic para ver sus acabados.',
+    description: 'Encuentra figuras de Teemo, Veigar, Mario, Sonic, Link y Kratos en 3D. Gíralas para ver los detalles y elige tus favoritas en Colombia.',
   },
   ingenieria: {
     card: 'Ingeniería 3D',
@@ -68,8 +69,8 @@ const sections = {
     card: 'Figuras 3D en blanco y negro',
     heading: 'Figuras y esculturas 3D en blanco y negro',
     title: 'Figuras 3D en blanco y negro',
-    intro: 'Descubre los Gatos Yin Yang y el ajedrez de 32 piezas. Pide la figura impresa con envío gratis en Bogotá o descarga los archivos STL y 3MF para imprimirla tú.',
-    description: 'Explora figuras 3D en blanco y negro. Compra la pieza impresa con envío gratis en Bogotá o descarga el diseño en STL y 3MF.',
+    intro: 'Compara un castillo en la nieve, otro bajo una luna creciente y una pagoda entre nubes. También puedes explorar los Gatos Yin Yang y el ajedrez de 32 piezas.',
+    description: 'Explora figuras 3D en blanco y negro. Elige entre castillos en miniatura, esculturas de sobremesa y un ajedrez con sus 32 piezas.',
   },
 };
 
@@ -87,6 +88,32 @@ export function collectionCopy(section, count) {
 
 const normalize = value => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+export function accessoryGroup(piece) {
+  const key = piece.model?.split('/').pop() || '';
+  if (key.startsWith('portacelular-')) return 'Celulares';
+  if (key.startsWith('carcasa-') || key.startsWith('soporte-')) return 'Controles';
+  if (key.startsWith('separador-')) return 'Lectura';
+  if (key === 'organizador-arcade') return 'Juegos';
+  return '';
+}
+
+function relatedTerms(piece, section) {
+  const key = piece.model?.split('/').pop() || '';
+  if (section?.slug === 'accesorios') {
+    const group = accessoryGroup(piece);
+    if (group === 'Celulares') return 'soportes portacelulares celulares teléfonos móviles';
+    if (group === 'Controles') return 'controles mandos PS5 DualSense ' +
+      (key.startsWith('soporte-') ? 'soportes' : 'carcasas');
+    if (group === 'Juegos') return 'cajas juegos físicos videojuegos PS5';
+    if (group === 'Lectura') return 'lectura separadores marcapáginas libros';
+  }
+  if (key === 'teemo-explorador' || key === 'veigar-hechicero') return 'LoL';
+  if (key === 'hermione-crookshanks' || key === 'harry-potter-hedwig') return 'Harry Potter Hogwarts';
+  if (key.startsWith('repisa-')) return 'repisas castillos bibliotecas estanterías estantes libros';
+  if (key.startsWith('castillo-')) return 'castillos decorativos';
+  return '';
+}
+
 // Match the words visitors see on the cards, including searches like "blanco y negro 3D".
 export function catalogSearch(input) {
   const query = normalize(input.trim());
@@ -98,10 +125,11 @@ export function catalogSearch(input) {
     const extra = section?.slug === 'llaveritos' ? 'modo siesta llaveros animales animalitos fijos articulados'
       : group === 'Motores' ? 'soportes para motores' : group;
     const alias = section?.slug === 'llaveritos' && piece.title === 'Pato' ? 'patito amarillo' : '';
-    const text = normalize([piece.title, section?.name, card, extra, alias].join(' '));
+    const text = normalize([piece.title, section?.name, card, extra, alias, relatedTerms(piece, section)].join(' '));
     if (text.includes(query)) return true;
     if (!words.length) return generic;
     const compact = text.replace(/[\s-]/g, '');
-    return words.every(word => compact.includes(word));
+    // Avoid creating short matches across word boundaries, e.g. "Castillo Luna" for LoL.
+    return words.every(word => word.length <= 3 ? text.includes(word) : compact.includes(word));
   };
 }

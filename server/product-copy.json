@@ -588,5 +588,105 @@
     "name": "Ajedrez de sobremesa",
     "title": "Ajedrez en blanco y negro impreso en 3D",
     "summary": "Juega en un tablero de 21 × 21 cm con 32 piezas independientes. Pide el ajedrez impreso o descarga los archivos STL y 3MF para imprimirlo."
+  },
+  "harry-potter-hedwig": {
+    "name": "Harry Potter y Hedwig",
+    "title": "Harry Potter y Hedwig en 3D con varita y bufanda",
+    "summary": "Harry Potter con Hedwig, túnica abierta, varita y bufanda de Gryffindor. Figura de colección de 15,7 cm."
+  },
+  "hermione-crookshanks": {
+    "name": "Hermione Granger y Crookshanks",
+    "title": "Hermione Granger y Crookshanks en 3D",
+    "summary": "Figura de Hermione con el libro de hechizos, la bufanda de Gryffindor y su gato Crookshanks a los pies."
+  },
+  "teemo-explorador": {
+    "name": "Teemo · League of Legends",
+    "title": "Teemo de League of Legends en 3D",
+    "summary": "Teemo con cerbatana, gafas rojas, guantes y dos setas en la base. Figura de League of Legends de 16,3 cm."
+  },
+  "veigar-hechicero": {
+    "name": "Veigar · League of Legends",
+    "title": "Veigar de League of Legends en 3D",
+    "summary": "Veigar con sombrero violeta, guantelete de garras y báculo de cristal. Figura de League of Legends de 16,3 cm."
+  },
+  "portacelular-bonsai": {
+    "name": "Portacelular Bonsái",
+    "title": "Portacelular Bonsái con ramas de jade en 3D",
+    "summary": "Soporte de escritorio para celular con raíces en marfil, ramas en forma de nube y estrellas doradas."
+  },
+  "portacelular-eclipse": {
+    "name": "Portacelular Eclipse",
+    "title": "Portacelular Eclipse con gato y luna en 3D",
+    "summary": "Soporte de celular con luna creciente, gato dormido y estrellas. Base azul noche para tu escritorio."
+  },
+  "portacelular-kraken": {
+    "name": "Portacelular Kraken",
+    "title": "Portacelular Kraken con tentáculos en 3D",
+    "summary": "Portacelular de escritorio con un pulpo rosa, ventosas en relieve y espacio central para el cable."
+  },
+  "portacelular-orbita": {
+    "name": "Portacelular Órbita",
+    "title": "Portacelular Órbita con astronauta en 3D",
+    "summary": "Soporte de celular con astronauta, planeta anillado y cráteres sobre una base lunar."
+  },
+  "portacelular-draco": {
+    "name": "Portacelular Draco",
+    "title": "Portacelular Draco con dragón de jade en 3D",
+    "summary": "Soporte de celular en 3D con un dragón verde, cuernos dorados y una cola que bordea la base."
+  },
+  "soporte-ps5-ronin": {
+    "name": "Soporte Rōnin para control de PS5",
+    "title": "Soporte Rōnin para control DualSense de PS5",
+    "summary": "Soporte de escritorio para un control de PS5 con casco samurái y dos apoyos frontales."
+  },
+  "organizador-arcade": {
+    "name": "Organizador Arcade para seis videojuegos",
+    "title": "Organizador Arcade para seis cajas de videojuegos",
+    "summary": "Organizador retro para seis cajas físicas de videojuegos. Laterales con píxeles y botones de colores."
+  },
+  "separador-fenix": {
+    "name": "Separador de libros Fénix",
+    "title": "Separador de libros en forma de fénix en 3D",
+    "summary": "Marcapáginas en forma de pluma con un fénix de alas abiertas en tonos rubí y dorado."
+  },
+  "separador-gato": {
+    "name": "Separador de libros Gato lector",
+    "title": "Separador de libros Gato lector con huellas en 3D",
+    "summary": "Marcapáginas verde con gato de orejas puntiagudas, huellas doradas y un pequeño libro abierto."
+  },
+  "jarron-lirio-de-seda": {
+    "name": "Jarrón Lirio de Seda",
+    "title": "Jarrón Lirio de Seda en marfil y champaña",
+    "summary": "Jarrón decorativo de 24,7 cm con pliegues en espiral, boca de pétalos y un fino borde dorado."
+  },
+  "repisa-fortaleza": {
+    "name": "Repisa Fortaleza Medieval",
+    "title": "Repisa de castillo medieval con seis espacios",
+    "summary": "Repisa tipo castillo medieval de 65 cm de ancho. Seis espacios, almenas grises, escudos y estandartes rojos."
+  },
+  "repisa-shiro": {
+    "name": "Repisa Castillo Shiro",
+    "title": "Repisa de castillo japonés Shiro de cuatro espacios",
+    "summary": "Organiza tus libros pequeños en esta repisa de inspiración japonesa con columnas rojas y aleros dorados."
+  },
+  "repisa-zahara": {
+    "name": "Repisa Palacio Zahara",
+    "title": "Repisa escalonada Palacio Zahara de seis espacios",
+    "summary": "Repisa palaciega con tres niveles de lectura, arcos y cúpulas turquesas. Mide 63 cm de ancho."
+  },
+  "castillo-luna": {
+    "name": "Castillo Luna de Medianoche",
+    "title": "Castillo Luna de Medianoche en blanco y negro",
+    "summary": "Castillo en miniatura con media luna, nubes y estrellas. Decoración en blanco y negro de 18,3 cm."
+  },
+  "castillo-invierno": {
+    "name": "Castillo de Invierno",
+    "title": "Castillo de Invierno en blanco y negro",
+    "summary": "Castillo decorativo de sobremesa sobre una roca con escalinata, pinos nevados y torres de tejados negros."
+  },
+  "castillo-niebla": {
+    "name": "Castillo de la Niebla",
+    "title": "Castillo japonés de la Niebla en blanco y negro",
+    "summary": "Miniatura japonesa con cuatro aleros, columnas y nubes en blanco y negro para decorar tu biblioteca."
   }
 }

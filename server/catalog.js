@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { publishableKey, queryCatalog, supabaseUrl } from '../src/catalog-data.js';
+import { piecePath } from '../src/catalog-paths.js';
 import { catalogPage, sitemap } from './pages.js';
 import { publicReviews } from '../src/review-data.js';
 
@@ -15,6 +16,23 @@ export function matchPath(pathname) {
   const parts = /^\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(pathname);
   if (!parts || ['api', 'admin', 'cotizar', 'pago', 'devoluciones'].includes(parts[1])) return null;
   return { section: parts[1], piece: parts[2] };
+}
+
+// Resolve a former public URL only if its replacement is actually in the catalog.
+const movedModels = new Map([
+  ['videojuegos/carcasa-brisa-tropical', 'giro/carcasa-brisa-tropical'],
+  ['videojuegos/soporte-costa-neon', 'giro/soporte-costa-neon'],
+  ['videojuegos/carcasa-pixel-rush', 'giro/carcasa-pixel-rush'],
+  ['videojuegos/soporte-portal-arcade', 'giro/soporte-portal-arcade'],
+  ['hogar-decoracion-y-plantas/jarron-marea', 'giro/jarron-lirio-de-seda'],
+]);
+
+export function replacementPath(data, route) {
+  const model = movedModels.get(route.section + '/' + route.piece);
+  if (!model) return null;
+  const item = data.pieces.find(p => p.model === model);
+  const category = item && data.sections.find(s => s.id === item.section_id);
+  return category ? piecePath(category, item) : null;
 }
 
 export async function respond(req, res, route, template) {
@@ -40,7 +58,13 @@ export async function respond(req, res, route, template) {
     } else {
       const section = data.sections.find(s => s.slug === route.section);
       const piece = route.piece && data.pieces.find(p => p.section_id === section?.id && p.slug === route.piece);
-      if (!section || (route.piece && !piece)) return fail(404, 'Página no encontrada');
+      if (!section || (route.piece && !piece)) {
+        const target = replacementPath(data, route);
+        if (!target) return fail(404, 'Página no encontrada');
+        res.statusCode = 308;
+        res.setHeader('Location', target);
+        return res.end();
+      }
       const current = piece || data.pieces.find(p => p.section_id === section.id);
       const [html, reviews] = await Promise.all([template(), current && publicReviews(db, current.id)]);
       body = catalogPage(html, data, section, piece, reviews);

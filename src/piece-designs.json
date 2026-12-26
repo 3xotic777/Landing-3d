@@ -1986,30 +1986,17 @@
   },
   "mario-clasico": {
     "inks": [
-      [
-        "Azul real",
-        "#154AF6",
-        "Peto, pantalón e iris"
-      ],
-      [
-        "Crema",
-        "#FFE7BF",
-        "Rostro, guantes y botones"
-      ],
-      [
-        "Negro tinta",
-        "#111323",
-        "Bigote, pelo y botas"
-      ],
-      [
-        "Rojo cereza",
-        "#F30A23",
-        "Gorra, camisa y ladrillos"
-      ]
+      ["Rojo cereza", "#ED1127", "Gorra, camiseta y ladrillos"],
+      ["Azul rey", "#114CEE", "Overol y ojos"],
+      ["Negro tinta", "#231927", "Pelo, bigote, pupilas y botas"],
+      ["Marfil", "#FFF9DF", "Guantes, letras y botones"],
+      ["Piel durazno", "#FF9965", "Rostro, nariz y orejas"]
     ],
     "name": "Reino Champiñón",
     "defaultDesign": true,
-    "studio": true
+    "studio": true,
+    "mobileSheet": true,
+    "detailView": "Ver el rostro, la gorra y los guantes de Mario"
   },
   "kirby": {
     "inks": [
@@ -2410,29 +2397,17 @@
   },
   "mario-aventura": {
     "inks": [
-      [
-        "Rojo cereza",
-        "#F70B24",
-        "Gorra, camiseta y ladrillos"
-      ],
-      [
-        "Azul eléctrico",
-        "#0856FD",
-        "Peto, iris y peana"
-      ],
-      [
-        "Negro tinta",
-        "#160F1C",
-        "Pelo, bigote, pupilas y botas"
-      ],
-      [
-        "Crema",
-        "#FFECC8",
-        "Rostro, guantes, botones y letras"
-      ]
+      ["Rojo cereza", "#ED1127", "Gorra, camiseta y ladrillos"],
+      ["Azul rey", "#114CEE", "Overol y ojos"],
+      ["Negro tinta", "#231927", "Pelo, bigote, pupilas y botas"],
+      ["Marfil", "#FFF9DF", "Guantes, letras y botones"],
+      ["Piel durazno", "#FF9965", "Rostro, nariz y orejas"]
     ],
     "name": "Saludo del Reino Champiñón",
-    "defaultDesign": true
+    "defaultDesign": true,
+    "studio": true,
+    "mobileSheet": true,
+    "detailView": "Ver el rostro, la gorra y los guantes de Mario"
   },
   "link-accion": {
     "painted": {
@@ -2623,5 +2598,287 @@
       ["Negro satén", "#18191F", "Dieciséis piezas negras, marco y casillas oscuras"],
       ["Blanco porcelana", "#FFFDF6", "Dieciséis piezas blancas, casillas claras, coordenadas y filetes"]
     ]
+  },
+  "harry-potter-hedwig": {
+    "name": "Gryffindor",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "La varita, el guante y las plumas de Hedwig",
+    "inks": [
+      ["Tinta", "#202035", "Túnica, gafas y cabello"],
+      ["Granate", "#9E2433", "Bufanda y corbata"],
+      ["Oro", "#DCA74D", "Rayas y borde del pedestal"],
+      ["Porcelana", "#F9F4E8", "Camisa y plumaje de Hedwig"],
+      ["Piel", "#F0B894", "Rostro y mano de la varita"],
+      ["Avellana", "#713F33", "Varita y guante"],
+      ["Verde", "#25856A", "Iris"]
+    ],
+    "studio": true,
+    "note": "Acabado a color con detalles pintados a mano."
+  },
+  "hermione-crookshanks": {
+    "name": "Biblioteca de Hogwarts",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Los dedos sobre el libro, la varita y los mechones de Hermione",
+    "inks": [
+      ["Caoba", "#974C31", "Cabello y cubiertas del libro"],
+      ["Granate", "#992035", "Bufanda y ribetes"],
+      ["Oro", "#E3B043", "Broches, franjas y base"],
+      ["Piel", "#E9B697", "Rostro y dedos"],
+      ["Tinta", "#202035", "Túnica y zapatos"],
+      ["Marfil", "#FBF5E7", "Camisa y páginas"],
+      ["Cobre", "#C05D24", "Pelaje de Crookshanks"]
+    ],
+    "studio": true,
+    "note": "Acabado a color con detalles pintados a mano."
+  },
+  "teemo-explorador": {
+    "name": "Explorador veloz",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Las gafas, la cerbatana y los guantes de Teemo",
+    "inks": [
+      ["Musgo", "#7C9C48", "Gorro y setas"],
+      ["Amapola", "#C52134", "Pañuelo, pluma y lentes"],
+      ["Crema", "#F6E7C8", "Pelaje y hocico"],
+      ["Cuero", "#764228", "Guantes, cinturón y botas"],
+      ["Oro", "#DB9E43", "Hebilla y monturas"],
+      ["Carbón", "#241E26", "Ojos y bigotes"],
+      ["Rosa", "#EB838E", "Lengua y lunares"]
+    ],
+    "studio": true,
+    "note": "Acabado a color con detalles pintados a mano."
+  },
+  "veigar-hechicero": {
+    "name": "Magia astral",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "El cristal, las placas de los dedos y la estrella del sombrero",
+    "inks": [
+      ["Violeta", "#61369F", "Sombrero y túnica"],
+      ["Medianoche", "#24203D", "Báculo, botas y garras"],
+      ["Acero", "#696480", "Placas del guantelete"],
+      ["Oro", "#E7A943", "Estrellas y ribetes"],
+      ["Menta", "#50D3D1", "Cristales"],
+      ["Miel", "#FBE566", "Ojos"],
+      ["Sombra", "#10101B", "Rostro"]
+    ],
+    "studio": true,
+    "note": "Acabado a color con detalles pintados a mano."
+  },
+  "portacelular-bonsai": {
+    "name": "Jade y marfil",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver las raíces de apoyo sin el celular",
+    "inks": [
+      ["Marfil", "#EEE4CB", "Tronco, raíces y base"],
+      ["Jade", "#71BCAA", "Copas del árbol"],
+      ["Champaña", "#D5A059", "Estrellas y borde de la base"]
+    ],
+    "detailLabel": "Sin celular",
+    "note": "Celular de muestra de 75 × 154 × 10 mm. Confirma las medidas con la funda puesta."
+  },
+  "portacelular-eclipse": {
+    "name": "Noche de luna",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver el respaldo y los dos topes sin el celular",
+    "inks": [
+      ["Noche", "#212341", "Gato, base y topes"],
+      ["Champaña", "#ECC783", "Luna, medalla y estrellas"],
+      ["Nube", "#F8F3E8", "Nubes y pecho del gato"]
+    ],
+    "detailLabel": "Sin celular",
+    "note": "Celular de muestra de 75 × 154 × 10 mm. Confirma las medidas con la funda puesta."
+  },
+  "portacelular-kraken": {
+    "name": "Coral del arrecife",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver los tentáculos y el apoyo sin el celular",
+    "inks": [
+      ["Frambuesa", "#C4507C", "Pulpo y topes"],
+      ["Melocotón", "#F7B98B", "Ventosas y contorno de ojos"],
+      ["Abisal", "#212341", "Base y pupilas"],
+      ["Marfil", "#FFF8E9", "Brillos de los ojos"]
+    ],
+    "detailLabel": "Sin celular",
+    "note": "Celular de muestra de 75 × 154 × 10 mm. Confirma las medidas con la funda puesta."
+  },
+  "portacelular-orbita": {
+    "name": "Misión orbital",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver la órbita y la base sin el celular",
+    "inks": [
+      ["Porcelana", "#F5F0E4", "Traje y anillo"],
+      ["Mandarina", "#EE7040", "Planeta y puños"],
+      ["Noche", "#202440", "Visor y arco"],
+      ["Luna", "#B7B5C4", "Cráteres y base"],
+      ["Oro", "#D8A45D", "Detalles del casco"]
+    ],
+    "detailLabel": "Sin celular",
+    "note": "Celular de muestra de 75 × 154 × 10 mm. Confirma las medidas con la funda puesta."
+  },
+  "portacelular-draco": {
+    "name": "Dragón de jade",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver la cola, las patas y el apoyo sin el celular",
+    "inks": [
+      ["Jade", "#14665F", "Lomo, cola y base"],
+      ["Menta", "#55BEB4", "Barriga y hocico"],
+      ["Oro", "#EAB355", "Cuernos, escamas y garras"],
+      ["Grafito", "#202037", "Ojos y nariz"]
+    ],
+    "detailLabel": "Sin celular",
+    "note": "Celular de muestra de 75 × 154 × 10 mm. Confirma las medidas con la funda puesta."
+  },
+  "soporte-ps5-ronin": {
+    "name": "Armadura imperial",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver los apoyos y el emblema sin el control",
+    "inks": [
+      ["Medianoche", "#232138", "Casco, apoyos y base"],
+      ["Laca", "#AE302B", "Placas y cordones"],
+      ["Oro", "#D8A552", "Cuernos y emblema solar"]
+    ],
+    "detailLabel": "Sin control",
+    "note": "Control de referencia. Confirma la versión de tu DualSense antes de pedirlo."
+  },
+  "organizador-arcade": {
+    "name": "Sala recreativa",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver las seis divisiones sin las cajas",
+    "inks": [
+      ["Tinta", "#212037", "Paneles y base"],
+      ["Fucsia", "#DF3D70", "Marcos y botones"],
+      ["Turquesa", "#43C2BF", "Invasor y botones"],
+      ["Oro", "#F0B650", "Estrellas"]
+    ],
+    "detailLabel": "Sin cajas",
+    "note": "Tamaño de caja de referencia de 14 × 135 × 170 mm. Juegos aparte."
+  },
+  "separador-fenix": {
+    "name": "Fuego y oro",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Las alas extendidas y el pico del fénix",
+    "inks": [
+      ["Rubí", "#923433", "Lámina y plumas"],
+      ["Mandarina", "#DF6831", "Alas y cresta"],
+      ["Oro", "#F3B858", "Cuello y nervaduras"],
+      ["Tinta", "#211E30", "Ojo"]
+    ],
+    "studio": true
+  },
+  "separador-gato": {
+    "name": "Biblioteca nocturna",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "El gato y el libro en miniatura",
+    "inks": [
+      ["Petróleo", "#1C535A", "Cinta y libro"],
+      ["Oro", "#E5AC51", "Huellas, ojos y bordes"],
+      ["Noche", "#22213D", "Pelaje"],
+      ["Marfil", "#F9F3E4", "Interior de las orejas y patas"]
+    ],
+    "studio": true
+  },
+  "jarron-lirio-de-seda": {
+    "name": "Marfil y champaña",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver el borde de pétalos y las estrías en espiral",
+    "inks": [
+      ["Seda", "#F5EDDE", "Cuerpo y pétalos"],
+      ["Champaña", "#CCA56E", "Detalles del pie y borde"]
+    ],
+    "studio": true,
+    "note": "Las flores son de muestra. Para arreglos secos o artificiales."
+  },
+  "repisa-fortaleza": {
+    "name": "Piedra y grana",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver la fortaleza con los seis espacios vacíos",
+    "inks": [
+      ["Granito", "#8D95A1", "Murallas y torres"],
+      ["Pizarra", "#353949", "Herrajes y juntas"],
+      ["Carmesí", "#AC1E32", "Estandartes y escudos"],
+      ["Oro", "#ECA94C", "Flores de lis y remaches"],
+      ["Roble", "#7E4433", "Puerta y mástil"]
+    ],
+    "detailLabel": "Sin libros",
+    "note": "Medidas del conjunto armado. Libros de muestra. Para objetos ligeros, sin carga máxima certificada."
+  },
+  "repisa-shiro": {
+    "name": "Laca y pizarra",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver el castillo japonés sin los libros",
+    "inks": [
+      ["Laca", "#A9372F", "Columnas y celosías"],
+      ["Pizarra", "#253441", "Tejados y tableros"],
+      ["Oro", "#E8A74A", "Aleros y medallón"],
+      ["Papel", "#F6E6C9", "Paneles de las ventanas"]
+    ],
+    "detailLabel": "Sin libros",
+    "note": "Medidas del conjunto armado. Libros de muestra. Para objetos ligeros, sin carga máxima certificada."
+  },
+  "repisa-zahara": {
+    "name": "Arena y turquesa",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Ver los arcos y los tres niveles sin libros",
+    "inks": [
+      ["Arena", "#E6BA91", "Muros y columnas"],
+      ["Turquesa", "#257D85", "Cúpulas y azulejos"],
+      ["Crema", "#FFECCA", "Arcos y molduras"],
+      ["Noche", "#23394A", "Ventanas"],
+      ["Oro", "#ECA94C", "Nervaduras y remates"]
+    ],
+    "detailLabel": "Sin libros",
+    "note": "Medidas del conjunto armado. Libros de muestra. Para objetos ligeros, sin carga máxima certificada."
+  },
+  "castillo-luna": {
+    "name": "Luna de tinta",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "La luna, las estrellas y el rosetón",
+    "monochrome": true,
+    "inks": [
+      ["Negro tinta", "#18191F", "Tejados, estrellas, arcos y base"],
+      ["Blanco marfil", "#FFFDF6", "Luna, torres y nubes"]
+    ],
+    "studio": true
+  },
+  "castillo-invierno": {
+    "name": "Nieve y obsidiana",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Las almenas, los tejados y los pinos nevados",
+    "monochrome": true,
+    "inks": [
+      ["Negro tinta", "#18191F", "Roca, tejados y base"],
+      ["Blanco marfil", "#FFFDF6", "Torres, escalinata y nieve"]
+    ],
+    "studio": true
+  },
+  "castillo-niebla": {
+    "name": "Tinta sobre nieve",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Los aleros de la pagoda y las columnas",
+    "monochrome": true,
+    "inks": [
+      ["Negro tinta", "#18191F", "Tejados, muros y base"],
+      ["Blanco marfil", "#FFFDF6", "Aleros, columnas y nubes"]
+    ],
+    "studio": true
   }
 }

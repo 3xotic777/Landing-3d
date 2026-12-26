@@ -83,8 +83,8 @@ test('Las combinaciones y piezas sin tarifa se cotizan sin arrastrar un importe'
   assert.equal($('#piece-design[hidden]').length, 1);
 });
 
-test('Las 101 piezas del catálogo tienen precio en un color y en su acabado correspondiente', () => {
-  assert.equal(Object.keys(prices).length, 101);
+test('Las 121 tarifas base incluyen precios en un color y en su acabado correspondiente', () => {
+  assert.equal(Object.keys(prices).length, 121);
   let painted = 0;
   for (const [key, rates] of Object.entries(prices)) {
     const piece = { model: 'giro/' + key, title: key };
@@ -485,7 +485,7 @@ test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por im
   for (const slug of ['kratos', 'link-hyrule', 'jefe-maestro', 'sonic-clasico', 'mario-clasico', 'kirby']) {
     const style = styles[slug];
     assert.ok(style.studio || style.painted);
-    assert.ok(style.defaultDesign && style.inks.length <= 4);
+    assert.ok(style.defaultDesign && style.inks.length <= (slug === 'mario-clasico' ? 5 : 4));
     for (const suffix of ['', '-perfil', '-reverso', '-detalle']) {
       for (const folder of ['media', 'filamentos/fotos']) {
         const file = new URL('../public/' + folder + '/' + slug + suffix + '.webp', import.meta.url);
@@ -495,12 +495,12 @@ test('Cada figura de estudio tiene cuatro vistas con un mapa de filamento por im
   }
 });
 
-test('Las variantes de Tripo incluyen cuatro colores y recursos para los tres modos del visor', () => {
+test('Las variantes de Tripo incluyen la paleta prevista y recursos para los tres modos del visor', () => {
   const styles = JSON.parse(readFileSync(new URL('../src/piece-designs.json', import.meta.url), 'utf8'));
   for (const slug of ['link-bosque', 'kratos-guerrero', 'mario-aventura', 'link-accion', 'kratos-mini', 'link-hyrule']) {
     const design = styles[slug];
     assert.equal(design.defaultDesign, true);
-    assert.equal(new Set(design.inks.map(ink => ink[1])).size, 4);
+    assert.equal(new Set(design.inks.map(ink => ink[1])).size, slug === 'mario-aventura' ? 5 : 4);
     for (const folder of ['disenos', 'giros', 'filamentos', 'filamentos/vistas', 'media']) {
       const file = new URL('../public/' + folder + '/' + slug + '.webp', import.meta.url);
       assert.equal(readFileSync(file).toString('ascii', 8, 12), 'WEBP', file.href);
