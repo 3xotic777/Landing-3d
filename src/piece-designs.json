@@ -2685,7 +2685,7 @@
     "name": "Gryffindor",
     "defaultDesign": true,
     "mobileSheet": true,
-    "detailView": "Rostro de Harry, mano con la varita y Hedwig sobre el guante",
+    "detailView": "Rostro de Harry, bufanda de franjas doradas, varita y Hedwig sobre el guante",
     "inks": [
       ["Tinta", "#202035", "Túnica, gafas y cabello"],
       ["Granate", "#9E2433", "Bufanda y corbata"],
