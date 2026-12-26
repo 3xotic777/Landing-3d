@@ -2702,10 +2702,10 @@
     "name": "Biblioteca de Hogwarts",
     "defaultDesign": true,
     "mobileSheet": true,
-    "detailView": "Rostro de Hermione, dedos sobre la cubierta y mano con la varita",
+    "detailView": "Los ojos color miel y los rizos castaños de Hermione junto al libro de hechizos",
     "inks": [
-      ["Caoba", "#974C31", "Cabello y portada del libro de hechizos"],
-      ["Granate", "#992035", "Bufanda y ribetes"],
+      ["Castaño", "#4C2E24", "Rizos, cejas e iris color miel"],
+      ["Granate", "#992035", "Bufanda, ribetes y portada del libro"],
       ["Oro", "#E3B043", "Broches, franjas y base"],
       ["Piel", "#E9B697", "Rostro y dedos"],
       ["Tinta", "#202035", "Túnica y zapatos"],
