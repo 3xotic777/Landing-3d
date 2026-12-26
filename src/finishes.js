@@ -44,8 +44,31 @@ export function designFor(piece) {
 const pesos = new Intl.NumberFormat('es-CO');
 export const formatCOP = value => '$' + pesos.format(value) + ' COP';
 export const shippingNote = 'Envío gratis en Bogotá. Al resto de Colombia, $10.000 por pedido.';
-export const deliveryEstimate = 'Entrega estimada en 5 a 15 días hábiles desde la aprobación del pago.';
-export const deliveryBreakdown = 'Preparación de 3 a 10 días hábiles y transporte de 2 a 5 días hábiles.';
+// Receipts retain immutable IDs, including when the listing is renamed or retired.
+const shelfIds = new Set([
+  '1eb0260e-933e-43f5-b40c-8fbc50d07427', // Fortaleza Medieval
+  '0fa1a9a5-4e15-4c18-a9a0-4ef7b8a6d728', // Castillo Shiro
+  '8d9b89b8-4bc8-4ff8-83d4-973eb686444a', // Palacio Zahara
+]);
+export const isCastleShelf = piece => shelfIds.has(piece?.id) ||
+  ['giro/repisa-fortaleza', 'giro/repisa-shiro', 'giro/repisa-zahara'].includes(piece?.model);
+
+export function includesShelf(lines, pieces = []) {
+  return lines?.some(line => line.variant !== 'digital' && line.unitPrice !== null &&
+    (shelfIds.has(line.pieceId) || isCastleShelf(pieces.find(p => p.id === line.pieceId)))) ?? false;
+}
+
+export function deliveryWindow(shelf = false) {
+  const preparation = shelf ? [18, 25] : [3, 10];
+  const transit = [2, 5];
+  const [min, max] = preparation.map((days, i) => days + transit[i]);
+  return {
+    preparation, transit,
+    estimate: 'Entrega estimada en ' + min + ' a ' + max + ' días hábiles desde la aprobación del pago.',
+    breakdown: 'Preparación de ' + preparation.join(' a ') + ' días hábiles y transporte de ' +
+      transit.join(' a ') + ' días hábiles.',
+  };
+}
 
 export function quoteFor(piece, finish) {
   const key = pieceKey(piece);
@@ -62,7 +85,8 @@ export function quoteFor(piece, finish) {
   const rate = pricing.unitPrice;
   const amount = rate ? formatCOP(rate) : 'A cotizar';
   const size = animal?.size || rates?.size || engineeringSpec(piece)?.size || '';
-  const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + deliveryEstimate
+  const delivery = deliveryWindow(isCastleShelf(piece));
+  const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + delivery.estimate
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';
 
@@ -79,5 +103,5 @@ export function quoteFor(piece, finish) {
   if (rate) message += ' Vi un precio de ' + amount + ' por unidad con impuestos incluidos. ' + shippingNote;
   const link = new URL(whatsapp);
   link.searchParams.set('text', message);
-  return { amount, size, note, label, href: link.href, ...pricing, variant: mix ? 'mix' : variant };
+  return { amount, size, note, label, delivery, href: link.href, ...pricing, variant: mix ? 'mix' : variant };
 }

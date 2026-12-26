@@ -164,6 +164,27 @@ function system({ token = 'example-live-token', country = 'MCO', present = true,
   return { state, request };
 }
 
+test('La confirmación distingue pedidos con repisa aunque aparezca como segundo artículo', async () => {
+  const shelfId = '1eb0260e-933e-43f5-b40c-8fbc50d07427';
+  for (const mixed of [false, true]) {
+    const product = mixed ? piece : { id: shelfId, title: 'Fortaleza', model: 'giro/repisa-fortaleza' };
+    const { request, state } = system({ product });
+    const input = mixed ? standard : { ...standard, pieceId: shelfId, color: 'Blanco',
+      quantity: 1, expectedTotal: resolveItem(product, 'single', 'Blanco').quote.unitPrice };
+    assert.equal((await request('checkout', input)).code, 200);
+    const ref = { reference: input.attempt };
+    state.status = 'processed';
+    if (mixed) {
+      assert.equal((await request('estado', ref)).data.shelf, undefined);
+      state.row.items = [{ pieceId: piece.id }, { pieceId: shelfId, variant: 'design' }];
+    }
+    const response = (await request('estado', ref)).data;
+    assert.equal(response.status, 'paid');
+    assert.equal(response.shelf, true);
+    assert.equal(response.items, undefined);
+  }
+});
+
 test('Ángel del ocaso distingue las dos piezas físicas de la descarga privada', async () => {
   const angel = { id: files['angel-del-ocaso'].id, sectionSlug: 'personajes',
     model: 'giro/angel-del-ocaso', title: 'Ángel del ocaso' };

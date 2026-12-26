@@ -86,7 +86,7 @@ En [Promociones](https://capaco3d.com/admin/#promociones), selecciona **Nueva pr
 
 La migración `precios_promociones` añade tarifas opcionales en `catalog_pieces` y reglas en `catalog_promotions`. El panel guarda únicamente los campos modificados y comprueba la revisión de cada registro. Las políticas RLS limitan la escritura a los editores y la lectura pública a las ofertas vigentes. El servidor recalcula los importes con `src/pricing.js`. Cambiar una tarifa en el panel no habilita acabados inexistentes, mezclas personalizadas ni archivos sin una descarga verificada.
 
-El plazo de 5 a 15 días hábiles desde la aprobación del pago incluye 3 a 10 de preparación y 2 a 5 de transporte. No aplica a descargas. La ficha identifica al taller como fabricante de la pieza y usa su referencia de catálogo. Si cambian los plazos, revisa `src/finishes.js`, `src/product-offer.js`, `devoluciones/index.html`, la portada y las preguntas de cotización. El plazo comercial de 5 días calendario para informar defectos es independiente del retracto y la garantía legal.
+El plazo habitual de 5 a 15 días hábiles desde la aprobación del pago incluye 3 a 10 de preparación y 2 a 5 de transporte. Si el pedido incluye una de las tres repisas de castillo se aplican 18 a 25 de preparación y los mismos 2 a 5 de transporte, con un total de 20 a 30 días hábiles. Las descargas se habilitan al aprobarse el pago. Si cambian los plazos, revisa `src/finishes.js`, `src/product-offer.js`, `devoluciones/index.html`, la portada y las preguntas de cotización. La confirmación del pedido usa los identificadores de las repisas publicados en la tienda. El plazo comercial de 5 días calendario para informar defectos es independiente del retracto y la garantía legal.
 
 ### Reseñas por modelo
 

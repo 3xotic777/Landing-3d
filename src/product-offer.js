@@ -1,4 +1,4 @@
-import { colorLabel, deliveryEstimate, shippingNote } from './finishes.js';
+import { colorLabel, deliveryWindow, shippingNote } from './finishes.js';
 import { outsideShipping } from './purchase.js';
 
 const days = (minValue, maxValue) => ({ '@type': 'QuantitativeValue', minValue, maxValue, unitCode: 'DAY' });
@@ -24,6 +24,7 @@ const defectReturns = {
 // is a separate purchase, never a lower bound for the price of a printed object.
 export function physicalOffer(url, quote) {
   if (!Number.isSafeInteger(quote.unitPrice) || quote.unitPrice <= 0) return;
+  const delivery = quote.delivery ?? deliveryWindow();
   return {
     '@type': 'Offer', url, name: quote.label,
     price: quote.unitPrice, priceCurrency: 'COP',
@@ -45,8 +46,8 @@ export function physicalOffer(url, quote) {
       shippingRate: { '@type': 'MonetaryAmount', minValue: 0, maxValue: outsideShipping, currency: 'COP' },
       description: shippingNote,
       deliveryTime: {
-        '@type': 'ShippingDeliveryTime', description: deliveryEstimate,
-        handlingTime: days(3, 10), transitTime: days(2, 5),
+        '@type': 'ShippingDeliveryTime', description: delivery.estimate,
+        handlingTime: days(...delivery.preparation), transitTime: days(...delivery.transit),
       },
     },
   };

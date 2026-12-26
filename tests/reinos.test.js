@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { withPaths } from '../src/catalog-paths.js';
-import { designFor, pieceKey } from '../src/finishes.js';
+import { designFor, includesShelf, pieceKey } from '../src/finishes.js';
+import { physicalOffer } from '../src/product-offer.js';
 import { catalogSearch, accessoryGroup } from '../src/collections.js';
 import { resolveItem } from '../src/purchase.js';
 import { siestaId } from '../src/siesta.js';
@@ -89,6 +90,25 @@ test('El ajuste de pintura se respeta en la ficha y en el pago sin encarecer el 
   assert.equal(initialQuote(owl).unitPrice, 10000);
   const items = [false, true].map(white => ({ number: 18, white, fixed: false, quantity: 1 }));
   assert.equal(resolveBasket(items, [owl]).subtotal, 15000);
+});
+
+test('Solo las repisas de castillo extienden el plazo del pedido físico y la oferta de Google', () => {
+  for (const piece of data.pieces) {
+    const shelf = pieceKey(piece).startsWith('repisa-');
+    for (const q of [initialQuote(piece), resolveItem(piece, 'single', 'Blanco').quote]) {
+      const delivery = physicalOffer('https://capaco3d.com/', q).shippingDetails.deliveryTime;
+      assert.match(q.note, shelf ? /20 a 30 días hábiles/ : /5 a 15 días hábiles/);
+      assert.ok(q.note.includes(delivery.description));
+      assert.equal(delivery.handlingTime.minValue, shelf ? 18 : 3);
+      assert.equal(delivery.handlingTime.maxValue, shelf ? 25 : 10);
+      assert.equal(delivery.transitTime.minValue, 2);
+      assert.equal(delivery.transitTime.maxValue, 5);
+    }
+    const line = { pieceId: piece.id, variant: 'single', unitPrice: 10000 };
+    assert.equal(includesShelf([line], data.pieces), shelf);
+    assert.equal(includesShelf([{ ...line, variant: 'digital' }], data.pieces), false);
+    assert.equal(includesShelf([{ ...line, unitPrice: null }], data.pieces), false);
+  }
 });
 
 test('Las veinte novedades tienen fotos, dos giros de 24 ángulos y precios válidos en el pago', async () => {

@@ -1,5 +1,5 @@
 import { el, whatsapp } from './shared.js';
-import { formatCOP, shippingNote } from './finishes.js';
+import { deliveryWindow, formatCOP, includesShelf, shippingNote } from './finishes.js';
 import {
   addSelection, cartKey, cartLabel, cartMessage, cartUrl, countLabel, isFile, legacyKey,
   lineKey, maxUnits, resolveCart, selectionFor,
@@ -154,7 +154,8 @@ export function mountCart(catalog) {
     items.replaceChildren(...basket.lines.map(row));
     $('key-summary').firstElementChild.textContent = (subtotal ? 'Subtotal · ' : '') + countLabel(subtotal ? physical + digital : quantity);
     $('key-summary').lastElementChild.textContent = money;
-    $('cart-delivery').textContent = [physical ? shippingNote : '',
+    const delivery = physical && deliveryWindow(includesShelf(basket.lines, catalog()));
+    $('cart-delivery').textContent = [delivery ? shippingNote + ' ' + delivery.estimate : '',
       digital ? 'Descargas al aprobarse el pago.' : ''].filter(Boolean).join(' ');
     $('cart-quotes').hidden = !quoted;
     $('cart-quotes').textContent = subtotal
