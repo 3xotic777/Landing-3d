@@ -128,8 +128,9 @@
   height: 17px;
 }
 .collection-wall {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* Keep catalog order and fill partial rows around the two wide covers. */
+  display: flex;
+  flex-wrap: wrap;
   gap: clamp(10px, 1.1vw, 17px);
 }
 .collection-poster {
@@ -138,11 +139,13 @@
   --letter: var(--ivory);
   position: relative;
   isolation: isolate;
+  container: poster / inline-size;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 7px;
   min-width: 0;
-  grid-column: span 4;
+  flex: 1 1 30%;
   min-height: clamp(235px, 21vw, 300px);
   padding: clamp(16px, 2vw, 30px);
   border-radius: 15px;
@@ -151,18 +154,6 @@
   background:
     radial-gradient(ellipse at 80% 45%, var(--glow), transparent 75%),
     var(--room);
-}
-.collection-poster:nth-child(7n + 1),
-.collection-poster:nth-child(7n + 7) {
-  grid-column: span 7;
-}
-.collection-poster:nth-child(7n + 2),
-.collection-poster:nth-child(7n + 6) {
-  grid-column: span 5;
-}
-.collection-poster:nth-child(7n + 1),
-.collection-poster:nth-child(7n + 2) {
-  min-height: clamp(285px, 24vw, 360px);
 }
 .collection-poster::before {
   content: '';
@@ -240,8 +231,8 @@
 }
 .collection-poster[data-art='blanco-y-negro'] picture { position: absolute; inset: 0; z-index: -1; }
 @media (min-width: 721px) {
-  .collection-wall .collection-poster[data-art='blanco-y-negro']:last-child:nth-child(7n + 3) {
-    grid-column: 1 / -1;
+  .collection-poster[data-art='blanco-y-negro'] {
+    flex-basis: 100%;
     min-height: clamp(225px, 22vw, 322px);
   }
   .collection-poster[data-art='blanco-y-negro'] .poster-caption { width: 36%; }
@@ -328,9 +319,6 @@
   transform-origin: 50% 90%;
   transition: transform 0.55s cubic-bezier(0.2, 0.74, 0.28, 1);
 }
-.collection-poster:nth-child(7n + 1) .poster-art {
-  right: 2.5%;
-}
 .collection-poster[data-art='photo'] .poster-art {
   inset: 0;
   width: 100%;
@@ -396,10 +384,6 @@
   font-size: 12px;
   line-height: 1.3;
   opacity: 0.87;
-}
-.collection-poster:nth-child(7n + 1) h3,
-.collection-poster:nth-child(7n + 2) h3 {
-  --title-size: clamp(42px, 4.65vw, 73px);
 }
 @media (hover: hover) {
   .collection-poster:hover .poster-art {
@@ -480,84 +464,43 @@
   .gallery-kicker {
     font-size: 10px;
   }
-  .collection-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .collection-wall .collection-poster {
-    grid-column: span 1;
+  .collection-poster {
+    flex-basis: 45%;
     min-height: clamp(190px, 32vw, 245px);
     padding: 15px;
   }
-  .collection-wall .collection-poster:nth-child(7n + 1) {
-    grid-column: span 2;
-    min-height: clamp(218px, 45vw, 280px);
-  }
-  .collection-wall .collection-poster:nth-child(7n + 1) .poster-caption {
-    width: 58%;
-  }
-  .collection-wall .collection-poster:nth-child(7n + 1) .poster-art {
-    width: 49%;
-    right: 0;
-  }
-  .collection-wall .collection-poster[data-art='videojuegos']:nth-child(7n + 1) .poster-art {
-    width: 46%;
-    right: 3%;
-  }
-  .collection-wall .collection-poster:nth-child(7n + 1) h3 {
-    --title-size: clamp(43px, 8vw, 58px);
-  }
-  /* On narrow cards give the artwork its own row, regardless of title length. */
-  .collection-wall .collection-poster:not(:nth-child(7n + 1)):not([data-art='photo']) {
+  .collection-poster:not([data-art='photo']) {
     height: clamp(206px, 39vw, 268px);
-    gap: 7px;
   }
-  .collection-wall .collection-poster:not(:nth-child(7n + 1)):not([data-art='photo']) .poster-art {
+  .collection-poster[data-art='blanco-y-negro'] picture { display: contents; }
+  .collection-poster[data-art='blanco-y-negro'] .poster-caption h3 {
+    font-size: min(var(--title-size), 17.5cqi);
+    overflow-wrap: normal;
+  }
+  .gallery-foot {
+    margin-top: 13px;
+  }
+}
+/* Stack the artwork above the title on narrow cards, including tablet columns. */
+@container poster (max-width: 300px) {
+  .collection-wall .collection-poster:not([data-art='photo']) .poster-art {
     position: static;
     flex: 1 1 0;
     min-height: 0;
     width: 100%;
     height: 0;
   }
-  .collection-poster[data-art='blanco-y-negro'] picture { display: contents; }
-  .collection-poster:not(:nth-child(7n + 1)) .poster-top { order: -1; }
-  .collection-wall .collection-poster[data-art='photo']:not(:nth-child(7n + 1)) .poster-art {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .collection-poster[data-art='blanco-y-negro'] .poster-caption h3 {
-    font-size: min(var(--title-size), 17.5cqi);
-    overflow-wrap: normal;
-  }
-  .collection-poster:not(:nth-child(7n + 1)) .poster-caption {
+  .poster-caption {
     width: 100%;
   }
-  .collection-poster:not(:nth-child(7n + 1)) .poster-caption h3 {
+  .poster-caption h3 {
     --title-size: clamp(29px, 5.2vw, 39px);
   }
-  .collection-poster:not(:nth-child(7n + 1)) .poster-credit {
+  .poster-credit {
     display: none;
   }
-  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) {
-    grid-column: span 2;
-  }
-  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) .poster-caption {
-    width: 55%;
-  }
-  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) h3 {
-    --title-size: clamp(43px, 8vw, 58px);
-  }
-  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) .poster-art {
-    position: absolute;
-    width: 48%;
-    right: 1%;
-    top: 20%;
-    height: 67%;
-  }
-  .collection-wall .collection-poster[data-art='ingenieria']:last-child:nth-child(odd) .poster-credit {
-    display: block;
-  }
   .poster-top {
+    order: -1;
     align-items: flex-start;
   }
   .poster-arrow {
@@ -574,9 +517,6 @@
   .poster-count::before {
     width: 8px;
     margin-right: 5px;
-  }
-  .gallery-foot {
-    margin-top: 13px;
   }
 }
 @media (max-width: 365px) {
