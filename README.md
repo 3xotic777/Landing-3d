@@ -30,11 +30,11 @@ La ficha de [Ángel del ocaso](https://capaco3d.com/personajes/angel-del-ocaso/)
 
 En `src/piece-designs.json`, `whiteBaseOnly` restringe la pieza sin diseño al color blanco. El servidor comprueba esta restricción al calcular el pedido. La versión digital se entrega como un ZIP privado con STL, 3MF y guía. Mantén el editable de Blender, el visor de taller y los archivos de impresión fuera de `public/` y de Git.
 
-## Piezas de ingeniería y videojuegos
+## Figuras, accesorios y piezas de ingeniería
 
-Las variantes de Tripo en Videojuegos usan la ruta interna `giro/`. Los tres Link (`link-bosque`, `link-accion` y `link-hyrule`), los dos Kratos (`kratos-guerrero` y `kratos-mini`) y Sonic clásico (`sonic-clasico`) se abren con «Pintada a mano». Ese precio incluye impresión y pintura. Mario (`mario-aventura`) se abre con el diseño de cuatro colores. Al cambiar de nombre una ficha en el panel, conserva la clave del visor y sus imágenes para mantener sus acabados y precios.
+Los tres Link, los dos Kratos y Sonic clásico se abren con «Pintada a mano». Las figuras con más de cuatro tonos también incluyen trabajo de pintura en «Con diseño». Los dos Mario usan cinco tonos. El durazno del rostro se distingue del marfil de los guantes. Mantén la clave de cada visor y sus imágenes si cambias el nombre de una ficha.
 
-Las secciones `/ingenieria/` y `/videojuegos/` se administran en el mismo panel que el resto del catálogo. Cada ficha tiene una dirección propia. Las carcasas se muestran sobre un control de referencia. El taller debe confirmar el ajuste antes de fabricarlas.
+[Accesorios](https://capaco3d.com/accesorios/) agrupa portacelulares, soportes y carcasas de control, el organizador de videojuegos y los separadores de libros. El taller confirma las medidas antes de fabricar una carcasa. Las cuatro rutas antiguas de Videojuegos y la ruta de Jarrón Marea redirigen a las fichas vigentes. El mapa incluye solo las direcciones canónicas.
 
 En [Ingeniería](https://capaco3d.com/ingenieria/) solo se ofrecen «Un color» y «Combinar». La restricción también se aplica a las búsquedas y enlaces antiguos. Las ocho referencias del PDF mantienen su precio en un color. Las combinaciones y piezas sin tarifa quedan a cotizar. El enlace al formulario permite adjuntar un croquis con medidas.
 
@@ -77,6 +77,8 @@ Al entrar en una colección se abre la primera figura. Cada pieza recuerda su se
 Los precios originales del catálogo «Con diseño» se guardan en `src/piece-prices.json` con la misma clave de modelo o foto que en `src/piece-designs.json`. Cada entrada tiene la medida de referencia (`size`) y los importes enteros en COP por unidad con impuestos incluidos. Usa `single` para cualquier color individual y `design` o `painted` para el acabado especial. «Combinar» y las piezas sin tarifa muestran «A cotizar». Las 16 piezas adicionales de Ingeniería usan `src/engineering-prices.json`. El envío se cobra una vez por pedido físico. Es gratis en Bogotá D.C. y cuesta $10.000 en el resto de Colombia.
 
 ### Precios y promociones
+
+Para los acabados de la colección de castillos y figuras, el taller calculó la mano de obra a $25.000 COP por hora de trabajo activo y sumó la pintura y los insumos por separado. En las repisas el montaje y el adhesivo también forman parte de la tarifa de un solo color. Los precios se redondearon al millar más cercano. Las veinte novedades usan las tarifas de `src/piece-prices.json`. Los cambios de las piezas anteriores se guardan en `price_design` y se pueden editar en el panel, incluido el color del llavero Búho. Restaurar las tarifas originales elimina esos ajustes.
 
 En [Precios](https://capaco3d.com/admin/#precios), busca la pieza o filtra por colección. Pulsa **Editar**, escribe los valores en pesos colombianos enteros (por ejemplo, 95000 o 95.000) y selecciona **Guardar precios**. También puedes acceder desde **Piezas → Precios**. La columna de venta muestra el resultado con las ofertas vigentes. Para recuperar el importe inicial, borra el campo de esa opción o pulsa **Restaurar precios originales** y guarda los cambios.
 
@@ -124,5 +126,5 @@ Las piezas de Tripo de la carpeta `public/modelos/coleccion` tienen una portada 
 - **Dragón de cristal y Dragón unicornio.** Modelos 3MF de Tripo Studio y referencias en color aportados por el taller. Las versiones web conservan el relieve y se muestran sin pintar. Los GLB se cargan al abrir la vista interactiva.
 - **Dragón oriental y Esfinge con cabeza de grifo.** Escaneos adaptados para el visor de [Plastic Dragon](https://threedscans.com/uncategorized/dragon_1/) y [Seated Sphinx with Griffin Head](https://threedscans.com/uncategorized/seated-sphinx-with-griffin-head/) del archivo Three D Scans.
 - **Calavera de estudio.** Modelo de Vladimir Petkovic adaptado a un acabado sin pintar. [Fuente y licencia CC0](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ScatteringSkull).
-- **Jarrón Marea, Cuenco Pliegue y Pino de sobremesa.** Geometría paramétrica del proyecto.
+- **Jarrón Lirio de Seda, repisas, castillos y accesorios nuevos.** Modelos paramétricos de Blender. Los libros, el celular, las cajas y el control que ilustran la escala se ocultan al consultar la pieza sola. Los archivos de impresión y las guías de montaje se guardan en el taller.
 - Las fotografías y referencias de macetas, joyero, jarrón de corazones y escudos fueron aportadas por el taller.

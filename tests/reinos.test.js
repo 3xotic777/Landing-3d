@@ -6,9 +6,12 @@ import { withPaths } from '../src/catalog-paths.js';
 import { designFor, pieceKey } from '../src/finishes.js';
 import { catalogSearch, accessoryGroup } from '../src/collections.js';
 import { resolveItem } from '../src/purchase.js';
+import { siestaId } from '../src/siesta.js';
+import { resolveBasket } from '../src/siesta-cart.js';
 import { imageAlt, initialQuote } from '../src/catalog-media.js';
 import { replacementPath, matchPath } from '../server/catalog.js';
 import { sitemap } from '../server/pages.js';
+import files from '../src/print-files.json' with { type: 'json' };
 import copy from '../server/product-copy.json' with { type: 'json' };
 
 const keys = {
@@ -68,6 +71,24 @@ test('Los dos Mario separan la piel del marfil y ofrecen una vista de detalle', 
     assert.ok(d.inks.find(ink => ink[0] === 'Marfil')[2].includes('Guantes'));
     assert.ok(d.mobileSheet && d.detailView);
   }
+});
+
+test('El ajuste de pintura se respeta en la ficha y en el pago sin encarecer el blanco ni la descarga', () => {
+  for (const [key, variant, price, single] of [
+    ['mario-aventura', 'design', 119000, 52000], ['mario-clasico', 'design', 124000, 63000],
+    ['link-bosque', 'painted', 208000, 62000], ['goku-namek', 'design', 180000, 63000],
+  ]) {
+    const piece = { ...model(key), id: files[key]?.id ?? key, price_design: price };
+    assert.equal(initialQuote(piece).unitPrice, price, key);
+    assert.equal(resolveItem(piece, variant, null).quote.unitPrice, price, key);
+    assert.equal(resolveItem(piece, 'single', 'Blanco').quote.unitPrice, single, key);
+    if (key === 'goku-namek') assert.equal(resolveItem(piece, 'digital', null).quote.unitPrice, 16000);
+  }
+  const owl = { id: siestaId(18), title: 'Búho', images: ['/media/siesta-18.webp'], price_design: 10000 };
+  assert.equal(designFor(owl).inks.length, 5);
+  assert.equal(initialQuote(owl).unitPrice, 10000);
+  const items = [false, true].map(white => ({ number: 18, white, fixed: false, quantity: 1 }));
+  assert.equal(resolveBasket(items, [owl]).subtotal, 15000);
 });
 
 test('Las veinte novedades tienen fotos, dos giros de 24 ángulos y precios válidos en el pago', async () => {

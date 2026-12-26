@@ -197,8 +197,11 @@ export function mountGallery(openDetail) {
         : 'Vista aproximada del filamento y sus capas de color.';
     if (isEngineering(piece))
       $('figure-note').textContent = 'Modelo de referencia. Confirma medidas, material y condiciones de uso antes de imprimir.';
-    else if (finish.design?.note) $('figure-note').textContent = finish.design.note;
-    else if (designFor(piece)?.whiteBaseOnly)
+    else if (finish.design?.note) {
+      const { key, note } = finish.design;
+      const paintedDetails = key.startsWith('repisa-') || key.startsWith('portacelular-');
+      $('figure-note').textContent = paintedDetails ? 'Detalles pintados a mano. ' + note : note;
+    } else if (designFor(piece)?.whiteBaseOnly)
       $('figure-note').textContent = 'Pieza impresa en blanco, sin pintar. Puedes darle tu propio acabado.';
     $('stage-category').textContent = 'Cargando la figura…';
     try {

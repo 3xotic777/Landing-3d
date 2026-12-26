@@ -38,6 +38,8 @@ export function mountKeychains(cart) {
     setOption('key-flex', !fixed);
     $('feature-description').textContent = plain
       ? 'El relieve del modelo queda en blanco para que puedas pintarlo a tu gusto.' : piece.description;
+    if (finish.design?.inks.length > 4)
+      $('feature-description').textContent += ' Incluye detalles pintados a mano.';
     cart.select(piece, finish, selection());
   }
   function pose(angle) {
