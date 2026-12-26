@@ -32,7 +32,7 @@
     "detailLabel": "Acercar",
     "whiteBaseOnly": true,
     "darkStudio": true,
-    "note": "El brillo del corazón y las lágrimas es un efecto de la imagen. La pieza no incluye iluminación."
+    "note": "Pintura a mano incluida. El brillo de la imagen es ilustrativo. La pieza no incluye iluminación."
   },
   "arbol-joyero": {
     "inks": [
@@ -168,7 +168,7 @@
     "detailLabel": "Acercar",
     "darkStudio": true,
     "mobileSheet": true,
-    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
+    "note": "Acabado con pintura a mano. Los matices pueden variar en la pieza terminada."
   },
   "bandeja-gato-dormido": {
     "inks": [
@@ -346,7 +346,7 @@
     "detailLabel": "Acercar",
     "darkStudio": true,
     "mobileSheet": true,
-    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
+    "note": "Acabado con pintura a mano. Los matices pueden variar en la pieza terminada."
   },
   "cuenco": {
     "inks": [
@@ -929,7 +929,7 @@
     "darkStudio": true,
     "mobileSheet": true,
     "studioAngle": 4.5,
-    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
+    "note": "Acabado con pintura a mano. Los matices pueden variar en la pieza terminada."
   },
   "frieren": {
     "inks": [
@@ -989,7 +989,7 @@
     "detailLabel": "Acercar",
     "darkStudio": true,
     "mobileSheet": true,
-    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
+    "note": "Acabado con pintura a mano. Los matices pueden variar en la pieza terminada."
   },
   "furia-luminosa": {
     "inks": [
@@ -1125,7 +1125,7 @@
     "detailLabel": "Acercar",
     "darkStudio": true,
     "mobileSheet": true,
-    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
+    "note": "Acabado con pintura a mano. Los matices pueden variar en la pieza terminada."
   },
   "gato-personaje": {
     "inks": [
@@ -1235,7 +1235,7 @@
     "detailLabel": "Acercar",
     "darkStudio": true,
     "mobileSheet": true,
-    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
+    "note": "Pintura a mano en diez tonos. Los matices y reflejos pueden variar en la pieza terminada."
   },
   "hollow-knight": {
     "inks": [
@@ -1845,7 +1845,7 @@
     "detailView": "Ojos negros de Vecna, venas de la frente, relieves de la nuca y garras",
     "detailLabel": "Acercar",
     "mobileSheet": true,
-    "note": "Simulación en 3D. Los tonos y reflejos pueden variar en la pieza terminada."
+    "note": "Acabado con pintura a mano. Los matices pueden variar en la pieza terminada."
   },
   "yoshi-en-huevo": {
     "inks": [
@@ -1996,7 +1996,8 @@
     "defaultDesign": true,
     "studio": true,
     "mobileSheet": true,
-    "detailView": "Ver el rostro, la gorra y los guantes de Mario"
+    "detailView": "Ver el rostro, la gorra y los guantes de Mario",
+    "note": "Pintura a mano en el rostro y los detalles. La paleta de la pieza física tiene cinco tonos."
   },
   "kirby": {
     "inks": [
@@ -2407,7 +2408,8 @@
     "defaultDesign": true,
     "studio": true,
     "mobileSheet": true,
-    "detailView": "Ver el rostro, la gorra y los guantes de Mario"
+    "detailView": "Ver el rostro, la gorra y los guantes de Mario",
+    "note": "Pintura a mano en el rostro y los detalles. La paleta de la pieza física tiene cinco tonos."
   },
   "link-accion": {
     "painted": {
