@@ -1,0 +1,27 @@
+-- La venta digital se vincula por ID en el catálogo y en la función de pedidos.
+insert into public.catalog_pieces (id, section_id, title, description, images, model, credit, position) values
+  ('5a65fcb6-03f2-5991-8f62-273362a68131',
+   '304fa027-47ef-4792-9a9b-000000000007',
+   'Spider-Man con audífonos',
+   'Peter Parker lleva los audífonos sobre la máscara y las manos en los bolsillos. Al girarlo se ven las dos hebillas de la mochila y la pequeña araña roja en relieve. Figura de 15 cm en una sola pieza. La descarga incluye el STL y el proyecto 3MF con tres colores ya asignados en Creality Print.',
+   array['/media/spider-man-con-audifonos.webp', '/media/spider-man-con-audifonos-perfil.webp', '/media/spider-man-con-audifonos-reverso.webp', '/media/spider-man-con-audifonos-detalle.webp']::text[],
+   'giro/spider-man-con-audifonos',
+   'Capa a Capa 3D',
+   -2),
+  ('e1da53f4-8d71-5bf0-91c0-f6d64980c01b',
+   '304fa027-47ef-4792-9a9b-000000000007',
+   'Spider-Man · Miles Morales',
+   'Miles Morales asoma la máscara bajo la capucha verde jade. Una telaraña roja rodea las lentes blancas y vuelve a aparecer en el pecho y los guantes. Figura de 15 cm en una sola pieza. La descarga incluye el STL y el proyecto 3MF con cuatro colores ya asignados en Creality Print.',
+   array['/media/spider-man-miles-morales.webp', '/media/spider-man-miles-morales-perfil.webp', '/media/spider-man-miles-morales-reverso.webp', '/media/spider-man-miles-morales-detalle.webp']::text[],
+   'giro/spider-man-miles-morales',
+   'Capa a Capa 3D',
+   -1),
+  ('bb1f1e95-3209-576c-9cf4-0c473e659e97',
+   '304fa027-47ef-4792-9a9b-000000000007',
+   'Spider-Man simbionte',
+   'Una gran araña blanca cruza las solapas de la chaqueta negra. En la espalda, dos ojos afilados y la palabra VENOM en rojo revelan el simbionte. Figura de 15 cm en una sola pieza. La descarga incluye el STL y el proyecto 3MF con tres colores ya asignados en Creality Print.',
+   array['/media/spider-man-simbionte.webp', '/media/spider-man-simbionte-perfil.webp', '/media/spider-man-simbionte-reverso.webp', '/media/spider-man-simbionte-detalle.webp']::text[],
+   'giro/spider-man-simbionte',
+   'Capa a Capa 3D',
+   0)
+on conflict (id) do nothing;
