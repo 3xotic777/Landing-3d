@@ -2605,7 +2605,7 @@
     "name": "Gryffindor",
     "defaultDesign": true,
     "mobileSheet": true,
-    "detailView": "La varita, el guante y las plumas de Hedwig",
+    "detailView": "Rostro de Harry, mano con la varita y Hedwig sobre el guante",
     "inks": [
       ["Tinta", "#202035", "Túnica, gafas y cabello"],
       ["Granate", "#9E2433", "Bufanda y corbata"],
@@ -2622,9 +2622,9 @@
     "name": "Biblioteca de Hogwarts",
     "defaultDesign": true,
     "mobileSheet": true,
-    "detailView": "Los dedos sobre el libro, la varita y los mechones de Hermione",
+    "detailView": "Rostro de Hermione, dedos sobre la cubierta y mano con la varita",
     "inks": [
-      ["Caoba", "#974C31", "Cabello y cubiertas del libro"],
+      ["Caoba", "#974C31", "Cabello y portada del libro de hechizos"],
       ["Granate", "#992035", "Bufanda y ribetes"],
       ["Oro", "#E3B043", "Broches, franjas y base"],
       ["Piel", "#E9B697", "Rostro y dedos"],
