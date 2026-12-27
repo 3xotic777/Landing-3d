@@ -1,6 +1,6 @@
 import { icon } from './icons.js';
 
-// Each sheet contains one revolution in six columns and four rows.
+// Studio sheets use a 6 × 4 grid for one revolution or one mechanical movement.
 const columns = 6;
 const frames = 24;
 const sheetPath = /^(?:giro|despiece)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
@@ -78,7 +78,7 @@ async function tintedImage(map, colors) {
   return canvas.toDataURL();
 }
 
-export async function showTurntable(host, model, { colors, design, pose } = {}) {
+export async function showTurntable(host, model, { colors, design, pose, onMechanism } = {}) {
   const slug = sheetPath.exec(model)?.[1];
   const path = design?.key || (colors ? filamentSheet(model) : slug);
   if (!path) throw new Error('Vista no disponible');
@@ -105,7 +105,8 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   if (!ctx) throw new Error('Vista no disponible');
 
   const label = document.createElement('label');
-  label.textContent = 'Girar';
+  const caption = document.createTextNode('Girar');
+  label.append(caption);
   const slider = document.createElement('input');
   slider.type = 'range';
   slider.min = '0';
@@ -120,7 +121,12 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
   const step = 2 * Math.PI / frames;
   const start = (design?.studioAngle ?? 0) * Math.PI / 180;
   let frame = pose?.frame ?? Math.round(((pose?.azimuth ?? start) - start) / step);
+  // The close-up for a mechanism is a sequence in its own right. Keep its
+  // position separate so returning to the full scene restores the user's angle.
+  const motion = design?.mechanism;
+  let actionFrame = motion?.loop ? 7 : frames - 1;
   let closeup = false;
+  let drag;
   let detail;
   if (zoom || design?.detailView) {
     const button = document.createElement('button');
@@ -133,7 +139,7 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     button.setAttribute('aria-expanded', 'false');
     if (design.detailView) button.title = design.detailView;
     button.onclick = async () => {
-      // A second camera orbits the sculpted detail at the same 24 angles.
+      // A second sheet shows a detail or the travel of the moving part.
       // Only fetch it on demand and keep the normal viewer usable on failure.
       if (design.detailView && !detail) {
         const image = new Image();
@@ -151,12 +157,20 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
         }
         if (!host.contains(button)) return;
       }
+      drag = null;
       closeup = !closeup;
+      if (motion) {
+        caption.data = closeup ? motion.label : 'Girar';
+        host.classList.toggle('showing-mechanism', closeup);
+        host.setAttribute('aria-label', closeup ? design.detailView : 'Maqueta en 360 grados. Arrastra para girar.');
+        onMechanism?.(closeup);
+        slider.setAttribute('aria-label', closeup ? design.detailView : 'Girar la maqueta');
+      }
       host.classList.toggle(detail ? 'detail-view' : 'close-up', closeup);
       if (detail) canvas.setAttribute('aria-label', closeup ? design.detailView : 'Vista giratoria de la pieza');
       button.lastElementChild.textContent = closeup ? collapse : expand;
       button.setAttribute('aria-expanded', String(closeup));
-      draw(frame);
+      draw(closeup && motion ? actionFrame : frame);
     };
     host.append(button);
   }
@@ -167,10 +181,16 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     draw(frame);
   }
   function draw(value) {
-    frame = ((value % frames) + frames) % frames;
-    slider.value = String(frame);
-    slider.setAttribute('aria-valuetext', (frame * 360 / frames) + ' grados');
-    const sourceFrame = (firstFrame + frame) % frames;
+    const active = closeup && motion;
+    const stop = active && !motion.loop;
+    const index = stop ? Math.max(0, Math.min(frames - 1, value)) : ((value % frames) + frames) % frames;
+    if (active) actionFrame = index;
+    else frame = index;
+    slider.value = String(index);
+    slider.setAttribute('aria-valuetext', stop
+      ? Math.round(index / (frames - 1) * 100) + ' % de apertura'
+      : (index * 360 / frames) + ' grados');
+    const sourceFrame = active ? actionFrame : (firstFrame + frame) % frames;
     const source = closeup && detail ? detail : sheet;
     const height = closeup && zoom ? Math.round(h / zoom) : h;
     if (canvas.height !== height) canvas.height = height;
@@ -179,20 +199,21 @@ export async function showTurntable(host, model, { colors, design, pose } = {}) 
     if (palette) applyInks(ctx, palette);
   }
   slider.oninput = () => draw(Number(slider.value));
-  let drag;
   canvas.onpointerdown = (event) => {
     if (!event.isPrimary || event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, frame };
+    drag = { id: event.pointerId, x: event.clientX, frame: Number(slider.value) };
     canvas.setPointerCapture(event.pointerId);
   };
   canvas.onpointermove = (event) => {
     if (drag?.id !== event.pointerId) return;
     const offset = (drag.x - event.clientX) / Math.max(1, canvas.clientWidth);
-    const next = drag.frame + Math.round(offset * frames);
-    if (((next % frames) + frames) % frames !== frame) draw(next);
+    const finite = closeup && motion && !motion.loop;
+    const next = drag.frame + Math.round(offset * (finite ? -frames : frames));
+    const target = finite ? Math.max(0, Math.min(frames - 1, next)) : ((next % frames) + frames) % frames;
+    if (target !== Number(slider.value)) draw(target);
   };
   canvas.onlostpointercapture = () => { drag = null; };
   if (colors && !design) setColors(colors);
   else draw(frame);
-  return { setColors, getPose: () => ({ frame, azimuth: start + frame * step }), dispose() { host.replaceChildren(); } };
+  return { setColors, getPose: () => ({ frame, azimuth: start + frame * step }), dispose() { host.classList.remove('showing-mechanism'); host.replaceChildren(); } };
 }

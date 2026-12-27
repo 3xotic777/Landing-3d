@@ -1,4 +1,34 @@
 {
+  "pasaje-de-los-gatos": {
+    "name": "El pasaje de los gatos",
+    "title": "El pasaje de los gatos · Biblioteca en miniatura",
+    "summary": "Tres gatos trepan entre raíces, libros y una jaula dorada. Book nook con dos gavetas y ventilador manual."
+  },
+  "biblioteca-del-vals": {
+    "name": "Biblioteca del vals",
+    "title": "Biblioteca del vals · Diorama con piano de cola",
+    "summary": "Biblioteca de dos pisos en nogal oscuro con escalinata curva, piano de tapa móvil y tres cajones."
+  },
+  "bosque-de-amatista": {
+    "name": "Bosque de amatista",
+    "title": "Bosque de amatista · Alhajero de setas en 3D",
+    "summary": "Nueve setas, corteza en relieve y cristales violeta. Bajo el sombrero grande se esconde un alhajero."
+  },
+  "arrecife-del-nautilo": {
+    "name": "Arrecife del nautilo",
+    "title": "Arrecife del nautilo · Diorama con cofre",
+    "summary": "Un pulpo y una tortuga cuidan el cofre con bisagra entre corales y una concha en espiral."
+  },
+  "molino-de-los-cerezos": {
+    "name": "El molino de los cerezos",
+    "title": "El molino de los cerezos · Maqueta con rueda móvil",
+    "summary": "Un puente sobre las carpas, un cerezo en flor y una rueda que gira a mano junto a la cascada."
+  },
+  "invernadero-de-colibries": {
+    "name": "Invernadero de colibríes",
+    "title": "Invernadero de colibríes · Diorama con aves móviles",
+    "summary": "Dos colibríes giran a mano alrededor de una fuente entre orquídeas, helechos y seis arcos calados."
+  },
   "spider-man-con-audifonos": {
     "name": "Spider-Man con audífonos",
     "title": "Spider-Man con audífonos y mochila en 3D",

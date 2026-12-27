@@ -212,6 +212,32 @@
 }
 .sale-info:empty { display: none; }
 .file-offer .sale-info { grid-column: 2/-1; }
+.kit-preview {
+  margin-top: 14px;
+  border-top: 1px solid #ffffff30;
+  color: var(--ivory);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+.kit-preview summary { padding: 14px 0 6px; cursor: pointer; font-weight: 700; color: var(--turq); }
+.kit-preview p { margin: 8px 0; }
+.kit-options { display: flex; gap: 6px; margin: 14px 0; flex-wrap: wrap; }
+.kit-options button {
+  flex: 1;
+  padding: 8px 10px;
+  min-height: 42px;
+  white-space: nowrap;
+  font-size: .8rem;
+  font-weight: 650;
+  border-radius: 8px;
+  border: 1px solid #ffffff47;
+  color: inherit;
+  background: transparent;
+}
+.kit-options button[aria-pressed="true"] { color: var(--ink); background: var(--turq); border-color: var(--turq); }
+.kit-preview img { width: 100%; height: clamp(220px, 30vw, 324px); object-fit: contain; background: #f1ecdf; border-radius: 12px; }
+.kit-preview .kit-values { color: var(--turq); font-weight: 720; font-variant-numeric: tabular-nums; }
+.kit-preview .kit-note { font-size: .83rem; }
 .file-offer .sale-info s { opacity: .78; }
 #alternate-sale {
   display: block;

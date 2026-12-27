@@ -31,15 +31,19 @@ const checkout = 'https://www.mercadopago.com.co/checkout/v1/redirect?order_id='
 const webhookKey = 'example-webhook-key';
 
 test('El archivo digital corresponde a la ficha exacta y nunca reemplaza un acabado', () => {
-  assert.equal(Object.keys(files).length, 116);
-  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 116);
+  assert.equal(Object.keys(files).length, 122);
+  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 122);
+  assert.equal(Object.values(files).filter(f => f.kit).length, 6);
   for (const [key, file] of Object.entries(files)) {
     const p = { id: file.id, model: 'giro/' + key };
     if (key === 'angel-del-ocaso') assert.equal(file.price, 70000);
     else assert.ok(file.price >= 5000 && file.price <= 25000 && file.price % 1000 === 0);
     assert.ok(file.bytes > 0 && file.bytes <= 48 * 1024 * 1024);
     assert.match(file.revision, /^[0-9a-f]{20}$/);
-    assert.ok(['STL', 'STL + 3MF'].includes(file.format));
+    if (file.kit) {
+      assert.equal(file.format, '3MF');
+      assert.match(file.projects, /SPARKX i7/);
+    } else assert.ok(['STL', 'STL + 3MF'].includes(file.format));
     assert.equal(resolveItem(p, 'digital', null).quote.unitPrice, file.price);
     assert.equal(fileFor({ ...p, id: randomUUID() }), null);
     assert.equal(resolveItem(p, 'digital', 'Blanco'), null);

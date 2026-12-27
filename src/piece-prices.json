@@ -1,4 +1,10 @@
 {
+  "pasaje-de-los-gatos": {"single": 457000, "design": 726000, "size": "12,6 × 16 × 21,5 cm"},
+  "biblioteca-del-vals": {"single": 361000, "design": 622000, "size": "17,8 × 14,1 × 19,5 cm"},
+  "bosque-de-amatista": {"single": 214000, "design": 377000, "size": "14,1 × 11,9 × 21,4 cm"},
+  "arrecife-del-nautilo": {"single": 193000, "design": 347000, "size": "19,9 × 13,4 × 15,3 cm"},
+  "molino-de-los-cerezos": {"single": 354000, "design": 604000, "size": "24,3 × 14,4 × 19,6 cm"},
+  "invernadero-de-colibries": {"single": 308000, "design": 543000, "size": "18,4 × 20 × 23,3 cm"},
   "spider-man-con-audifonos": {"single": 34000, "design": 254000, "size": "6,4 × 5,4 × 15 cm"},
   "spider-man-miles-morales": {"single": 39000, "design": 257000, "size": "6,6 × 6,3 × 15 cm"},
   "spider-man-simbionte": {"single": 39000, "design": 130000, "size": "6,5 × 6,4 × 15 cm"},

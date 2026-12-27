@@ -45,6 +45,13 @@ const sections = {
     intro: 'Busca una esfera para colgar del árbol, un pino de sobremesa o una placa para la puerta. Gira las figuras para ver la escena dentro de la esfera y el relieve de las letras.',
     description: 'Decora el árbol y la mesa con esferas, letreros y figuras navideñas impresas en 3D. Compra el adorno o descarga el diseño. Envíos a toda Colombia.',
   },
+  ecosistemas: {
+    card: 'Ecosistemas',
+    heading: 'Ecosistemas en miniatura',
+    title: 'Ecosistemas y dioramas en miniatura impresos en 3D',
+    intro: 'Sigue a los gatos entre estanterías, levanta la tapa del cofre o gira la rueda del molino. Elige tu maqueta armada o descarga los archivos 3MF con su guía ilustrada.',
+    description: 'Seis maquetas con piezas móviles, desde una biblioteca con piano hasta un bosque de setas. Pídelas armadas o descarga los 3MF para imprimir en casa.',
+  },
   accesorios: {
     card: 'Accesorios',
     heading: 'Accesorios impresos en 3D',
@@ -99,6 +106,17 @@ export function accessoryGroup(piece) {
 
 function relatedTerms(piece, section) {
   const key = piece.model?.split('/').pop() || '';
+  if (section?.slug === 'ecosistemas') {
+    const details = {
+      'pasaje-de-los-gatos': 'book nook librería biblioteca libros gato gatitos cajones ventilador pasadizo',
+      'biblioteca-del-vals': 'piano de cola escaleras música cajón librería libros',
+      'bosque-de-amatista': 'hongos setas joyero alhajero cristales tronco',
+      'arrecife-del-nautilo': 'mar océano tesoro cofre pulpo tortuga peces corales concha',
+      'molino-de-los-cerezos': 'japón japonés japonesa sakura puente rueda giratoria estanque koi',
+      'invernadero-de-colibries': 'pabellón aves pájaros colibrí fuente jardín flores orquídeas',
+    };
+    return 'miniatura maqueta diorama piezas móviles 3mf ' + (details[key] || '');
+  }
   if (section?.slug === 'accesorios') {
     const group = accessoryGroup(piece);
     if (group === 'Celulares') return 'soportes portacelulares celulares teléfonos móviles';

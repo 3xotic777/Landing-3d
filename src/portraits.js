@@ -8,6 +8,7 @@ const portraits = [
   ['giro/mano-anillos', 'mano-anillos', 'joyas'],
   ['giro/spider-man-con-audifonos', 'spider-man-con-audifonos', 'personajes'],
   ['coleccion/esfera-navidena', 'esfera-navidena', 'navidad'],
+  ['giro/pasaje-de-los-gatos', 'pasaje-de-los-gatos', 'ecosistemas'],
   ['giro/portacelular-bonsai', 'portacelular-bonsai', 'accesorios'],
   ['giro/link-bosque', 'link-bosque', 'videojuegos'],
   ['giro/escuadra-ranurada', 'escuadra-ranurada', 'ingenieria'],

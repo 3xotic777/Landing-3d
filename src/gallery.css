@@ -203,6 +203,11 @@
   --room: #29413c;
   --glow: #556f61;
 }
+.collection-poster[data-art='ecosistemas'] {
+  --room: #163632;
+  --glow: #736c43;
+  --letter: #fff1cd;
+}
 .collection-poster[data-art='accesorios'] {
   --room: #183d3e;
   --glow: #527d71;

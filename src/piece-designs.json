@@ -1,4 +1,294 @@
 {
+  "pasaje-de-los-gatos": {
+    "name": "Nogal y musgo",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Dos gavetas del fichero de nogal que se deslizan bajo Tiza",
+    "detailLabel": "Abrir gavetas",
+    "mechanism": {
+      "label": "Abrir",
+      "loop": false
+    },
+    "inks": [
+      [
+        "Cacao",
+        "#473128",
+        "Tronco y libreros"
+      ],
+      [
+        "Oliva",
+        "#636440",
+        "Cubierta con vetas"
+      ],
+      [
+        "Pergamino",
+        "#F3DBB6",
+        "Cantos de los libros"
+      ],
+      [
+        "Nieve",
+        "#FFF8E6",
+        "Pelaje de Tiza"
+      ],
+      [
+        "Cobre",
+        "#C89247",
+        "Jaula y tiradores"
+      ],
+      [
+        "Calabaza",
+        "#D47935",
+        "Pelaje de Ámbar"
+      ],
+      [
+        "Musgo",
+        "#65843A",
+        "Hojas y enredaderas"
+      ]
+    ],
+    "studio": true,
+    "note": "Maqueta armada y pintada a mano. Desliza cada gaveta por su tirador. Las aspas en forma de hoja giran a mano bajo la claraboya."
+  },
+  "biblioteca-del-vals": {
+    "name": "Nogal oscuro y latón",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Tapa del piano y cajón de la base al abrirse bajo la galería",
+    "detailLabel": "Abrir piano",
+    "mechanism": {
+      "label": "Abrir",
+      "loop": false
+    },
+    "inks": [
+      [
+        "Nogal",
+        "#2C1C1A",
+        "Anaqueles y arcada"
+      ],
+      [
+        "Caoba",
+        "#5C352B",
+        "Parqué y barandas"
+      ],
+      [
+        "Ébano",
+        "#17131A",
+        "Piano de cola"
+      ],
+      [
+        "Latón",
+        "#C48A44",
+        "Luminarias y pomo"
+      ],
+      [
+        "Borgoña",
+        "#7E2834",
+        "Alfombra y banqueta"
+      ],
+      [
+        "Marfil",
+        "#F1D9AD",
+        "Partitura y teclas"
+      ],
+      [
+        "Petróleo",
+        "#185456",
+        "Linterna y cubiertas"
+      ]
+    ],
+    "studio": true,
+    "note": "Maqueta armada y pintada a mano. Quita el puntal antes de bajar la tapa. Puedes guardarlo en el cajón del zócalo."
+  },
+  "bosque-de-amatista": {
+    "name": "Malva y corteza",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Sombrero de la seta delantera al levantarse sobre el alhajero",
+    "detailLabel": "Ver alhajero",
+    "mechanism": {
+      "label": "Abrir",
+      "loop": false
+    },
+    "inks": [
+      [
+        "Corteza",
+        "#39252A",
+        "Tronco y raíces"
+      ],
+      [
+        "Oliva",
+        "#52763E",
+        "Musgo"
+      ],
+      [
+        "Orquídea",
+        "#BE78DB",
+        "Sombreros"
+      ],
+      [
+        "Marfil",
+        "#F7E7DB",
+        "Motas y pétalos"
+      ],
+      [
+        "Lila",
+        "#D9B2FC",
+        "Cristales"
+      ],
+      [
+        "Fucsia",
+        "#B64285",
+        "Racimos de flores"
+      ]
+    ],
+    "studio": true,
+    "note": "Maqueta armada y pintada a mano. Para abrir el alhajero, levanta el sombrero unos 15 mm y acércalo hacia ti."
+  },
+  "arrecife-del-nautilo": {
+    "name": "Nácar y coral",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Tapa del cofre al girar sobre su bisagra entre el pulpo y la perla",
+    "detailLabel": "Abrir cofre",
+    "mechanism": {
+      "label": "Abrir",
+      "loop": false
+    },
+    "inks": [
+      [
+        "Petróleo",
+        "#165862",
+        "Algas y roca"
+      ],
+      [
+        "Ocre",
+        "#DE993C",
+        "Arena y bisagra"
+      ],
+      [
+        "Nácar",
+        "#FFEBD2",
+        "Concha y ostra"
+      ],
+      [
+        "Coral",
+        "#E75549",
+        "Gorgonias y espiral"
+      ],
+      [
+        "Frambuesa",
+        "#B93F57",
+        "Pulpo"
+      ],
+      [
+        "Verde mar",
+        "#638056",
+        "Caparazón de la tortuga"
+      ]
+    ],
+    "studio": true,
+    "note": "Maqueta armada y pintada a mano. Guía la tapa del cofre con un dedo al abrir y cerrar. La bisagra gira unos 100°."
+  },
+  "molino-de-los-cerezos": {
+    "name": "Cerezo en primavera",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Rueda de paletas del molino en movimiento detrás del puente",
+    "detailLabel": "Girar rueda",
+    "mechanism": {
+      "label": "Girar",
+      "loop": true
+    },
+    "inks": [
+      [
+        "Nogal",
+        "#482D28",
+        "Molino y ramas"
+      ],
+      [
+        "Jade",
+        "#3C7562",
+        "Estanque y tejas"
+      ],
+      [
+        "Marfil",
+        "#FFE5B7",
+        "Ventanas y grulla"
+      ],
+      [
+        "Sakura",
+        "#F590AB",
+        "Flores del cerezo"
+      ],
+      [
+        "Bermellón",
+        "#C33127",
+        "Puente y galería"
+      ],
+      [
+        "Azabache",
+        "#202737",
+        "Cumbreras"
+      ],
+      [
+        "Naranja",
+        "#EF8530",
+        "Carpas"
+      ]
+    ],
+    "studio": true,
+    "note": "Maqueta armada y pintada a mano. Gira la rueda en seco desde una paleta. El agua del estanque y la cascada está esculpida en la pieza."
+  },
+  "invernadero-de-colibries": {
+    "name": "Cobre y bugambilia",
+    "defaultDesign": true,
+    "mobileSheet": true,
+    "detailView": "Colibríes en su rama giratoria alrededor de la flor de coral",
+    "detailLabel": "Girar aves",
+    "mechanism": {
+      "label": "Girar",
+      "loop": true
+    },
+    "inks": [
+      [
+        "Jade",
+        "#126764",
+        "Pilares y barandas"
+      ],
+      [
+        "Cobre",
+        "#C48951",
+        "Arcos y remate"
+      ],
+      [
+        "Caliza",
+        "#F1DEC6",
+        "Fuente y mosaicos"
+      ],
+      [
+        "Bugambilia",
+        "#DB427B",
+        "Orquídeas"
+      ],
+      [
+        "Esmeralda",
+        "#12806F",
+        "Plumaje verde"
+      ],
+      [
+        "Zafiro",
+        "#165582",
+        "Alas y pecho azul"
+      ],
+      [
+        "Limón",
+        "#B7C55B",
+        "Brotes y helechos"
+      ]
+    ],
+    "studio": true,
+    "note": "Maqueta armada y pintada a mano. Mueve el centro de la rama para girar las dos aves juntas. Evita tirar de los picos o de las alas."
+  },
   "spider-man-con-audifonos": {
     "name": "Pulso urbano",
     "defaultDesign": true,

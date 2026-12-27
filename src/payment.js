@@ -25,6 +25,7 @@ const reference = query.get('pedido');
 const keyFor = id => 'capa:acceso:' + id;
 const lastPurchase = id => 'capa:compra:' + id;
 const receiptKey = id => 'capa:productos:' + id;
+const kitNote = 'Cada maqueta incluye tres opciones de proyectos 3MF para SPARKX i7, una guía ilustrada y dos pruebas de ajuste. Elige entre marfil, cuatro colores con CFS o un color por tanda. Los detalles finos se pintan a mano.';
 const projectNote = 'Cada ZIP incluye el STL, una guía y dos proyectos 3MF para SPARKX i7, uno en marfil y otro a cuatro colores. También incluye una prueba del CFS. El acabado de la foto requiere pintura a mano.';
 const help = text => {
   const link = new URL(whatsapp);
@@ -132,9 +133,11 @@ async function prepare() {
     $('archive').textContent = basket.digital === 1 ? '1 archivo 3D' : basket.digital + ' archivos 3D';
     const projects = basket.lines.filter(isFile).map(line => data.pieces.find(p => p.id === line.pieceId))
       .filter(p => fileFor(p)?.projects);
-    const note = projects.length
-      ? projects.map(p => p.title).join(' · ') + '. ' + projectNote
-      : 'Cada diseño incluye un ZIP con el modelo y la guía de impresión.';
+    const notes = [true, false].flatMap(kit => {
+      const titles = projects.filter(p => Boolean(fileFor(p).kit) === kit).map(p => p.title);
+      return titles.length ? [titles.join(' · ') + '. ' + (kit ? kitNote : projectNote)] : [];
+    });
+    const note = notes.join(' ') || 'Cada diseño incluye un ZIP con el modelo y la guía de impresión.';
     $('format-note').textContent = note +
       (digital ? ' Descarga sin gastos de envío.' : ' El envío solo corresponde a las piezas impresas.');
   }
@@ -146,7 +149,7 @@ async function prepare() {
         $('previous').hidden = false;
       }
     } catch { /* Private browsing may prevent access to prior purchases. */ }
-    $('format-note').textContent = file.projects ? projectNote
+    $('format-note').textContent = file.kit ? kitNote : file.projects ? projectNote
       : file.format === 'STL' ? 'Incluye geometría sin color y una guía de impresión.'
       : 'Incluye STL sin color, 3MF con materiales y una guía de impresión.';
     $('archive').textContent = 'ZIP · ' + file.format + ' · ' +

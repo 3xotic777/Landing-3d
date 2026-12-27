@@ -13,6 +13,7 @@ import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
 import { mountCart } from './cart-shop.js';
 import { mountKeychains } from './siesta-shop.js';
+import { showKitPreview } from './kit-preview.js';
 import { mountReviews } from './reviews.js';
 
 const $ = (id) => document.getElementById(id);
@@ -205,12 +206,20 @@ export function mountGallery(openDetail) {
       $('figure-note').textContent = 'Pieza impresa en blanco, sin pintar. Puedes darle tu propio acabado.';
     $('stage-category').textContent = 'Cargando la figura…';
     try {
-      if (!(await display.open(stageView, piece.model, { colors: hexColors(finish), design: finish.design, pose }))) return;
+      const onMechanism = showing => {
+        $('stage-category').textContent = showing ? 'Mecanismo' : 'Vista 360°';
+        $('figure-hint').textContent = showing
+          ? (finish.design?.mechanism?.loop ? 'Desliza para girar el mecanismo' : 'Desliza para abrir y cerrar')
+          : 'Arrastra para girar';
+      };
+      if (!(await display.open(stageView, piece.model, {
+        colors: hexColors(finish), design: finish.design, pose, onMechanism,
+      }))) return;
       stagePhoto.hidden = true;
       stageView.classList.remove('loading-model');
       $('stage-category').textContent = finish.design?.painted ? 'Referencia · 360°'
         : piece.model.startsWith('despiece/') ? 'Despiece · 360°' : 'Vista 360°';
-      $('figure-hint').textContent = 'Arrastra para girar';
+      $('figure-hint').textContent = finish.design?.mechanism ? 'Arrastra o usa el deslizador' : 'Arrastra para girar';
     } catch {
       showPhoto(piece, true);
     }
@@ -272,6 +281,7 @@ export function mountGallery(openDetail) {
     }
     $('feature-description').textContent = piece.description;
     reviews.show(piece);
+    showKitPreview(piece);
     document.querySelector('.drawing-quote').hidden = !isEngineering(piece);
     $('stage-page').textContent = pad(index + 1) + ' / ' + pad(results.length);
     for (const [direction, offset] of [['prev', -1], ['next', 1]]) {
