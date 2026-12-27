@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { load } from 'cheerio/slim';
 import sharp from 'sharp';
 import { withPaths } from '../src/catalog-paths.js';
 import { catalogSearch } from '../src/collections.js';
@@ -7,7 +8,7 @@ import { designFor, pieceKey } from '../src/finishes.js';
 import { imageAlt, initialQuote } from '../src/catalog-media.js';
 import { fileFor, resolveItem, totals } from '../src/purchase.js';
 import { encodeCart, decodeCart, resolveCart } from '../src/cart.js';
-import { sitemap } from '../server/pages.js';
+import { homeWithLinks, sitemap } from '../server/pages.js';
 import copy from '../server/product-copy.json' with { type: 'json' };
 import files from '../src/print-files.json' with { type: 'json' };
 
@@ -22,6 +23,17 @@ const catalog = withPaths({
     model: 'giro/' + key, title: copy[key].name, id: files[key].id, section_id: 'p',
     images: ['', '-perfil', '-reverso', '-detalle'].map(x => '/media/' + key + x + '.webp'),
   })),
+});
+
+test('Spider-Man con audífonos ilustra la tarjeta de Personajes aunque Paimon aparezca antes', () => {
+  const paimon = { section_id: 'p', title: 'Paimon', model: 'coleccion/figura-anime', images: ['/media/figura-anime.webp'] };
+  const data = { ...catalog, pieces: [paimon, ...catalog.pieces] };
+  const $ = load(homeWithLinks('<div id="collection-wall"></div>', data));
+  const card = $('#collection-wall a[href="/personajes/"][data-art="personajes"]');
+  assert.equal(card.find('img').attr('src'), '/media/spider-man-con-audifonos.webp');
+  assert.match(card.find('img').attr('alt'), /Spider-Man con audífonos/);
+  assert.equal(card.find('.poster-credit').text(), 'Spider-Man con audífonos');
+  assert.equal(card.find('.poster-count').text(), '4 piezas');
 });
 
 test('Las tres figuras aparecen por nombre, personaje y URL canónica', () => {

@@ -6,7 +6,7 @@ const portraits = [
   ['giro/escudo-millonarios', 'escudo-millonarios', 'futbol'],
   ['dragon-cristal', 'dragon-cristal', 'cristal'],
   ['giro/mano-anillos', 'mano-anillos', 'joyas'],
-  ['coleccion/figura-anime', 'figura-anime', 'personajes'],
+  ['giro/spider-man-con-audifonos', 'spider-man-con-audifonos', 'personajes'],
   ['coleccion/esfera-navidena', 'esfera-navidena', 'navidad'],
   ['giro/portacelular-bonsai', 'portacelular-bonsai', 'accesorios'],
   ['giro/link-bosque', 'link-bosque', 'videojuegos'],

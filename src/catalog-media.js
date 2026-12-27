@@ -21,6 +21,8 @@ export function imageAlt(piece, path = coverImage(piece)) {
 
 export function posterImage(cover, art) {
   const src = coverImage(cover);
+  // Spider-Man's product image already has a transparent background.
+  if (art === 'personajes') return src;
   return art && src === imageUrl(cover.images[0]) ? portraitUrl(art) : src;
 }
 
