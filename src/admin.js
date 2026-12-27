@@ -4,12 +4,14 @@ import { orderPanel } from './order-panel.js';
 import { reviewPanel } from './review-panel.js';
 import './admin.css';
 import { pricePanel } from './price-panel.js';
+import { sectionForm, sectionPanel, notifySections } from './section-panel.js';
 icons();
 const $ = (id) => document.getElementById(id);
 const orders = orderPanel();
 let sections = [],
   pieces = [],
   editing,
+  sectionEdit,
   photoRows = [],
   busy = false,
   sessionUser;
@@ -26,7 +28,7 @@ function explain(err) {
   if (err?.code === '23514') return 'Comprueba los precios, el descuento y las fechas.';
   if (err?.code === '42501')
     return 'Tu cuenta no tiene permiso para realizar este cambio.';
-  if (err?.code === 'conflict')
+  if (err?.code === 'conflict' || err?.code === '40001')
     return 'Estos datos cambiaron. Vuelve a abrir el editor para ver la versión actual.';
   if (err?.code === 'invalid_credentials')
     return 'Revisa el correo y la contraseña.';
@@ -49,7 +51,8 @@ const button = (label, fn, cls = 'soft') => {
 };
 const pricing = pricePanel({ refresh, message, explain, button, conflict });
 const reviews = reviewPanel({ button, explain, conflict });
-const routes = { prices: 'precios', promotions: 'promociones', orders: 'pedidos', reviews: 'resenas' };
+const collections = sectionPanel({ button, editor, removeRow, refresh, message, explain });
+const routes = { prices: 'precios', promotions: 'promociones', sections: 'secciones', orders: 'pedidos', reviews: 'resenas' };
 const currentTab = () => Object.keys(routes).find(key => '#' + routes[key] === location.hash) || 'pieces';
 function tab(name) {
   for (const key of ['pieces', 'prices', 'promotions', 'sections', 'orders', 'reviews', 'account'])
@@ -70,55 +73,44 @@ document
   .querySelectorAll('[data-tab]')
   .forEach((n) => (n.onclick = () => {
     const name = n.dataset.tab;
+    if (name !== 'sections' && !collections.leave()) return;
     const url = new URL(location.href);
     url.hash = routes[name] || '';
     history.replaceState(history.state, '', url);
     tab(name);
   }));
 window.addEventListener('hashchange', () => {
-  if (!$('workspace').hidden) tab(currentTab());
-});
-function list(container, rows, kind) {
-  container.replaceChildren();
-  if (!rows.length) {
-    container.append(
-      el(
-        'p',
-        'empty',
-        kind === 'piece'
-          ? 'Crea la primera pieza del catálogo.'
-          : 'Crea una sección para organizar las piezas.',
-      ),
-    );
+  if (currentTab() !== 'sections' && !collections.leave()) {
+    history.replaceState(history.state, '', '#secciones');
     return;
   }
-  for (const row of rows) {
+  if (!$('workspace').hidden) tab(currentTab());
+});
+function listPieces() {
+  const container = $('piece-list');
+  container.replaceChildren();
+  if (!pieces.length) {
+    container.append(el('p', 'empty', 'Crea la primera pieza del catálogo.'));
+    return;
+  }
+  for (const row of pieces) {
     const div = el('div', 'admin-row'),
       info = el('div', 'row-title'),
       group = el('div'),
       actions = el('div', 'row-actions');
-    if (kind === 'piece') {
-      const img = el('img');
-      img.src = imageUrl(row.images[0]);
-      img.alt = '';
-      img.loading = 'lazy';
-      info.append(img);
-      group.append(
-        el('strong', '', row.title),
-        el('small', '', sections.find((s) => s.id === row.section_id)?.name),
-      );
-    } else {
-      const amount = pieces.filter((p) => p.section_id === row.id).length;
-      group.append(
-        el('strong', '', row.name),
-        el('small', '', amount + ' ' + (amount === 1 ? 'pieza' : 'piezas')),
-      );
-    }
-    info.append(group);
-    if (kind === 'piece') actions.append(button('Precios', () => pricing.edit(row)));
+    const img = el('img');
+    img.src = imageUrl(row.images[0]);
+    img.alt = '';
+    img.loading = 'lazy';
+    group.append(
+      el('strong', '', row.title),
+      el('small', '', sections.find((s) => s.id === row.section_id)?.name),
+    );
+    info.append(img, group);
     actions.append(
-      button('Editar', () => editor(kind, row)),
-      button('Eliminar', () => removeRow(kind, row), 'soft danger'),
+      button('Precios', () => pricing.edit(row)),
+      button('Editar', () => editor('piece', row)),
+      button('Eliminar', () => removeRow('piece', row), 'soft danger'),
     );
     div.append(info, actions);
     container.append(div);
@@ -128,8 +120,8 @@ async function refresh() {
   const data = await catalog();
   ({ sections, pieces } = data);
   pricing.update(data);
-  list($('piece-list'), pieces, 'piece');
-  list($('section-list'), sections, 'section');
+  listPieces();
+  collections.update(data);
 }
 async function entry() {
   $('initial').hidden = false;
@@ -191,6 +183,7 @@ $('login-form').onsubmit = async (event) => {
   }
 };
 $('logout').onclick = async () => {
+  if (!collections.leave()) return;
   const { error } = await db.auth.signOut({ scope: 'local' });
   if (error) {
     message('notice', explain(error), true);
@@ -270,18 +263,20 @@ function redrawPhotos() {
   });
 }
 function editor(kind, row = null) {
+  if (busy) return;
   if (kind === 'piece' && !sections.length) {
     message('notice', 'Crea una sección antes de añadir una pieza.', true);
     return;
   }
   clearPhotos();
   editing = { kind, row, id: row?.id || crypto.randomUUID() };
+  dlg.classList.toggle('section-dialog', kind === 'section');
   $('edit-fields').replaceChildren();
   message('edit-error');
   $('edit-heading').textContent = row
     ? kind === 'piece'
       ? 'Editar pieza'
-      : 'Editar sección'
+      : 'Editar ' + row.name
     : kind === 'piece'
       ? 'Nueva pieza'
       : 'Nueva sección';
@@ -293,7 +288,12 @@ function editor(kind, row = null) {
   );
   name.required = true;
   name.maxLength = kind === 'piece' ? 110 : 70;
-  if (kind === 'piece') {
+  if (kind === 'section') {
+    sectionEdit = sectionForm({
+      row, name, message, allowed,
+      pieces: pieces.filter(p => p.section_id === row?.id),
+    });
+  } else {
     const select = field('section', 'Sección', 'select');
     for (const s of sections) select.add(new Option(s.name, s.id));
     select.value = row?.section_id ?? sections[0].id;
@@ -376,20 +376,17 @@ function editor(kind, row = null) {
         photoRows.push({ file, preview: URL.createObjectURL(file) });
       redrawPhotos();
     };
+    const pos = field('position', 'Orden en el catálogo', 'input', row?.position ?? 100);
+    pos.type = 'number';
+    pos.required = true;
+    pos.min = '0';
+    pos.max = '99999';
   }
-  const pos = field(
-    'position',
-    'Orden en el catálogo',
-    'input',
-    row?.position ?? 100,
-  );
-  pos.type = 'number';
-  pos.required = true;
-  pos.min = '0';
-  pos.max = '99999';
   dlg.showModal();
+  dlg.scrollTop = 0;
+  $('edit-fields').scrollTop = 0;
   document.body.classList.add('modal-open');
-  name.focus();
+  (kind === 'section' && row ? $('edit-fields').querySelector('[name=card_title]') : name).focus({ preventScroll: true });
 }
 const allowed = {
   'image/jpeg': 'jpg',
@@ -397,6 +394,15 @@ const allowed = {
   'image/webp': 'webp',
   'image/avif': 'avif',
 };
+async function uploadPhoto(file, uploaded) {
+  const path = 'uploads/' + crypto.randomUUID() + '.' + allowed[file.type];
+  uploaded.push(path);
+  const { error } = await db.storage.from('catalogo').upload(path, file, {
+    contentType: file.type, cacheControl: '31536000',
+  });
+  if (error) throw error;
+  return path;
+}
 async function clean(paths) {
   const stored = paths.filter(isStoredModel);
   if (stored.length) {
@@ -413,17 +419,17 @@ async function clean(paths) {
     )
       return false;
   }
-  // A repeated save or shared photo must keep any object still referenced by a piece.
+  // A repeated save or shared photo must keep any object still in use.
   const candidates = [
     ...new Set(paths.filter((p) => p?.startsWith('uploads/'))),
   ];
   if (!candidates.length) return true;
-  const { data, error } = await db
-    .from('catalog_pieces')
-    .select('images')
-    .overlaps('images', candidates);
-  if (error) return false;
-  const referenced = new Set(data.flatMap((p) => p.images)),
+  const [photos, covers] = await Promise.all([
+    db.from('catalog_pieces').select('images').overlaps('images', candidates),
+    db.from('catalog_sections').select('cover_path').in('cover_path', candidates),
+  ]);
+  if (photos.error || covers.error) return false;
+  const referenced = new Set([...photos.data.flatMap(p => p.images), ...covers.data.map(s => s.cover_path)]),
     unused = candidates.filter((p) => !referenced.has(p));
   if (!unused.length) return true;
   return !(await db.storage.from('catalogo').remove(unused)).error;
@@ -452,7 +458,8 @@ async function removeRow(kind, row) {
       .select('id');
     if (error) throw error;
     if (!data.length) throw conflict();
-    const cleaned = await clean([...(row.images || []), row.model]);
+    if (kind === 'section') notifySections();
+    const cleaned = await clean([...(row.images || []), row.model, row.cover_path]);
     await refresh();
     message(
       'notice',
@@ -477,6 +484,10 @@ dlg.addEventListener('cancel', (e) => {
 });
 dlg.addEventListener('close', () => {
   clearPhotos();
+  sectionEdit?.release();
+  sectionEdit = null;
+  $('edit-fields').oninput = null;
+  $('edit-fields').replaceChildren();
   document.body.classList.remove('modal-open');
 });
 $('edit-form').onsubmit = async (event) => {
@@ -492,9 +503,22 @@ $('edit-form').onsubmit = async (event) => {
   try {
     const name = $('f-name').value.trim();
     if (!name) throw invalid('Escribe un nombre.');
-    const values = { position: Number($('f-position').value) };
-    if (kind === 'section') values.name = name;
-    else {
+    const values = {};
+    if (kind === 'section') {
+      if (row && name !== row.name && !confirm('Cambiar el nombre interno modifica los enlaces y puede afectar las opciones de compra. ¿Continuar?')) {
+        message('edit-error');
+        return;
+      }
+      Object.assign(values, sectionEdit.values(), { name });
+      if (!row) values.position = Math.max(0, ...sections.map(s => s.position)) + 1;
+      if (sectionEdit.file) {
+        const img = new Image();
+        img.src = sectionEdit.previewUrl;
+        try { await img.decode(); } catch { throw invalid('No se pudo leer la imagen. Elige otra portada.'); }
+        values.cover_path = await uploadPhoto(sectionEdit.file, uploaded);
+      }
+    } else {
+      values.position = Number($('f-position').value);
       if (!photoRows.length) throw invalid('Añade al menos una imagen.');
       const source = $('f-source').value.trim();
       if (source && !/^https:\/\/studio\.tripo3d\.ai\//i.test(source))
@@ -538,17 +562,7 @@ $('edit-form').onsubmit = async (event) => {
           values.images.push(photo.path);
           continue;
         }
-        const path =
-          'uploads/' + crypto.randomUUID() + '.' + allowed[photo.file.type];
-        uploaded.push(path);
-        const result = await db.storage
-          .from('catalogo')
-          .upload(path, photo.file, {
-            contentType: photo.file.type,
-            cacheControl: '31536000',
-          });
-        if (result.error) throw result.error;
-        values.images.push(path);
+        values.images.push(await uploadPhoto(photo.file, uploaded));
       }
     }
     const table = db.from(
@@ -561,10 +575,12 @@ $('edit-form').onsubmit = async (event) => {
     if (error) throw error;
     if (!data.length) throw conflict();
     saved = true;
+    if (kind === 'section') notifySections();
     const cleaned = await clean([
       ...(row?.images || []).filter((path) => !values.images?.includes(path)),
+      row?.cover_path !== values.cover_path ? row?.cover_path : null,
       row?.model !== values.model ? row?.model : null,
-    ]);
+    ]).catch(() => false);
     dlg.close();
     await refresh();
     message(
@@ -575,12 +591,14 @@ $('edit-form').onsubmit = async (event) => {
     );
   } catch (err) {
     if (!saved) await clean(uploaded).catch(() => false);
-    if (err.code === 'conflict') await refresh().catch(() => {});
+    if (err.code === 'conflict' || err.code === '40001') await refresh().catch(() => {});
     message(
       dlg.open ? 'edit-error' : 'notice',
       saved
         ? 'El cambio se guardó. Recarga el panel para verlo.'
-        : explain(err),
+        : kind === 'section' && err.code === '23514'
+          ? 'Revisa la imagen y la longitud de los textos de la sección.'
+          : explain(err),
       true,
     );
   } finally {

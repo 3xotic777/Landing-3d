@@ -13,6 +13,8 @@ export function imageUrl(path) {
 }
 export const promotionQuery = db => db.from('catalog_promotions').select('*')
   .order('created_at', { ascending: false }).order('id');
+export const sectionQuery = db => db.from('catalog_sections').select('*')
+  .order('position').order('name').order('id');
 
 // Keep one copy of the campaigns in the server snapshot, even for a site-wide sale.
 export function bindPromotions(data) {
@@ -22,12 +24,7 @@ export function bindPromotions(data) {
 
 export async function queryCatalog(db) {
   const [sections, pieces, promotions] = await Promise.all([
-    db
-      .from('catalog_sections')
-      .select('*')
-      .order('position')
-      .order('name')
-      .order('id'),
+    sectionQuery(db),
     db
       .from('catalog_pieces')
       .select('*')

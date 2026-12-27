@@ -98,11 +98,19 @@
           <div id="promo-list"></div>
         </section>
         <section id="sections" hidden>
-          <div class="admin-toolbar">
+          <div class="admin-toolbar section-toolbar">
             <h2>Secciones</h2>
-            <button class="button dark" id="add-section">Nueva sección</button>
+            <button class="button mint" id="add-section">Nueva sección</button>
           </div>
-          <div id="section-list" class="admin-list"></div>
+          <p class="order-hint">Arrastra las secciones o usa las flechas para cambiar su orden en la tienda. En «Editar» puedes cambiar la portada y los textos.</p>
+          <fieldset id="section-order" aria-label="Orden de las colecciones">
+            <ol id="section-list"></ol>
+            <div id="order-changes" hidden>
+              <span id="order-progress" role="status"></span>
+              <button id="reset-order" class="soft">Descartar</button>
+              <button id="save-order" class="button mint">Guardar orden</button>
+            </div>
+          </fieldset>
         </section>
         <section id="orders" hidden>
           <div class="admin-toolbar">
@@ -159,6 +167,41 @@
       </section>
       <p id="initial" role="status">Comprobando acceso…</p>
     </main>
+    <template id="section-template">
+      <div class="section-layout">
+        <div class="section-sample">
+          <h3>Vista previa</h3>
+          <div class="collection-wall" id="section-preview"></div>
+          <p class="hint" id="section-link"></p>
+          <button type="button" class="section-restore" id="reset-section">Restaurar portada y textos originales</button>
+        </div>
+        <div class="section-content">
+          <div id="section-identity"></div>
+          <h3>Tarjeta de inicio</h3>
+          <label>Título de la tarjeta<input name="card_title" maxlength="48" /></label>
+          <label>Subtítulo<input name="card_caption" maxlength="100" /></label>
+          <label>Imagen de portada<select id="section-cover"></select></label>
+          <div class="section-upload">
+            <button type="button" id="choose-cover" class="soft">Subir imagen</button>
+            <input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp,image/avif" hidden />
+            <span class="hint">JPG, PNG, WebP o AVIF de hasta 8 MB.</span>
+          </div>
+          <label>Texto alternativo de la imagen<textarea name="cover_alt" rows="2" maxlength="160"></textarea></label>
+          <h3>Página de la colección</h3>
+          <label>Encabezado<input name="page_heading" maxlength="120" /></label>
+          <label>Descripción<textarea name="page_intro" rows="4" maxlength="800"></textarea></label>
+          <details>
+            <summary>Buscadores y redes sociales</summary>
+            <label>Título para buscadores<input name="seo_title" maxlength="100" /></label>
+            <label>Descripción para compartir<textarea name="seo_description" rows="3" maxlength="240"></textarea></label>
+          </details>
+          <details id="section-settings">
+            <summary>Nombre interno y enlace</summary>
+            <p class="hint">Cambiar el nombre interno modifica el enlace de la colección y sus productos. Para cambiar el texto visible, edita el título y el encabezado.</p>
+          </details>
+        </div>
+      </div>
+    </template>
     <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-heading">
       <form id="edit-form">
         <div class="editor-head">

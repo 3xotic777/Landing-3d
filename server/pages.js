@@ -3,9 +3,8 @@ import { imageUrl } from '../src/catalog-data.js';
 import { piecePath, sectionPath } from '../src/catalog-paths.js';
 import { colorLabel, designFor, designLabel, initialFinish, pieceKey, quoteFor } from '../src/finishes.js';
 import { fileFor, fileOffer } from '../src/purchase.js';
-import { collectionPanorama, portraitOf } from '../src/portraits.js';
-import { collectionCopy } from '../src/collections.js';
-import { alternateSale, coverImage, imageAlt, initialQuote, posterImage, saleInfo, tileInfo } from '../src/catalog-media.js';
+import { collectionCopy, sectionName } from '../src/collections.js';
+import { alternateSale, coverImage, imageAlt, initialQuote, sectionPoster, saleInfo, tileInfo } from '../src/catalog-media.js';
 import { selectionFields, workshopPolicy } from '../src/product-offer.js';
 import { reviewFields, reviewRows, reviewSummary } from '../src/review-data.js';
 import productCopy from './product-copy.json' with { type: 'json' };
@@ -97,22 +96,22 @@ export function homeWithLinks(html, data) {
   const wall = $('#collection-wall').empty();
   for (const section of data.sections) {
     const pieces = inCollection(data, section);
-    const cover = pieces.find(portraitOf) || pieces[0];
-    if (!cover) continue;
-    const art = portraitOf(cover);
+    const poster = sectionPoster(section, pieces);
+    if (!poster.src) continue;
     const card = $('<a class="collection-poster"></a>')
-      .attr('href', sectionPath(section)).attr('data-art', art || 'photo');
-    const panorama = collectionPanorama(art, pieces);
+      .attr('href', sectionPath(section)).attr('data-art', poster.art);
+    if (poster.edited) card.attr('data-edited', '');
     const image = $('<img class="poster-art" loading="lazy" decoding="async">')
-      .attr('src', posterImage(cover, art)).attr('alt', imageAlt(cover));
-    if (panorama) {
-      const source = $('<source>').attr('media', panorama.media).attr('srcset', panorama.src);
+      .attr('src', poster.src).attr('alt', poster.alt);
+    if (poster.panorama) {
+      const source = $('<source>').attr('media', poster.panorama.media).attr('srcset', poster.panorama.src);
       card.append($('<picture></picture>').append(source, image));
     } else card.append(image);
     const top = $('<div class="poster-top"><span class="poster-count"></span><span class="poster-arrow" data-icon="upRight"></span></div>');
     top.find('.poster-count').text(pieces.length + (pieces.length === 1 ? ' pieza' : ' piezas'));
     const caption = $('<div class="poster-caption"></div>')
-      .append($('<h3></h3>').text(collectionCopy(section).card), $('<span class="poster-credit"></span>').text(art === 'llaveritos' ? 'Modo Siesta' : panorama?.caption || cover.title));
+      .append($('<h3></h3>').text(collectionCopy(section).card));
+    if (poster.caption) caption.append($('<span class="poster-credit"></span>').text(poster.caption));
     wall.append(card.append(top, caption));
   }
   addExamples($, data);
@@ -123,8 +122,9 @@ export function homeWithLinks(html, data) {
 function metadata($, section, pieces, piece, { title, description }, selection) {
   const path = piece ? piecePath(section, piece) : sectionPath(section);
   const url = absolute(path);
-  const cover = piece || pieces[0];
-  const photos = cover ? images(cover) : [];
+  const poster = !piece && sectionPoster(section, pieces);
+  const photos = piece ? images(piece) : poster.src ? [absolute(poster.src)] : [];
+  const label = sectionName(section);
   const pageTitle = title + ' | Capa a Capa 3D';
   $('title').text(pageTitle);
   $('link[rel=canonical]').attr('href', url);
@@ -133,10 +133,10 @@ function metadata($, section, pieces, piece, { title, description }, selection) 
   $('meta[property="og:title"]').attr('content', pageTitle);
   if (photos.length) {
     $('meta[property="og:image"]').attr('content', photos[0]);
-    $('meta[property="og:image:alt"]').attr('content', imageAlt(cover));
+    $('meta[property="og:image:alt"]').attr('content', piece ? imageAlt(piece) : poster.alt);
   }
   if (!pieces.length) $('meta[name=robots]').attr('content', 'noindex, follow');
-  const crumbs = [['Inicio', '/'], [section.name, sectionPath(section)]];
+  const crumbs = [['Inicio', '/'], [label, sectionPath(section)]];
   if (piece) crumbs.push([piece.title, path]);
   const product = piece && selection.quote.unitPrice;
   if (product) {
@@ -148,19 +148,20 @@ function metadata($, section, pieces, piece, { title, description }, selection) 
     '@type': 'Product', '@id': url + '#pieza', name: piece.title, url, sku: piece.id,
     brand: { '@type': 'Brand', name: 'Capa a Capa 3D' },
     manufacturer: { '@id': site + '/#taller' }, mpn: piece.id,
-    image: photos, category: section.name, description: piece.description || description,
+    image: photos, category: label, description: piece.description || description,
     size: selection.quote.size || undefined,
     ...selectionFields(url, selection.quote, selection.finish),
     ...reviewFields(selection.reviews),
   } : piece ? {
     '@type': 'Service', name: 'Impresión 3D de ' + piece.title, url,
-    category: section.name, description, image: photos,
+    category: label, description, image: photos,
     serviceType: 'Impresión 3D por encargo',
     serviceOutput: { '@type': 'Thing', name: piece.title, identifier: piece.id, image: photos },
     areaServed: { '@type': 'Country', name: 'Colombia' },
     provider: { '@id': site + '/#taller' },
   } : {
     '@type': 'CollectionPage', name: title, url, inLanguage: 'es-CO', description,
+    image: photos[0],
     mainEntity: { '@type': 'ItemList', numberOfItems: pieces.length,
       itemListElement: pieces.map((p, i) => ({
         '@type': 'ListItem', position: i + 1, name: p.title, url: absolute(piecePath(section, p)),
@@ -198,14 +199,14 @@ export function catalogPage(html, data, section, piece, reviews) {
   const trail = $('<nav class="catalog-trail" aria-label="Ruta del catálogo"><a id="back-collections" class="gallery-back" href="/#catalogo"><span data-icon="left"></span>Colecciones</a></nav>');
   if (piece) {
     $('#catalogo').attr('data-piece-id', piece.id);
-    trail.append('<span aria-hidden="true">/</span>', $('<a></a>').attr('href', sectionPath(section)).text(section.name));
+    trail.append('<span aria-hidden="true">/</span>', $('<a></a>').attr('href', sectionPath(section)).text(sectionName(section)));
   } else {
     $('#catalog-title').replaceWith('<h1 id="catalog-title" tabindex="-1"></h1>');
     $('.gallery-header').after($('<p class="collection-description"></p>').text(category.intro));
   }
   $('#back-collections').replaceWith(trail);
   trail.find('[data-icon]').html(icon('left'));
-  $('#catalog-title').text(piece ? section.name : category.heading).append('<span>.</span>');
+  $('#catalog-title').text(piece ? sectionName(section) : category.heading).append('<span>.</span>');
 
   // Real content and navigable links are available even before the 3D viewer loads.
   if (current) {

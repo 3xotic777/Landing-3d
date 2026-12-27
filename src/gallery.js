@@ -1,14 +1,15 @@
-import { catalog, el, icon, imageUrl } from './shared.js';
-import { sectionPath, piecePath } from './catalog-paths.js';
+import { catalog, db, el, icon, imageUrl } from './shared.js';
+import { sectionQuery } from './catalog-data.js';
+import { sectionPath, piecePath, withPaths } from './catalog-paths.js';
 import { hexColors, isStudioPhoto, mountFilaments, showQuote } from './filaments.js';
 import { designFor, engineeringSpec, initialFinish, isEngineering, pieceKey, white } from './finishes.js';
 import { studioPrint } from './turntable.js';
 import { createModelDisplay } from './model-display.js';
 import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
-import { collectionPanorama, portraitOf } from './portraits.js';
-import { accessoryGroup, catalogSearch, collectionCopy } from './collections.js';
-import { coverImage, imageAlt, posterImage, tileInfo } from './catalog-media.js';
+import { collectionPoster, pieceCount } from './section-poster.js';
+import { accessoryGroup, catalogSearch, collectionCopy, sectionName } from './collections.js';
+import { coverImage, imageAlt, tileInfo } from './catalog-media.js';
 import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
 import { mountCart } from './cart-shop.js';
@@ -18,47 +19,7 @@ import { mountReviews } from './reviews.js';
 
 const $ = (id) => document.getElementById(id);
 const modified = (event) => event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
-const pieceCount = (n) => n + (n === 1 ? ' pieza' : ' piezas');
 const pad = (n) => String(n).padStart(2, '0');
-
-function collectionPoster(section, pieces) {
-  const card = el('a', 'collection-poster');
-  const label = collectionCopy(section).card;
-  card.href = sectionPath(section);
-  card.setAttribute(
-    'aria-label',
-    label + ', ' + pieceCount(pieces.length),
-  );
-  const cover = pieces.find(portraitOf) || pieces[0];
-  const portrait = cover && portraitOf(cover);
-  const panorama = collectionPanorama(portrait, pieces);
-  card.dataset.art = portrait || (cover ? 'photo' : 'empty');
-  if (cover) {
-    const art = el('img', 'poster-art');
-    art.src = posterImage(cover, portrait);
-    art.loading = 'lazy';
-    art.decoding = 'async';
-    art.alt = imageAlt(cover);
-    if (panorama) {
-      const picture = el('picture');
-      const source = el('source');
-      source.media = panorama.media;
-      source.srcset = panorama.src;
-      picture.append(source, art);
-      card.append(picture);
-    } else card.append(art);
-  }
-  const top = el('div', 'poster-top');
-  top.append(el('span', 'poster-count', pieceCount(pieces.length)));
-  const arrow = el('span', 'poster-arrow');
-  arrow.innerHTML = icon('upRight');
-  top.append(arrow);
-  const caption = el('div', 'poster-caption');
-  caption.append(el('h3', '', label));
-  if (cover) caption.append(el('span', 'poster-credit', portrait === 'llaveritos' ? 'Modo Siesta' : panorama?.caption || cover.title));
-  card.append(top, caption);
-  return card;
-}
 
 export function mountGallery(openDetail) {
   const page = $('catalogo').dataset;
@@ -334,7 +295,7 @@ export function mountGallery(openDetail) {
   });
   $('open-piece').onclick = () => {
     const piece = results[selection];
-    openDetail(piece, categoryOf(piece)?.name || '', finish);
+    openDetail(piece, sectionName(categoryOf(piece)), finish);
   };
   $('retry-figure').onclick = () => siestaNumber(results[selection]) ? keychains.retry() : showViewer(results[selection]);
   $('piece-prev').onclick = () => step(-1);
@@ -399,8 +360,8 @@ export function mountGallery(openDetail) {
     $('back-collections').hidden = overview;
     const heading = query
       ? 'Resultados'
-      : section && !requestedKey ? collectionCopy(section).heading
-        : section?.name || (all ? 'Todas las piezas' : 'Colecciones');
+      : section ? (requestedKey ? sectionName(section) : collectionCopy(section).heading)
+        : all ? 'Todas las piezas' : 'Colecciones';
     $('catalog-title').replaceChildren(
       document.createTextNode(heading),
       el('span', '', '.'),
@@ -444,7 +405,7 @@ export function mountGallery(openDetail) {
       display.close();
       exhibit.hidden = true;
       const moved = pieces.find((piece) => piece.id === requestedKey);
-      const link = el('a', 'gallery-link', 'Ver ' + (moved?.title || section.name));
+      const link = el('a', 'gallery-link', 'Ver ' + (moved?.title || sectionName(section)));
       link.href = moved ? linkTo(moved) : sectionPath(section);
       status.append('Esta pieza ya no está en la colección. ', link);
       return;
@@ -530,6 +491,45 @@ export function mountGallery(openDetail) {
     };
   }
 
+  function drawSections() {
+    sectionsById.clear();
+    for (const s of sections) sectionsById.set(s.id, s);
+    wall.replaceChildren(...sections.map(s =>
+      collectionPoster(s, pieces.filter(p => p.section_id === s.id))));
+    $('gallery-total').textContent = sections.length +
+      (sections.length === 1 ? ' colección' : ' colecciones') + ' · ' + pieceCount(pieces.length);
+  }
+
+  // Reflect saves from the panel without restarting the viewer or losing a search.
+  let lastCheck = Date.now(), request = 0;
+  async function updateSections() {
+    const current = ++request;
+    const { data, error } = await sectionQuery(db);
+    if (error || !pieces || current !== request) return;
+    lastCheck = Date.now();
+    if (data.length === sections.length && data.every((s, i) =>
+      s.id === sections[i].id && s.revision === sections[i].revision)) return;
+    sections = withPaths({ sections: data, pieces: [] }).sections;
+    drawSections();
+    const active = sectionsById.get(page.sectionId);
+    if (!active || hasLegacyRoute()) return;
+    section = active;
+    const copy = collectionCopy(active, pieces.filter(p => p.section_id === active.id).length);
+    const intro = document.querySelector('.collection-description');
+    if (intro) intro.textContent = copy.intro;
+    const crumb = document.querySelector('.catalog-trail a:not(#back-collections)');
+    if (crumb) crumb.textContent = sectionName(active);
+    if (!search.value.trim()) $('catalog-title').replaceChildren(
+      document.createTextNode(page.pieceId ? sectionName(active) : copy.heading), el('span', '', '.'));
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === 'capa:secciones') updateSections();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) updateSections(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && pieces && Date.now() - lastCheck > 30000) updateSections();
+  });
+
   async function load() {
     if (!wall.childElementCount && exhibit.hidden) status.textContent = 'Cargando las colecciones…';
     try {
@@ -549,20 +549,7 @@ export function mountGallery(openDetail) {
           if (badge) tile.append(el('mark', '', badge));
         });
       });
-      for (const s of sections) sectionsById.set(s.id, s);
-      wall.replaceChildren(
-        ...sections.map((s) =>
-          collectionPoster(
-            s,
-            pieces.filter((p) => p.section_id === s.id),
-          ),
-        ),
-      );
-      $('gallery-total').textContent =
-        sections.length +
-        (sections.length === 1 ? ' colección' : ' colecciones') +
-        ' · ' +
-        pieceCount(pieces.length);
+      drawSections();
       render();
       cart.restore();
       if (hasLegacyRoute()) focusHeading();

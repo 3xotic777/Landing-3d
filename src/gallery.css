@@ -67,6 +67,14 @@
 #catalog-title:focus {
   outline: none;
 }
+#catalog-title,
+.catalog-trail a,
+.collection-description {
+  overflow-wrap: anywhere;
+}
+.collection-description {
+  white-space: pre-line;
+}
 .piece-tile[aria-current='true'] {
   border-color: var(--turq);
 }
@@ -535,6 +543,47 @@
   }
   .gallery-foot {
     flex-wrap: wrap;
+  }
+}
+/* Edited covers can have any aspect ratio and several lines of copy. Keep the
+   artwork in its own space and let the row grow with the longest caption. */
+.collection-wall .collection-poster[data-edited][data-art] {
+  height: auto;
+  max-height: none;
+}
+.collection-wall .collection-poster[data-edited][data-art] .poster-caption h3 {
+  font-size: min(var(--title-size), 20cqi);
+  overflow-wrap: anywhere;
+}
+.collection-wall .collection-poster[data-edited] .poster-credit {
+  display: block;
+  overflow-wrap: anywhere;
+}
+@container poster (width > 300px) {
+  .collection-wall .collection-poster[data-edited]:not([data-art='photo']) .poster-caption {
+    display: block;
+    width: 48%;
+  }
+  .collection-wall .collection-poster[data-edited]:not([data-art='photo']) .poster-art {
+    width: 44%;
+    height: min(72%, 100% - 72px);
+    top: max(21%, 64px);
+    right: 4%;
+  }
+}
+@container poster (width <= 300px) {
+  .collection-poster[data-edited] picture {
+    display: contents;
+  }
+  .collection-wall .collection-poster[data-edited][data-art] .poster-caption {
+    display: block;
+    width: 100%;
+  }
+  .collection-wall .collection-poster[data-edited]:not([data-art='photo']) .poster-art {
+    position: static;
+    min-height: 96px;
+    height: 0;
+    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,8 @@ import { imageUrl } from './catalog-data.js';
 import { designFor, formatCOP, initialFinish, quoteFor, white } from './finishes.js';
 import { saleLabel, saleDate } from './pricing.js';
 import { fileFor } from './purchase.js';
-import { portraitUrl } from './portraits.js';
+import { collectionCopy } from './collections.js';
+import { collectionPanorama, portraitOf, portraitUrl } from './portraits.js';
 import previews from './design-previews.json' with { type: 'json' };
 import captions from './image-captions.json' with { type: 'json' };
 
@@ -24,6 +25,31 @@ export function posterImage(cover, art) {
   // Spider-Man's product image already has a transparent background.
   if (art === 'personajes') return src;
   return art && src === imageUrl(cover.images[0]) ? portraitUrl(art) : src;
+}
+
+// Pieces belong to this section and stay in catalog order, even when a different
+// piece is featured on the wall. Only automatic covers use a group portrait.
+export function sectionPoster(section, pieces, { previewSrc } = {}) {
+  const upload = previewSrc || imageUrl(section.cover_path);
+  const selected = section.cover_piece_id && pieces.find(p =>
+    p.id === section.cover_piece_id && p.section_id === section.id);
+  const original = pieces.find(portraitOf);
+  const portrait = original && portraitOf(original);
+  const cover = selected || original || pieces[0];
+  const custom = Boolean(upload || selected);
+  const panorama = custom ? null : collectionPanorama(portrait, pieces);
+  const group = !custom && portrait === 'llaveritos' ? 'Modo Siesta' : panorama?.caption;
+  const caption = upload ? '' : group || cover?.title || '';
+  const alt = upload ? collectionCopy(section).card : cover ? imageAlt(cover) : '';
+  return {
+    src: upload || (cover ? posterImage(cover, selected ? null : portrait) : ''),
+    alt: section.cover_alt?.trim() || alt,
+    art: portrait || (custom ? 'custom' : cover ? 'photo' : 'empty'),
+    panorama,
+    caption: section.card_caption?.trim() || caption,
+    custom,
+    edited: custom || Boolean(section.card_title?.trim() || section.card_caption?.trim()),
+  };
 }
 
 export function initialQuote(piece) {

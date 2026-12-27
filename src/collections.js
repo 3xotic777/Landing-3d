@@ -81,6 +81,9 @@ const sections = {
   },
 };
 
+// Labels in product pages and breadcrumbs retain the original name unless edited.
+export const sectionName = section => section?.card_title?.trim() || section?.name || '';
+
 export function collectionCopy(section, count) {
   const copy = Object.hasOwn(sections, section.slug) ? sections[section.slug] : null;
   const heading = copy?.heading || section.name + ' en 3D';
@@ -90,7 +93,13 @@ export function collectionCopy(section, count) {
     result.intro = 'Explora ' + count + ' diseños en blanco y negro. ' + intro;
     result.description = result.description.replace('Explora figuras', 'Explora ' + count + ' figuras');
   }
-  return result;
+  return {
+    card: section.card_title?.trim() || result.card,
+    heading: section.page_heading?.trim() || result.heading,
+    intro: section.page_intro?.trim() || result.intro,
+    title: section.seo_title?.trim() || result.title,
+    description: section.seo_description?.trim() || result.description,
+  };
 }
 
 const normalize = value => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
