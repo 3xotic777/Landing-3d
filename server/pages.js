@@ -4,7 +4,7 @@ import { piecePath, sectionPath } from '../src/catalog-paths.js';
 import { colorLabel, designFor, designLabel, initialFinish, pieceKey, quoteFor } from '../src/finishes.js';
 import { fileFor, fileOffer } from '../src/purchase.js';
 import { collectionCopy, sectionName } from '../src/collections.js';
-import { alternateSale, coverImage, imageAlt, initialQuote, sectionPoster, saleInfo, tileInfo } from '../src/catalog-media.js';
+import { alternateSale, coverImage, imageAlt, initialQuote, sectionPoster, saleInfo, sizeInquiry, tileInfo } from '../src/catalog-media.js';
 import { selectionFields, workshopPolicy } from '../src/product-offer.js';
 import { reviewFields, reviewRows, reviewSummary } from '../src/review-data.js';
 import productCopy from './product-copy.json' with { type: 'json' };
@@ -215,6 +215,8 @@ export function catalogPage(html, data, section, piece, reviews) {
     if (piece) $('#feature-title').replaceWith($('<h1 id="feature-title" aria-live="polite"></h1>').text(piece.title));
     else $('#feature-title').append($('<a class="piece-permalink"></a>').attr('href', piecePath(section, current)).text(current.title));
     $('#feature-description').text(current.description || '');
+    const customSize = sizeInquiry(current);
+    if (customSize) $('#custom-size-link').removeAttr('hidden').attr('href', customSize);
     $('#review-piece').text(current.title);
     if (reviews) {
       const summary = reviewSummary(reviews);

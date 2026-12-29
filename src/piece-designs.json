@@ -1,4 +1,31 @@
 {
+  "repisa-junco": {
+    "name": "Grafito y lino",
+    "defaultDesign": true,
+    "wide": true,
+    "mobileSheet": true,
+    "studio": true,
+    "filamentOnly": true,
+    "detailView": "Desliza para abrir y cerrar los tres cajones de la repisa Junco",
+    "detailLabel": "Abrir cajones",
+    "mechanism": {
+      "label": "Cajones",
+      "loop": false
+    },
+    "inks": [
+      [
+        "Grafito",
+        "#2D3035",
+        "Patas, cubiertas, bandeja, cajonera y colgador"
+      ],
+      [
+        "Lino",
+        "#EAC99B",
+        "Listones, plataformas, soportes de celular y tiradores"
+      ]
+    ],
+    "note": "Dos tonos de PLA. La base mide 100 × 19 × 10 cm. Con los accesorios instalados mide 100 × 22,3 × 32,6 cm."
+  },
   "pasaje-de-los-gatos": {
     "name": "Nogal y musgo",
     "defaultDesign": true,

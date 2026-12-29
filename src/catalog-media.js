@@ -1,4 +1,4 @@
-import { imageUrl } from './catalog-data.js';
+import { imageUrl, whatsapp } from './catalog-data.js';
 import { designFor, formatCOP, initialFinish, quoteFor, white } from './finishes.js';
 import { saleLabel, saleDate } from './pricing.js';
 import { fileFor } from './purchase.js';
@@ -54,6 +54,14 @@ export function sectionPoster(section, pieces, { previewSrc } = {}) {
 
 export function initialQuote(piece) {
   return quoteFor(piece, initialFinish(designFor(piece), piece));
+}
+
+// Only the standard one-metre shelf has a checkout price.
+export function sizeInquiry(piece) {
+  if (piece?.model !== 'giro/repisa-junco') return null;
+  const link = new URL(whatsapp);
+  link.searchParams.set('text', 'Hola, quisiera cotizar la repisa Junco para mi escritorio. El largo que necesito es de ___ cm.');
+  return link.href;
 }
 
 export function tileInfo(piece) {

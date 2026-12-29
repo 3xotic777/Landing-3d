@@ -26,7 +26,8 @@ export function initialFinish(design, piece) {
   const slot = colors.findIndex(([name]) => name === color);
   return { mix: false, slots: [Math.max(0, slot)] };
 }
-export const designLabel = design => design?.painted || design?.mechanism ? 'Pintada a mano' : 'Con diseño';
+export const designLabel = design =>
+  design?.painted || (design?.mechanism && !design.filamentOnly) ? 'Pintada a mano' : 'Con diseño';
 export const colorLabel = ({ slots }) => slots.map(i => colors[i][0]).join(' · ');
 
 export function pieceKey(piece) {

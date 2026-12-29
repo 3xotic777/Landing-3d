@@ -12,7 +12,7 @@ const sections = {
   'hogar-decoracion-y-plantas': {
     card: 'Macetas y decoración',
     heading: 'Macetas y decoración impresas en 3D',
-    intro: 'Compara las repisas de castillo con y sin libros. También encontrarás el jarrón Lirio de Seda, macetas con forma de animales y organizadores para la casa.',
+    intro: 'Elige la repisa Junco a la medida de tu escritorio o compara los castillos con y sin libros. También encontrarás el jarrón Lirio de Seda y macetas con forma de animales.',
     description: 'Elige entre macetas, jarrones y repisas de castillo impresas en 3D. Compara tamaños y acabados para decorar tu casa. Envío gratis en Bogotá.',
   },
   dragones: {
@@ -141,6 +141,7 @@ function relatedTerms(piece, section) {
       : key === 'spider-man-miles-morales' ? 'capucha verde' : 'Peter Parker mochila auriculares';
     return 'Spiderman Hombre Araña Marvel ' + character;
   }
+  if (key === 'repisa-junco') return 'repisas escritorio estante organizador modular a medida cajones audífonos auriculares celular teléfono bandeja';
   if (key.startsWith('repisa-')) return 'repisas castillos bibliotecas estanterías estantes libros';
   if (key.startsWith('castillo-')) return 'castillos decorativos';
   return '';

@@ -9,7 +9,7 @@ import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
 import { collectionPoster, pieceCount } from './section-poster.js';
 import { accessoryGroup, catalogSearch, collectionCopy, sectionName } from './collections.js';
-import { coverImage, imageAlt, tileInfo } from './catalog-media.js';
+import { coverImage, imageAlt, sizeInquiry, tileInfo } from './catalog-media.js';
 import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
 import { mountCart } from './cart-shop.js';
@@ -161,7 +161,8 @@ export function mountGallery(openDetail) {
       $('figure-note').textContent = 'Modelo de referencia. Confirma medidas, material y condiciones de uso antes de imprimir.';
     else if (finish.design?.note) {
       const { key, note } = finish.design;
-      const paintedDetails = key.startsWith('repisa-') || key.startsWith('portacelular-');
+      const paintedDetails = !finish.design.filamentOnly &&
+        (key.startsWith('repisa-') || key.startsWith('portacelular-'));
       $('figure-note').textContent = paintedDetails ? 'Detalles pintados a mano. ' + note : note;
     } else if (designFor(piece)?.whiteBaseOnly)
       $('figure-note').textContent = 'Pieza impresa en blanco, sin pintar. Puedes darle tu propio acabado.';
@@ -241,6 +242,11 @@ export function mountGallery(openDetail) {
       title.replaceChildren(link);
     }
     $('feature-description').textContent = piece.description;
+    const customSize = sizeInquiry(piece);
+    const sizeLink = $('custom-size-link');
+    sizeLink.hidden = !customSize;
+    if (customSize) sizeLink.href = customSize;
+    else sizeLink.removeAttribute('href');
     reviews.show(piece);
     showKitPreview(piece);
     document.querySelector('.drawing-quote').hidden = !isEngineering(piece);
