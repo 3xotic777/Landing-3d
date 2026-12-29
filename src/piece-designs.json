@@ -3279,5 +3279,25 @@
       ["Blanco marfil", "#FFFDF6", "Aleros, columnas y nubes"]
     ],
     "studio": true
+  },
+  "aurea-angel-biomecanico": {
+    "name": "Marfil y cobre envejecido",
+    "inks": [
+      ["Porcelana", "#D7AF98", "Rostro, torso y manos"],
+      ["Rosa té", "#A56459", "Labios y mejillas"],
+      ["Marfil", "#E3D9BF", "Vestido y corona"],
+      ["Grafito", "#37373A", "Base y tubos"],
+      ["Cobre viejo", "#935939", "Columna y abrazaderas"],
+      ["Azul petróleo", "#354E4D", "Conductos"],
+      ["Rojo lacre", "#842D1D", "Cables trenzados"],
+      ["Latón", "#CBA263", "Anillos y remaches"],
+      ["Ámbar", "#FF8B29", "Aureola"]
+    ],
+    "detailView": "Rostro, manos y corona de filamentos",
+    "detailLabel": "Acercar",
+    "whiteBaseOnly": true,
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Pintura a mano incluida. Los tonos pueden variar respecto a la vista digital. La aureola es decorativa, sin iluminación."
   }
 }

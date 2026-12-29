@@ -28,6 +28,7 @@ async function renderTurntable(key) {
 // Keep the original studio shot instead of extracting a smaller transparent frame.
 const studioCovers = new Map([
   ['angel-del-ocaso', 'angel-del-ocaso-blanco'],
+  ['aurea-angel-biomecanico', 'aurea-angel-biomecanico-blanco'],
   ['arquera-elfa', 'arquera-elfa'],
   ['calavera-con-audifonos', 'calavera-con-audifonos'],
   ['figura-anime', 'figura-anime'],
