@@ -9,7 +9,7 @@ import { photoDesign } from './photo-design.js';
 import { track } from './analytics.js';
 import { collectionPoster, pieceCount } from './section-poster.js';
 import { accessoryGroup, catalogSearch, collectionCopy, sectionName } from './collections.js';
-import { coverImage, imageAlt, sizeInquiry, tileInfo } from './catalog-media.js';
+import { assemblyGuide, coverImage, imageAlt, sizeInquiry, tileInfo } from './catalog-media.js';
 import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
 import { mountCart } from './cart-shop.js';
@@ -242,11 +242,12 @@ export function mountGallery(openDetail) {
       title.replaceChildren(link);
     }
     $('feature-description').textContent = piece.description;
-    const customSize = sizeInquiry(piece);
-    const sizeLink = $('custom-size-link');
-    sizeLink.hidden = !customSize;
-    if (customSize) sizeLink.href = customSize;
-    else sizeLink.removeAttribute('href');
+    for (const [id, href] of [['custom-size-link', sizeInquiry(piece)], ['assembly-guide-link', assemblyGuide(piece)]]) {
+      const link = $(id);
+      link.hidden = !href;
+      if (href) link.href = href;
+      else link.removeAttribute('href');
+    }
     reviews.show(piece);
     showKitPreview(piece);
     document.querySelector('.drawing-quote').hidden = !isEngineering(piece);

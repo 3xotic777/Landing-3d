@@ -6,7 +6,7 @@ import { load } from 'cheerio/slim';
 import { withPaths, piecePath } from '../src/catalog-paths.js';
 import { designFor, designLabel } from '../src/finishes.js';
 import { catalogSearch } from '../src/collections.js';
-import { initialQuote, sizeInquiry, imageAlt } from '../src/catalog-media.js';
+import { assemblyGuide, initialQuote, sizeInquiry, imageAlt } from '../src/catalog-media.js';
 import { resolveItem } from '../src/purchase.js';
 import { sitemap, catalogPage } from '../server/pages.js';
 
@@ -42,6 +42,14 @@ test('Junco diferencia el pedido de 100 cm de las cotizaciones personalizadas', 
   assert.equal(page('#custom-size-link:not([hidden])').attr('href'), link.href);
   assert.equal(page('#figure-price .price-amount').text(), '$998.000 COP');
   assert.equal(page('#piece-design').text(), 'Con diseño');
+  assert.equal(assemblyGuide(p), '/guias/repisa-junco.html');
+  assert.equal(page('#assembly-guide-link:not([hidden])').attr('href'), assemblyGuide(p));
+  assert.equal(assemblyGuide({ model: 'giro/repisa-shiro' }), null);
+  const guide = fs.readFileSync('public' + assemblyGuide(p), 'utf8');
+  assert.ok(guide.includes('51 piezas') && guide.includes('repisa-junco.pdf'));
+  assert.equal((guide.match(/class="finish"/g) ?? []).length, 6);
+  assert.doesNotMatch(guide, /\.3mf|\.stl|Users[\\/]|Precio del taller|\.blend/i);
+  assert.equal(fs.readFileSync('public/guias/repisa-junco.pdf').subarray(0, 4).toString(), '%PDF');
   assert.equal(piecePath(section, p), '/hogar-decoracion-y-plantas/repisa-junco/');
   assert.ok(sitemap(data).includes('https://capaco3d.com' + piecePath(section, p)));
 });

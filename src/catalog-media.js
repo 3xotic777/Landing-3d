@@ -56,6 +56,10 @@ export function initialQuote(piece) {
   return quoteFor(piece, initialFinish(designFor(piece), piece));
 }
 
+export function assemblyGuide(piece) {
+  return piece?.model === 'giro/repisa-junco' ? '/guias/repisa-junco.html' : null;
+}
+
 // Only the standard one-metre shelf has a checkout price.
 export function sizeInquiry(piece) {
   if (piece?.model !== 'giro/repisa-junco') return null;

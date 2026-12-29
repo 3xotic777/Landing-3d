@@ -125,6 +125,37 @@
   bottom: 6px;
   transform: none;
 }
+/* Con los cajones, deja el deslizador y el botón de detalle abajo.
+   La navegación comparte la fila de arriba con el contador. */
+.figure-stage.wide-piece.has-interior .figure-arrow {
+  top: 8px;
+  bottom: auto;
+  transform: none;
+}
+.wide-piece.has-interior .stage-readout {
+  inset: 8px 57px auto;
+  min-height: 42px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.wide-piece.has-interior .nearby-figure { top: calc(100% + 9px); bottom: auto; opacity: 0; }
+.wide-piece.has-interior .figure-arrow:is(:hover, :focus-visible) .nearby-figure { opacity: 1; }
+.wide-piece.has-interior #stage-view .turntable { padding-top: 52px; }
+.wide-piece.has-interior #stage-view .turntable:has(.inspect-finish) label {
+  justify-self: start;
+  margin-inline-start: max(0px, 50% - 269px);
+  width: min(232px, 100% - 149px);
+}
+@media (max-width: 760px) {
+  .wide-piece.has-interior .stage-readout { min-height: 36px; inset-inline: 45px; gap: 5px; }
+  .wide-piece.has-interior #stage-view .turntable { padding-top: 44px; }
+  .wide-piece.has-interior #stage-view .turntable:has(.inspect-finish) label {
+    gap: 7px;
+    padding-inline: 10px 0;
+    width: min(250px, 100% - 148px);
+  }
+}
 .figure-stage.studio-photo:has(.study-photo:disabled) {
   background: linear-gradient(125deg, #e1cbb2, #cfb39a);
 }

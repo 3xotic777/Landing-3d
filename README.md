@@ -14,6 +14,10 @@ La portada incluye las colecciones al compilar y las actualiza en el navegador d
 
 Usa `npm run preview` después de compilar para probar `/sitemap.xml`, `/dragones/` y `/dragones/dragon-de-cristal/` con el mismo renderizado. El servidor debe devolver 404 para piezas inexistentes. Una carpeta estática por sí sola no ejecuta la función.
 
+### Repisa Junco
+
+La ficha de Junco vende la versión física de 100 cm. El enlace de otras medidas abre una cotización por WhatsApp. El acabado predeterminado usa dos filamentos, sin pintura. El visor muestra el recorrido de los cajones. En public/guias solo se publican la guía de armado para el cliente y su PDF. Los proyectos de impresión y el cálculo del taller se conservan fuera de la web.
+
 ## Blanco y negro
 
 La colección `/blanco-y-negro/` reúne doce diseños. Al Gato de Schrödinger, la Taza flotante, el Jarrón de tulipanes y la Banca de corazones con farol se suman Gatos Yin Yang, Astronauta enamorado, Historias que vuelan, Dragones del equilibrio, Melodía infinita, Fantasmita lector, Cubo imposible y Ajedrez de sobremesa.
