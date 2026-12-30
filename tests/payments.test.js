@@ -168,6 +168,53 @@ function system({ token = 'example-live-token', country = 'MCO', present = true,
   return { state, request };
 }
 
+test('Áurea y Nácar ofrecen 10 a 20 días hábiles en los dos acabados, el carrito, el pago y Google', async () => {
+  const { preparationFor, preparationForOrder, deliveryWindow } = await import('../src/finishes.js');
+  const { physicalOffer } = await import('../src/product-offer.js');
+  for (const [id, model, title] of [
+    ['03b621d4-4faa-4d2a-890e-f88430dfd40d', 'giro/nacar-reina-biomecanica', 'Nácar'],
+    ['ff2220fa-330f-4568-9580-68d83eccba11', 'giro/aurea-angel-biomecanico', 'Áurea'],
+  ]) {
+    const product = { id, model, title };
+    assert.equal(preparationFor({ model }), 'sculpture');
+    for (const variant of ['single', 'design']) {
+      const color = variant === 'single' ? 'Blanco' : undefined;
+      const { quote } = resolveItem(product, variant, color);
+      const times = physicalOffer('https://capaco3d.com/', quote).shippingDetails.deliveryTime;
+      assert.equal(times.handlingTime.minValue, 8);
+      assert.equal(times.handlingTime.maxValue, 15);
+      assert.equal(times.transitTime.minValue, 2);
+      assert.equal(times.transitTime.maxValue, 5);
+      assert.ok(quote.note.includes('10 a 20 días hábiles'));
+      const line = { variant, pieceId: id, unitPrice: quote.unitPrice };
+      assert.equal(preparationForOrder([{ pieceId: piece.id }, line]), 'sculpture');
+      assert.equal(preparationForOrder([{ ...line, variant: 'digital' }]), 'standard');
+      assert.equal(preparationForOrder([{ ...line, unitPrice: null }]), 'standard');
+      const shelf = { pieceId: '1eb0260e-933e-43f5-b40c-8fbc50d07427' };
+      assert.equal(preparationForOrder([shelf, line]), 'shelf');
+      assert.equal(preparationForOrder([line, shelf]), 'shelf');
+      assert.equal(preparationForOrder([line, { ...shelf, variant: 'digital' }]), 'sculpture');
+      const { request, state } = system({ product });
+      const input = { ...standard, attempt: randomUUID(), pieceId: id, variant, color, quantity: 1,
+        expectedTotal: quote.unitPrice };
+      assert.equal((await request('checkout', input)).code, 200);
+      state.status = 'processed';
+      const reference = { reference: input.attempt };
+      const order = (await request('estado', reference)).data;
+      assert.equal(order.status, 'paid');
+      assert.equal(order.shelf, undefined);
+      assert.equal(order.preparation, 'sculpture');
+      assert.deepEqual(deliveryWindow(order.preparation), quote.delivery);
+      state.row.items = [{ pieceId: piece.id }, line];
+      assert.equal((await request('estado', reference)).data.preparation, 'sculpture');
+      state.row.items.push(shelf);
+      const mixed = (await request('estado', reference)).data;
+      assert.equal(mixed.shelf, true);
+      assert.equal(mixed.preparation, undefined);
+    }
+  }
+});
+
 test('La confirmación distingue pedidos con repisa aunque aparezca como segundo artículo', async () => {
   const shelfId = '1eb0260e-933e-43f5-b40c-8fbc50d07427';
   for (const mixed of [false, true]) {

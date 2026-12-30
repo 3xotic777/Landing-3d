@@ -37,13 +37,21 @@ function pieceCopy(piece, quote) {
   return { title, description };
 }
 
+// Only record verified changes to the product pages. Deploys do not change these dates.
+const lastModified = new Map([
+  ['/personajes/aurea-angel-biomecanico/', '2026-12-30'],
+  ['/personajes/nacar-reina-biomecanica/', '2026-12-30'],
+]);
+
 export function sitemap(data) {
   const entries = [];
   const add = (path, sources = []) => {
     // Only our own public media is verified on this Search Console property.
     const photos = [...new Set(sources)].filter(src => src?.startsWith('/media/') || src?.startsWith('/colecciones/'));
     const tags = photos.map(src => '<image:image><image:loc>' + absolute(src) + '</image:loc></image:image>').join('');
-    entries.push('  <url><loc>' + absolute(path) + '</loc>' + tags + '</url>');
+    const date = lastModified.get(path);
+    const modified = date ? '<lastmod>' + date + '</lastmod>' : '';
+    entries.push('  <url><loc>' + absolute(path) + '</loc>' + modified + tags + '</url>');
   };
   add('/');
   add('/cotizar/');

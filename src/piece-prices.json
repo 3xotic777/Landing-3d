@@ -130,5 +130,6 @@
   "castillo-luna": { "single": 99000, "design": 146000, "size": "16,9 × 10,8 × 18,3 cm" },
   "castillo-invierno": { "single": 111000, "design": 159000, "size": "20 × 13 × 18 cm" },
   "castillo-niebla": { "single": 179000, "design": 233000, "size": "18,8 × 13,6 × 17,8 cm" },
-  "aurea-angel-biomecanico": { "single": 402000, "design": 783000, "size": "24,7 × 24,6 × 42,5 cm" }
+  "aurea-angel-biomecanico": { "single": 402000, "design": 783000, "size": "24,7 × 24,6 × 42,5 cm" },
+  "nacar-reina-biomecanica": { "single": 461000, "design": 901000, "size": "26,5 × 24,6 × 44,2 cm" }
 }

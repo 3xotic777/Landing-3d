@@ -119,7 +119,7 @@ test('El ajuste de pintura se respeta en la ficha y en el pago sin encarecer el 
   assert.equal(resolveBasket(items, [owl]).subtotal, 15000);
 });
 
-test('Solo las repisas de castillo extienden el plazo del pedido físico y la oferta de Google', () => {
+test('En esta colección, las repisas de castillo tienen el mismo plazo en la tienda y en Google', () => {
   for (const piece of data.pieces) {
     const shelf = pieceKey(piece).startsWith('repisa-');
     for (const q of [initialQuote(piece), resolveItem(piece, 'single', 'Blanco').quote]) {

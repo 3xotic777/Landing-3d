@@ -1,5 +1,5 @@
 import { catalog, el, icons, imageUrl, supabaseUrl, whatsapp } from './shared.js';
-import { colors, deliveryWindow, includesShelf, formatCOP, isEngineering, pieceKey } from './finishes.js';
+import { colors, deliveryWindow, preparationForOrder, formatCOP, isEngineering, pieceKey } from './finishes.js';
 import { filamentSheet, orderThumbnail } from './turntable.js';
 import { photoDesign } from './photo-design.js';
 import { coverImage, imageAlt } from './catalog-media.js';
@@ -114,7 +114,7 @@ async function prepare() {
   $('units').hidden = fields.quantity.disabled = digital || isBasket;
   $('delivery').hidden = $('delivery').disabled = digital;
   $('delivery-estimate').hidden = digital;
-  const windowForOrder = basket ? deliveryWindow(includesShelf(basket.lines, data.pieces)) : quote.delivery;
+  const windowForOrder = basket ? deliveryWindow(preparationForOrder(basket.lines, data.pieces)) : quote.delivery;
   $('delivery-estimate').textContent = digital ? '' : windowForOrder.estimate + ' ' + windowForOrder.breakdown;
   $('phone-field').hidden = fields.phone.disabled = digital;
   $('email-field').classList.toggle('wide', digital);
@@ -417,7 +417,7 @@ async function result() {
       const downloads = digital || order.hasDownloads;
       const files = Array.isArray(order.files) ? order.files : [];
       const authorized = paid && validProof(proof) && (order.hasDownloads ? files.length > 0 : digital);
-      const shipping = digital ? '' : 'Recibimos tu pedido. ' + deliveryWindow(order.shelf).estimate +
+      const shipping = digital ? '' : 'Recibimos tu pedido. ' + deliveryWindow(order.shelf ? 'shelf' : order.preparation).estimate +
         ' Nos pondremos en contacto para coordinar la entrega.';
       const instructions = !downloads ? '' : !authorized
         ? 'Para descargar, abre el enlace privado o vuelve al navegador donde iniciaste la compra. Si necesitas ayuda, escríbenos con la referencia.'

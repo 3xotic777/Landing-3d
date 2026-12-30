@@ -29,6 +29,7 @@ async function renderTurntable(key) {
 const studioCovers = new Map([
   ['angel-del-ocaso', 'angel-del-ocaso-blanco'],
   ['aurea-angel-biomecanico', 'aurea-angel-biomecanico-blanco'],
+  ['nacar-reina-biomecanica', 'nacar-reina-biomecanica-blanco'],
   ['arquera-elfa', 'arquera-elfa'],
   ['calavera-con-audifonos', 'calavera-con-audifonos'],
   ['figura-anime', 'figura-anime'],

@@ -102,6 +102,20 @@ test('La ficha, la colección y el mapa enlazan la misma imagen con diseño y la
   assert.equal(load(html)('.print-sample img').first().attr('src'), src);
 });
 
+test('El mapa fecha las dos esculturas actualizadas y deja el resto sin fechas inventadas', () => {
+  const sample = withPaths({
+    sections: [{ id: 'p', name: 'Personajes' }],
+    pieces: ['Áurea · Ángel biomecánico', 'Nácar · Reina biomecánica', 'Ángel del ocaso']
+      .map((title, i) => ({ id: String(i), title, section_id: 'p', images: ['/media/escultura.webp'] })),
+  });
+  const xml = sitemap(sample);
+  for (const slug of ['aurea-angel-biomecanico', 'nacar-reina-biomecanica']) {
+    const url = 'https://capaco3d.com/personajes/' + slug + '/';
+    assert.ok(xml.includes('<loc>' + url + '</loc><lastmod>2026-12-30</lastmod><image:image>'));
+  }
+  assert.equal(xml.split('<lastmod>').length - 1, 2);
+});
+
 test('Las tarifas de ingeniería y las cotizaciones conservan sus restricciones', () => {
   const $ = render(engineering, motor);
   assert.equal($('#piece-design[hidden]').length, 1);

@@ -3299,5 +3299,24 @@
     "darkStudio": true,
     "mobileSheet": true,
     "note": "Pintura a mano incluida. Los tonos pueden variar respecto a la vista digital. La aureola es decorativa, sin iluminación."
+  },
+  "nacar-reina-biomecanica": {
+    "name": "Marfil nacarado y grafito",
+    "inks": [
+      ["Porcelana", "#E5DECC", "Máscara y párpados"],
+      ["Marfil perla", "#DED3BA", "Vestido, diadema y dedos"],
+      ["Champán", "#B9A27D", "Nervaduras y astas"],
+      ["Grafito", "#393436", "Cuello, botas y pedestal"],
+      ["Obsidiana", "#1B171A", "Columna y cables"],
+      ["Cobre rosado", "#B67D65", "Pliegue central y labios"],
+      ["Oro viejo", "#B69361", "Remates del abanico y del pedestal"],
+      ["Plata humo", "#95928B", "Membranas y filos de las alas"]
+    ],
+    "detailView": "Diadema, rostro y arcos",
+    "detailLabel": "Acercar",
+    "whiteBaseOnly": true,
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Pintada a mano sobre PLA. El efecto nacarado se logra con pintura y puede variar ligeramente en cada pieza."
   }
 }

@@ -54,13 +54,33 @@ const shelfIds = new Set([
 export const isCastleShelf = piece => shelfIds.has(piece?.id) ||
   ['giro/repisa-fortaleza', 'giro/repisa-shiro', 'giro/repisa-zahara'].includes(piece?.model);
 
-export function includesShelf(lines, pieces = []) {
-  return lines?.some(line => line.variant !== 'digital' && line.unitPrice !== null &&
-    (shelfIds.has(line.pieceId) || isCastleShelf(pieces.find(p => p.id === line.pieceId)))) ?? false;
+const sculptures = [
+  ['03b621d4-4faa-4d2a-890e-f88430dfd40d', 'giro/nacar-reina-biomecanica'],
+  ['ff2220fa-330f-4568-9580-68d83eccba11', 'giro/aurea-angel-biomecanico'],
+];
+
+export function preparationFor(piece) {
+  if (isCastleShelf(piece)) return 'shelf';
+  if (sculptures.some(([id, model]) => piece?.id === id || piece?.model === model)) return 'sculpture';
+  return 'standard';
 }
 
-export function deliveryWindow(shelf = false) {
-  const preparation = shelf ? [18, 25] : [3, 10];
+export function preparationForOrder(lines, pieces = []) {
+  let result = 'standard';
+  for (const line of lines ?? []) {
+    if (line.variant === 'digital' || line.unitPrice === null) continue;
+    const item = pieces.find(p => p.id === line.pieceId) ?? { id: line.pieceId };
+    const type = preparationFor(item);
+    if (type === 'shelf') return type;
+    if (type === 'sculpture') result = type;
+  }
+  return result;
+}
+
+export const includesShelf = (lines, pieces) => preparationForOrder(lines, pieces) === 'shelf';
+
+export function deliveryWindow(type = 'standard') {
+  const preparation = type === 'shelf' ? [18, 25] : type === 'sculpture' ? [8, 15] : [3, 10];
   const transit = [2, 5];
   const [min, max] = preparation.map((days, i) => days + transit[i]);
   return {
@@ -86,7 +106,7 @@ export function quoteFor(piece, finish) {
   const rate = pricing.unitPrice;
   const amount = rate ? formatCOP(rate) : 'A cotizar';
   const size = animal?.size || rates?.size || engineeringSpec(piece)?.size || '';
-  const delivery = deliveryWindow(isCastleShelf(piece));
+  const delivery = deliveryWindow(preparationFor(piece));
   const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + delivery.estimate
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';

@@ -83,8 +83,8 @@ test('Las combinaciones y piezas sin tarifa se cotizan sin arrastrar un importe'
   assert.equal($('#piece-design[hidden]').length, 1);
 });
 
-test('Las 132 tarifas base incluyen precios en un color y en su acabado correspondiente', () => {
-  assert.equal(Object.keys(prices).length, 132);
+test('Las 133 tarifas base incluyen precios en un color y en su acabado correspondiente', () => {
+  assert.equal(Object.keys(prices).length, 133);
   let painted = 0;
   for (const [key, rates] of Object.entries(prices)) {
     const piece = { model: 'giro/' + key, title: key };
@@ -348,6 +348,40 @@ test('La repisa y los dos cuencos abren en el ángulo de portada y el gato tiene
   }
 });
 
+test('Nácar publica el acabado pintado y conserva la opción en blanco al pasar por caja', async () => {
+  const key = 'nacar-reina-biomecanica';
+  const { sections: [s], pieces: [p] } = withPaths({
+    sections: [{ id: 'p', name: 'Personajes' }],
+    pieces: [{
+      section_id: 'p', id: 'nacar', title: 'Nácar · Reina biomecánica', model: 'giro/' + key,
+      images: ['/media/' + key + '-blanco.webp', '/media/' + key + '-frente.webp'],
+    }],
+  });
+  const page = load(catalogPage(html, { sections: [s], pieces: [p] }, s, p));
+  const url = 'https://capaco3d.com/personajes/' + key + '/';
+  const product = JSON.parse(page('script[type="application/ld+json"]').text())['@graph']
+    .find(entry => entry['@type'] === 'Product');
+  assert.equal(page('link[rel=canonical]').attr('href'), url);
+  assert.equal(page('#figure-price .price-amount').text(), '$901.000 COP');
+  assert.equal(page('#figure-price .price-size').text(), '26,5 × 24,6 × 44,2 cm');
+  assert.equal(page('#single-color').text(), 'En blanco');
+  assert.equal(page('#piece-design').attr('aria-pressed'), 'true');
+  assert.match(page('#figure-note').text(), /Pintada a mano/);
+  assert.equal(product.offers.price, 901000);
+  assert.equal(product.offers.url, url);
+  assert.match(page('meta[property="og:image"]').attr('content'), /nacar-reina-biomecanica-diseno\.webp$/);
+  const { resolveItem } = await import('../src/purchase.js');
+  assert.equal(resolveItem(p, 'design').quote.unitPrice, 901000);
+  assert.equal(resolveItem(p, 'single', 'Blanco').quote.unitPrice, 461000);
+  assert.equal(resolveItem(p, 'single', 'Negro'), null);
+  assert.equal(resolveItem(p, 'digital'), null);
+  for (const folder of ['giros', 'filamentos']) {
+    const file = new URL('../public/' + folder + '/' + key + '.webp', import.meta.url);
+    const { width, height, hasAlpha } = await sharp(readFileSync(file)).metadata();
+    assert.deepEqual([width, height, hasAlpha], [560 * 6, 560 * 4, true]);
+  }
+});
+
 test('Áurea publica el acabado pintado y conserva la opción en blanco al pasar por caja', async () => {
   const key = 'aurea-angel-biomecanico';
   const { sections: [s], pieces: [p] } = withPaths({
@@ -435,7 +469,7 @@ test('La portada y el giro de la Niña de las flores conservan los colores de ca
 
 test('Los personajes a todo color conservan sus precios y las dos cámaras en cada resolución', async () => {
   const meta = path => sharp(readFileSync(new URL('../public/' + path + '.webp', import.meta.url))).metadata();
-  for (const key of ['frieren', 'gato-mago', 'arquera-elfa', 'calavera-con-audifonos', 'figura-anime', 'goku-namek', 'vecna', 'aurea-angel-biomecanico']) {
+  for (const key of ['frieren', 'gato-mago', 'arquera-elfa', 'calavera-con-audifonos', 'figura-anime', 'goku-namek', 'vecna', 'aurea-angel-biomecanico', 'nacar-reina-biomecanica']) {
     const piece = { model: (key === 'figura-anime' ? 'coleccion/' : 'giro/') + key, title: key };
     const design = designFor(piece);
     assert.ok(isTurntable(piece.model, design));

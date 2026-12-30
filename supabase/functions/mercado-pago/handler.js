@@ -1,6 +1,6 @@
 import { fingerprint, isAttempt, validProof } from '../../../src/purchase.js';
 import { publishableKey } from '../../../src/catalog-data.js';
-import { includesShelf, isCastleShelf } from '../../../src/finishes.js';
+import { preparationFor, preparationForOrder } from '../../../src/finishes.js';
 import { isFile, productId } from '../../../src/cart.js';
 import {
   mpEndpoint, orderFrom, paymentBody, PaymentError, paymentState, redirectFor, shop,
@@ -190,9 +190,11 @@ export function createHandler({ store, token, secret, seller, signature, fetcher
       const fresh = await refresh(row);
       const result = { reference: fresh.id, total: fresh.total, status: fresh.status,
         kind: fresh.kind, title: fresh.title };
-      if (fresh.kind === 'physical' && fresh.status === 'paid' &&
-          (fresh.items?.length ? includesShelf(fresh.items) : isCastleShelf({ id: fresh.piece_id })))
-        result.shelf = true;
+      if (fresh.kind === 'physical' && fresh.status === 'paid') {
+        const preparation = fresh.items?.length ? preparationForOrder(fresh.items) : preparationFor({ id: fresh.piece_id });
+        if (preparation === 'sculpture') result.preparation = preparation;
+        if (preparation === 'shelf') result.shelf = true;
+      }
       if (fresh.download_paths?.length) {
         result.hasDownloads = true;
         if (ownsDownloads && fresh.status === 'paid')
