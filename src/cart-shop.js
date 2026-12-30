@@ -8,6 +8,7 @@ import { readCart, saveCart } from './cart-storage.js';
 import { cartDetails, cartImage } from './cart-view.js';
 import { setOrderQuantity } from './filaments.js';
 import { fileFor } from './purchase.js';
+import { isNameTag, tagLabel, validTag } from './name-tag.js';
 
 const $ = id => document.getElementById(id);
 const chat = message => {
@@ -32,29 +33,35 @@ export function mountCart(catalog) {
   function amounts(value) {
     const n = Number(value);
     const valid = Number.isInteger(n) && n > 0 && n <= left();
+    const custom = isNameTag(piece), ready = custom && validTag(selected);
     for (const c of controls) {
       if (c.qty.value !== String(value)) c.qty.value = value;
       c.qty.max = Math.max(1, left());
       c.qty.disabled = !left();
       c.minus.disabled = !left() || n <= 1;
       c.plus.disabled = n >= left();
-      c.add.disabled = !valid;
+      c.add.disabled = !valid || (custom && !ready);
       c.digital.disabled = !left() && !hasFile();
     }
-    if (selected && !selected.number) {
+    if (selected && !selected.number && !custom) {
       setOrderQuantity('figure', valid ? n : 1);
       setOrderQuantity('detail', valid ? n : 1);
+    }
+    if (custom) {
+      $('key-wa').href = chat(ready
+        ? '¡Hola! Quiero pedir ' + (valid ? n : 1) + ' × ' + piece.title + ' · ' + tagLabel(selected) + '.'
+        : '¡Hola! Quiero personalizar un llavero con nombre.');
     }
     if (selected?.number) $('key-wa').href = chat('¡Hola! Quiero pedir ' + (valid ? n : 1) +
       ' × ' + piece.title + ' de la colección Modo Siesta. ' + cartLabel(selected) + '.');
   }
 
-  function select(product, finish, animal) {
+  function select(product, finish, options) {
     const reset = piece?.id !== product.id;
     piece = product;
-    selected = animal || selectionFor(piece, finish);
+    selected = options || selectionFor(piece, finish);
     $('cart-controls').hidden = false;
-    $('key-links').hidden = !animal;
+    $('key-links').hidden = !options;
     notify('');
     fileButtons();
     amounts(reset ? 1 : controls[0].qty.value);
@@ -187,7 +194,8 @@ export function mountCart(catalog) {
     c.plus.onclick = () => { c.qty.stepUp(); amounts(c.qty.value); notify(''); };
     c.qty.oninput = () => {
       amounts(c.qty.value);
-      notify(c.add.disabled ? 'Elige entre 1 y ' + c.qty.max + ' unidades.' : '');
+      notify(isNameTag(piece) && !validTag(selected) ? 'Escribe el nombre para agregarlo.' :
+        c.add.disabled ? 'Elige entre 1 y ' + c.qty.max + ' unidades.' : '');
     };
     c.qty.onchange = () => {
       amounts(Math.max(1, Math.min(Math.trunc(Number(c.qty.value)) || 1, Number(c.qty.max))));

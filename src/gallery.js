@@ -14,6 +14,8 @@ import { updateExamples, watchPrices } from './live-prices.js';
 import { siestaNumber } from './siesta.js';
 import { mountCart } from './cart-shop.js';
 import { mountKeychains } from './siesta-shop.js';
+import { isNameTag } from './name-tag.js';
+import { mountNameShop } from './tag-shop.js';
 import { showKitPreview } from './kit-preview.js';
 import { mountReviews } from './reviews.js';
 
@@ -45,6 +47,7 @@ export function mountGallery(openDetail) {
   const display = createModelDisplay();
   const cart = mountCart(() => pieces);
   const keychains = mountKeychains(cart);
+  const names = mountNameShop(cart);
   const reviews = mountReviews();
   const stagePhoto = $('stage-photo');
   const stageView = $('stage-view');
@@ -214,7 +217,15 @@ export function mountGallery(openDetail) {
     selection = index;
     const piece = results[index];
     const animal = siestaNumber(piece);
+    if (!$('key-families').hidden) {
+      const active = animal ? $('family-animals') : $('family-name');
+      for (const link of $('key-families').children) {
+        if (link === active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
     keychains.close();
+    names.close();
     const design = designFor(piece);
     const stage = stageView.closest('.figure-stage');
     stage.classList.toggle('has-painting', Boolean(design?.painted));
@@ -227,7 +238,7 @@ export function mountGallery(openDetail) {
     stage.classList.toggle('studio-palette', Boolean(design?.detailView && design.inks?.length >= 5));
     photoIndex = 0;
     finish = finishByPiece.get(piece.id) ?? initialFinish(design, piece);
-    if (!animal) {
+    if (!animal && !isNameTag(piece)) {
       paintControls(finish, design);
       showQuote('figure', piece, finish);
       cart.select(piece, finish);
@@ -270,10 +281,11 @@ export function mountGallery(openDetail) {
       const tile = strip.children[index];
       strip.scrollLeft = tile.offsetLeft - (strip.clientWidth - tile.clientWidth) / 2;
     }
-    if (animal) {
+    if (animal || isNameTag(piece)) {
       ++photoRequest;
       display.close();
-      keychains.show(piece);
+      if (animal) keychains.show(piece);
+      else names.show(piece);
     } else showViewer(piece);
     if (measure) measurePiece(piece);
   }
@@ -352,6 +364,7 @@ export function mountGallery(openDetail) {
 
   function render() {
     keychains.close();
+    names.close();
     viewedPiece = null;
     const query = search.value.trim();
     const matches = query && catalogSearch(query);
@@ -380,6 +393,7 @@ export function mountGallery(openDetail) {
     const filter = !query && !requestedKey && menus.get(section?.slug);
     for (const menu of menus.values()) menu.nav.hidden = filter !== menu;
     status.replaceChildren();
+    $('key-families').hidden = true;
     if (overview) {
       display.close();
       if (!sections.length)
@@ -395,6 +409,23 @@ export function mountGallery(openDetail) {
         ? pieces.filter((p) => p.section_id === section.id)
         : pieces;
     if (filter) results = filterCollection(results, filter);
+    if (section?.slug === 'llaveritos' && !query && !requestedKey) {
+      const named = results.findIndex(isNameTag);
+      const animals = results.filter(siestaNumber);
+      if (named >= 0 && animals.length) {
+        $('key-families').hidden = false;
+        $('family-animals').querySelector('span').textContent = animals.length;
+        for (const [id, i] of [['family-name', named], ['family-animals', results.indexOf(animals[0])]]) {
+          const link = $(id);
+          link.href = linkTo(results[i]);
+          link.onclick = e => {
+            if (e.button !== 0 || modified(e)) return;
+            e.preventDefault();
+            if (!link.hasAttribute('aria-current')) showPiece(i, true);
+          };
+        }
+      }
+    }
     $('index-title').textContent = query
       ? 'Coincidencias'
       : all
@@ -459,7 +490,7 @@ export function mountGallery(openDetail) {
         if (onPiecePage() && i !== selection) return;
         event.preventDefault();
         if (i !== selection) showPiece(i);
-        if (siestaNumber(p)) keychains.focus();
+        if (siestaNumber(p) || isNameTag(p)) keychains.focus();
       };
       return tile;
     });
@@ -547,6 +578,7 @@ export function mountGallery(openDetail) {
         cart.refresh();
         if (exhibit.hidden || !results[selection]) return;
         if (siestaNumber(results[selection])) keychains.refresh();
+        else if (isNameTag(results[selection])) names.refresh();
         else showQuote('figure', results[selection], finish);
         if ($('piece-dialog').open) showQuote('detail', results[selection], finish);
         Array.from(strip.children).forEach((tile, i) => {

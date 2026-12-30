@@ -18,7 +18,8 @@ import {
 import './payment.css';
 
 const $ = id => document.getElementById(id);
-const query = new URLSearchParams(location.search);
+const personal = !location.search && location.hash.startsWith('#carrito=');
+const query = new URLSearchParams(personal ? location.hash.slice(1) : location.search);
 const form = $('purchase');
 const fields = form.elements;
 const reference = query.get('pedido');

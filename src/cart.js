@@ -2,6 +2,7 @@ import { colors, designFor, quoteFor, white } from './finishes.js';
 import { resolveItem, validId } from './purchase.js';
 import { decodeBasket, encodeBasket, lineLabel, maxBasketLines, resolveBasket } from './siesta-cart.js';
 import { siestaId, siestaNumber } from './siesta.js';
+import { decodeNameKey, isNameTag, nameId, nameKey, tagLabel } from './name-tag.js';
 
 export const maxUnits = 99;
 export const productId = line => line.number ? siestaId(line.number) : line.pieceId;
@@ -25,6 +26,7 @@ const variants = Object.fromEntries(Object.entries(codes).map(([name, code]) => 
 // Keep accepting previously shared Modo Siesta links without reinterpreting them.
 export function lineKey(line) {
   if (line?.number != null) return encodeBasket([{ ...line, quantity: 1 }])?.slice(0, -1) || null;
+  if (line?.pieceId === nameId) return nameKey(line);
   if (!validId(line?.pieceId) || line.pieceId !== line.pieceId.toLowerCase() ||
       siestaNumber({ id: line.pieceId }) || !Object.hasOwn(codes, line.variant)) return null;
   const { slots, variant } = line;
@@ -58,6 +60,12 @@ export function decodeCart(value) {
   if (parts.length > maxBasketLines) return null;
   const lines = [];
   for (const part of parts) {
+    if (part.startsWith('n')) {
+      const tag = decodeNameKey(part);
+      if (!tag) return null;
+      lines.push(tag);
+      continue;
+    }
     if (part.length <= 6) {
       const animal = decodeBasket(part);
       if (!animal || animal.length !== 1) return null;
@@ -97,6 +105,12 @@ function resolveLine(line, piece) {
   }
   const { pieceId, variant, slots, quantity } = line;
   if (siestaNumber(piece)) return null;
+  if (isNameTag(piece)) {
+    const { name, style, base, letters, mark } = line;
+    const { unitPrice, regularPrice, size } = quoteFor(piece, white());
+    return { pieceId, variant, quantity, name, style, base, letters, mark,
+      unitPrice, regularPrice, size, label: tagLabel(line), title: piece.title };
+  }
   let quote;
   if (isFile(line)) {
     quote = resolveItem(piece, variant, null)?.quote;
@@ -144,6 +158,8 @@ export function cartUrl(lines) {
   if (!lines?.length) return null;
   const encoded = encodeCart(lines);
   if (!encoded) return null;
+  // Keep personalized names out of server access logs and HTTP referrers.
+  if (lines.some(line => line.variant === 'name')) return '/pago/#carrito=' + encoded;
   return '/pago/?' + (lines.every(line => line.number) ? 'llaveritos' : 'carrito') + '=' + encoded;
 }
 

@@ -38,7 +38,7 @@ export function sectionPoster(section, pieces, { previewSrc } = {}) {
   const cover = selected || original || pieces[0];
   const custom = Boolean(upload || selected);
   const panorama = custom ? null : collectionPanorama(portrait, pieces);
-  const group = !custom && portrait === 'llaveritos' ? 'Modo Siesta' : panorama?.caption;
+  const group = !custom && portrait === 'llaveritos' ? 'Nombres y animalitos' : panorama?.caption;
   const caption = upload ? '' : group || cover?.title || '';
   const alt = upload ? collectionCopy(section).card : cover ? imageAlt(cover) : '';
   return {

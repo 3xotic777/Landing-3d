@@ -56,7 +56,7 @@ export function physicalOffer(url, quote) {
 export function selectionFields(url, quote, finish) {
   return {
     offers: physicalOffer(url, quote),
-    color: finish.design?.painted ? undefined : finish.design
+    color: quote.variant === 'name' ? 'Dos colores a elección' : finish.design?.painted ? undefined : finish.design
       ? finish.design.inks.map(([name]) => name).join(' / ') : colorLabel(finish),
   };
 }

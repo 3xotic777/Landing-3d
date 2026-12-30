@@ -14,6 +14,14 @@ export function cartImage(line, piece) {
   image.loading = 'lazy';
   image.src = line.number ? siestaImage(line.number, line.fixed, line.white)
     : line.colors ? imageUrl(piece.images[0]) : coverImage(piece);
+  if (line.variant === 'name') {
+    const key = 'tag:' + line.label;
+    if (!previews.has(key)) {
+      if (previews.size >= 80) previews.delete(previews.keys().next().value);
+      previews.set(key, import('./tag-preview.js').then(m => m.cartTagUrl(line)).catch(() => null));
+    }
+    previews.get(key).then(url => { if (url) image.src = url; });
+  }
   if (line.colors) {
     const sheet = filamentSheet(piece.model) || pieceKey(piece);
     if (sheet && !sheet.endsWith('-portada')) {

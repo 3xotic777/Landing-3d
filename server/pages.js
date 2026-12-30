@@ -9,6 +9,7 @@ import { selectionFields, workshopPolicy } from '../src/product-offer.js';
 import { reviewFields, reviewRows, reviewSummary } from '../src/review-data.js';
 import productCopy from './product-copy.json' with { type: 'json' };
 import { icon } from '../src/icons.js';
+import { isNameTag } from '../src/name-tag.js';
 
 const site = 'https://capaco3d.com';
 const absolute = path => new URL(path, site).href;
@@ -17,6 +18,10 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const inCollection = (data, section) => data.pieces.filter(p => p.section_id === section.id);
 
 function pieceCopy(piece, quote) {
+  if (isNameTag(piece)) return {
+    title: 'Llavero con nombre personalizado en 3D',
+    description: 'Escribe tu nombre, elige el tipo de letra y combina dos colores. Mira cómo queda tu llavero en relieve antes de pedirlo. Envíos a toda Colombia.',
+  };
   if (piece.sectionSlug === 'llaveritos') return {
     title: 'Llavero 3D · ' + piece.title + ' | Modo Siesta',
     description: piece.description + ' Elige un llavero fijo o articulado, en blanco o a color. Combina varios en un solo envío.',
@@ -219,6 +224,7 @@ export function catalogPage(html, data, section, piece, reviews) {
   // Real content and navigable links are available even before the 3D viewer loads.
   if (current) {
     $('#exhibit').removeAttr('hidden');
+    if (isNameTag(current)) $('.figure-studio').addClass('named');
     $('#stage-image').attr('src', coverImage(current)).attr('alt', imageAlt(current)).attr('fetchpriority', 'high');
     if (piece) $('#feature-title').replaceWith($('<h1 id="feature-title" aria-live="polite"></h1>').text(piece.title));
     else $('#feature-title').append($('<a class="piece-permalink"></a>').attr('href', piecePath(section, current)).text(current.title));

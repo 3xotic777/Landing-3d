@@ -3,6 +3,7 @@ import printFiles from './print-files.json' with { type: 'json' };
 import { validPhone } from './quote-rules.js';
 import { priceFor } from './pricing.js';
 import { siestaNumber } from './siesta.js';
+import { isNameTag } from './name-tag.js';
 
 export const outsideShipping = 10000;
 export const bogota = 'Bogotá D.C.';
@@ -35,7 +36,7 @@ export function fileFor(piece) {
 }
 
 export function purchaseUrl(piece, finish) {
-  if (siestaNumber(piece)) return null; // Only the basket captures both options.
+  if (siestaNumber(piece) || isNameTag(piece)) return null; // Only the basket captures both options.
   const quote = quoteFor(piece, finish);
   if (!quote.unitPrice) return null;
   const params = new URLSearchParams({ pieza: piece.id, acabado: quote.variant });
@@ -50,7 +51,7 @@ export const fileOffer = file => ({
 
 // Rebuild from the published model, never from a label, price or design supplied by a browser.
 export function resolveItem(piece, variant, color) {
-  if (!piece) return null;
+  if (!piece || isNameTag(piece)) return null;
   if (variant === 'digital') {
     const file = fileFor(piece);
     if (!file || color != null) return null;

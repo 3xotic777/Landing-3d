@@ -166,12 +166,17 @@
             <a href="/accesorios/#juegos" data-group="Juegos">Juegos<span></span></a>
             <a href="/accesorios/#lectura" data-group="Lectura">Lectura<span></span></a>
           </nav>
+          <nav class="engineering-filters" id="key-families" aria-label="Estilos de llaveros" hidden>
+            <a id="family-name">Con nombre</a>
+            <a id="family-animals">Animalitos<span></span></a>
+          </nav>
           <div class="figure-studio">
             <div class="figure-stage">
               <div class="stage-viewport">
                 <div class="stage-readout"><span id="stage-category" role="status"></span><span id="stage-page"></span></div>
                 <button id="stage-photo" class="study-photo" type="button" aria-label="Ver fotos de la pieza"><img id="stage-image" alt="" /></button>
                 <div id="stage-view" hidden></div>
+                <div id="tag-stage" class="nt-stage" hidden></div>
                 <div id="key-zoom" hidden>
                   <button type="button" aria-label="Alejar" id="key-out">−</button>
                   <button type="button" aria-label="Acercar" id="key-in">+</button>
@@ -212,6 +217,7 @@
                 <div id="color-presets" role="group" aria-label="Combinaciones sugeridas" hidden></div>
               </div>
               <p class="figure-note" id="figure-note"></p>
+              <div id="tag-shop" class="nt-editor" hidden></div>
               <div id="key-shop" hidden>
                 <div class="key-option"><span>Versión</span>
                   <div role="group" aria-label="Versión del llaverito">

@@ -1,13 +1,14 @@
 import { siestaCount } from './siesta.js';
+import { isNameTag } from './name-tag.js';
 
 // Slugs identify existing collections. Editing the display copy never changes their URLs.
 const sections = {
   llaveritos: {
     card: 'Llaveritos',
     heading: 'Llaveritos',
-    title: 'Llaveritos de animales en 3D · Modo Siesta',
-    intro: 'Modo Siesta reúne ' + siestaCount + ' animalitos de 4 a 5 cm. Elige tus favoritos, fijos o articulados, y llévalos juntos en un solo pedido.',
-    description: 'Llaveritos de animales impresos en 3D. Elige pato, panda, pingüino, capibara y más, en blanco o a color. Combina varios en un solo envío a cualquier lugar de Colombia.',
+    title: 'Llaveritos con nombre y animalitos en 3D',
+    intro: 'Diseña un llavero con tu nombre o elige entre los ' + siestaCount + ' animalitos de Modo Siesta. Puedes combinarlos en un solo pedido.',
+    description: 'Personaliza tu llavero impreso en 3D con nombre, letra y colores. También hay animalitos fijos y articulados de Modo Siesta. Envíos a toda Colombia.',
   },
   'hogar-decoracion-y-plantas': {
     card: 'Macetas y decoración',
@@ -155,7 +156,8 @@ export function catalogSearch(input) {
   const generic = /\b(?:3d|impresion|impres[ao]s?)\b/.test(query);
   return (piece, section, group = '') => {
     const card = section ? collectionCopy(section).card : '';
-    const extra = section?.slug === 'llaveritos' ? 'modo siesta llaveros animales animalitos fijos articulados'
+    const extra = isNameTag(piece) ? 'llaveros nombres personalizado personalizados personalizar letras iniciales colores corazon estrella rayo'
+      : section?.slug === 'llaveritos' ? 'modo siesta llaveros animales animalitos fijos articulados'
       : group === 'Motores' ? 'soportes para motores' : group;
     const alias = section?.slug === 'llaveritos' && piece.title === 'Pato' ? 'patito amarillo' : '';
     const text = normalize([piece.title, section?.name, card, extra, alias, relatedTerms(piece, section)].join(' '));

@@ -1,5 +1,6 @@
 import { whatsapp } from './catalog-data.js';
 import { priceFor } from './pricing.js';
+import { isNameTag, namePrice } from './name-tag.js';
 import { siestaModel, siestaPrice } from './siesta.js';
 import designs from './piece-designs.json' with { type: 'json' };
 import prices from './piece-prices.json' with { type: 'json' };
@@ -101,17 +102,18 @@ export function quoteFor(piece, finish) {
   const unsupported = whiteBaseOnly && !design && (finish.slots.length !== 1 || finish.slots[0] !== 0);
   // A custom mix needs a quote even while only its first color is selected.
   const variant = design?.painted ? 'painted' : design ? 'design' : 'single';
-  const original = animal ? siestaPrice : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
+  const custom = isNameTag(piece);
+  const original = custom ? namePrice : animal ? siestaPrice : rates?.[variant] ?? (engineeringSpec(piece) ? technicalPrices[key] : null);
   const pricing = mix || unsupported ? { unitPrice: null } : priceFor(piece, variant, original);
   const rate = pricing.unitPrice;
   const amount = rate ? formatCOP(rate) : 'A cotizar';
-  const size = animal?.size || rates?.size || engineeringSpec(piece)?.size || '';
+  const size = custom ? 'Ancho según el nombre · 3,72 mm de grosor' : animal?.size || rates?.size || engineeringSpec(piece)?.size || '';
   const delivery = deliveryWindow(preparationFor(piece));
   const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + delivery.estimate
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';
 
-  const label = design ? designLabel(design) + ' · ' + design.name
+  const label = custom ? 'Nombre personalizado en relieve · Dos colores' : design ? designLabel(design) + ' · ' + design.name
     : whiteBaseOnly && rate ? 'En blanco · Sin diseño'
     : (mix ? 'Combinación · ' : 'Un color · ') + colorLabel(finish);
   let message = 'Hola, quiero cotizar «' + piece.title + '». ' + label + '.';
@@ -124,5 +126,5 @@ export function quoteFor(piece, finish) {
   if (rate) message += ' Vi un precio de ' + amount + ' por unidad con impuestos incluidos. ' + shippingNote;
   const link = new URL(whatsapp);
   link.searchParams.set('text', message);
-  return { amount, size, note, label, delivery, href: link.href, ...pricing, variant: mix ? 'mix' : variant };
+  return { amount, size, note, label, delivery, href: link.href, ...pricing, variant: custom ? 'name' : mix ? 'mix' : variant };
 }
