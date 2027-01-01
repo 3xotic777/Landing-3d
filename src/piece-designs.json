@@ -3002,15 +3002,15 @@
     "name": "Gryffindor",
     "defaultDesign": true,
     "mobileSheet": true,
-    "detailView": "Rostro de Harry, bufanda de franjas doradas, varita y Hedwig sobre el guante",
+    "detailView": "Harry con la bufanda cruzada sobre la túnica y Hedwig en el guante de cuero",
     "inks": [
       ["Tinta", "#202035", "Túnica, gafas y cabello"],
-      ["Granate", "#9E2433", "Bufanda y corbata"],
-      ["Oro", "#DCA74D", "Rayas y borde del pedestal"],
+      ["Granate", "#8E1733", "Bufanda y corbata"],
+      ["Oro", "#F4BD55", "Franjas, escudo y borde del pedestal"],
       ["Porcelana", "#F9F4E8", "Camisa y plumaje de Hedwig"],
-      ["Piel", "#F0B894", "Rostro y mano de la varita"],
+      ["Piel", "#F0B894", "Rostro y dedos"],
       ["Avellana", "#713F33", "Varita y guante"],
-      ["Verde", "#25856A", "Iris"]
+      ["Verde", "#25856A", "Ojos de Harry"]
     ],
     "studio": true,
     "note": "Acabado a color con detalles pintados a mano."
@@ -3019,11 +3019,11 @@
     "name": "Biblioteca de Hogwarts",
     "defaultDesign": true,
     "mobileSheet": true,
-    "detailView": "Los ojos color miel y los rizos castaños de Hermione junto al libro de hechizos",
+    "detailView": "Rizos de Hermione sobre la bufanda, cuello de la camisa y libro con estrella dorada",
     "inks": [
       ["Castaño", "#4C2E24", "Rizos, cejas e iris color miel"],
-      ["Granate", "#992035", "Bufanda, ribetes y portada del libro"],
-      ["Oro", "#E3B043", "Broches, franjas y base"],
+      ["Granate", "#8E1733", "Bufanda, ribetes y portada del libro"],
+      ["Oro", "#F4BD55", "Estrella del libro, franjas y base"],
       ["Piel", "#E9B697", "Rostro y dedos"],
       ["Tinta", "#202035", "Túnica y zapatos"],
       ["Marfil", "#FBF5E7", "Camisa y páginas"],
