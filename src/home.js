@@ -1,3 +1,4 @@
+import { setFor, setPhoto } from './sets.js';
 import { el, icons, icon, imageUrl, whatsapp } from './shared.js';
 import { mountGallery } from './gallery.js';
 import './gallery.css';
@@ -62,7 +63,8 @@ if ($('print-film')) {
 let current, currentFinish, currentCategory;
 function describeDetail(photo) {
   let label = currentCategory;
-  if (photo && designFor(current)?.painted) label += ' · Foto de referencia';
+  if (photo && setFor(current)) label += ' · Vista digital';
+  else if (photo && designFor(current)?.painted) label += ' · Foto de referencia';
   if (photo && designFor(current)?.darkStudio) label += ' · Vista digital';
   if (!photo && currentFinish.design?.photo === 'studio') label += ' · Simulación del diseño';
   $('detail-category').textContent = label;
@@ -78,11 +80,12 @@ function showPhoto(path) {
     painted.setAttribute('aria-pressed', 'false');
   }
   const img = el('img');
-  img.src = imageUrl(path);
+  const source = setPhoto(current, path, !currentFinish.design);
+  img.src = imageUrl(source);
   if (!currentFinish.design && isStudioPhoto(current, path)) {
     studioPrint(path, hexColors(currentFinish)).then(src => { img.src = src; }).catch(() => {});
   }
-  img.alt = !currentFinish.design && isStudioPhoto(current, path) ? current.title : imageAlt(current, path);
+  img.alt = !currentFinish.design && isStudioPhoto(current, path) ? current.title : imageAlt(current, source);
   $('detail-picture').replaceChildren(img);
   $('detail-thumbs')
     .querySelectorAll('button')
@@ -97,6 +100,7 @@ function showPhoto(path) {
   }
 }
 function firstPhoto() {
+  if (setFor(current)) return current.images[0];
   return (currentFinish.design?.whiteBaseOnly && current.images[1]) || current.images[0];
 }
 async function rotateModel(button) {
@@ -125,6 +129,7 @@ function detail(piece, category, finish) {
   currentFinish = finish;
   currentCategory = category;
   $('detail-picture').classList.toggle('night-studio', Boolean(designFor(piece)?.darkStudio));
+  dialog.classList.toggle('set-details', Boolean(setFor(piece)));
   $('detail-title').textContent = piece.title;
   $('detail-description').textContent = piece.description;
   $('detail-credit').textContent = piece.credit
@@ -151,9 +156,9 @@ function detail(piece, category, finish) {
     piece.images.forEach((path, i) => {
       const b = el('button', 'thumb');
       b.dataset.path = path;
-      b.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' · ' + imageAlt(piece, path));
+      b.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' · ' + imageAlt(piece, setPhoto(piece, path, !finish.design)));
       const img = el('img');
-      img.src = imageUrl(path);
+      img.src = imageUrl(setPhoto(piece, path, !finish.design));
       img.alt = '';
       b.append(img);
       b.onclick = () => showPhoto(path);

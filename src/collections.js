@@ -1,3 +1,4 @@
+import { setFor } from './sets.js';
 import { siestaCount } from './siesta.js';
 import { isNameTag } from './name-tag.js';
 
@@ -115,6 +116,8 @@ export function accessoryGroup(piece) {
 }
 
 function relatedTerms(piece, section) {
+  const set = setFor(piece);
+  if (set) return 'colección ' + set.search + ' ' + set.pieces.map(([name]) => name).join(' ');
   const key = piece.model?.split('/').pop() || '';
   if (section?.slug === 'ecosistemas') {
     const details = {

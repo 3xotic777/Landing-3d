@@ -1,3 +1,4 @@
+import { setFor, setPhoto } from './sets.js';
 import { catalog, el, icons, imageUrl, supabaseUrl, whatsapp } from './shared.js';
 import { colors, deliveryWindow, preparationForOrder, formatCOP, isEngineering, pieceKey } from './finishes.js';
 import { filamentSheet, orderThumbnail } from './turntable.js';
@@ -104,12 +105,15 @@ async function prepare() {
   } else {
     const category = data.sections.find(section => section.id === piece.section_id);
     $('return').href = piecePath(category, piece);
-    $('return').lastChild.textContent = 'Volver a la pieza';
+    $('return').lastChild.textContent = setFor(piece) ? 'Volver a la colección' : 'Volver a la pieza';
     $('kind').textContent = digital ? 'Descarga digital' : 'Impresión 3D por encargo';
     $('title').textContent = piece.title;
     $('finish').textContent = quote.label;
-    $('image').src = item.finish?.design || digital ? coverImage(piece) : imageUrl(piece.images[0]);
-    $('image').alt = item.finish?.design || digital ? imageAlt(piece) : piece.title;
+    const picture = item.finish?.design || digital ? coverImage(piece)
+      : imageUrl(setPhoto(piece, piece.images[0], true));
+    if (setFor(piece)) $('image').classList.add('tinted');
+    $('image').src = picture;
+    $('image').alt = item.finish?.design || digital || setFor(piece) ? imageAlt(piece, picture) : piece.title;
     $('dimensions').textContent = quote.size;
   }
   $('units').hidden = fields.quantity.disabled = digital || isBasket;
@@ -162,7 +166,7 @@ async function prepare() {
       const hex = colors[item.finish.slots[0]][1];
       $('swatch').style.backgroundColor = hex;
       const sheet = filamentSheet(piece.model) || pieceKey(piece);
-      if (sheet && !sheet.endsWith('-portada')) {
+      if (!setFor(piece) && sheet && !sheet.endsWith('-portada')) {
         orderThumbnail(sheet, [hex]).then(url => {
           $('image').src = url;
           $('image').classList.add('tinted');

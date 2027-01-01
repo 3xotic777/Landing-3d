@@ -1,3 +1,4 @@
+import { isSetList } from './sets.js';
 import { imageUrl, whatsapp } from './catalog-data.js';
 import { designFor, formatCOP, initialFinish, quoteFor, white } from './finishes.js';
 import { saleLabel, saleDate } from './pricing.js';
@@ -37,6 +38,15 @@ export function sectionPoster(section, pieces, { previewSrc } = {}) {
   const portrait = original && portraitOf(original);
   const cover = selected || original || pieces[0];
   const custom = Boolean(upload || selected);
+  if (!custom && isSetList(section, pieces) && pieces.length === 2) {
+    return {
+      src: '/media/colecciones-taller.webp', art: 'sets', custom,
+      panorama: { src: '/media/colecciones-taller-amplia.webp', media: '(min-width: 721px)' },
+      caption: section.card_caption?.trim() || 'Hogwarts y Pequeños guerreros',
+      alt: section.cover_alt?.trim() || 'El castillo de Hogwarts junto a figuras de Pequeños guerreros',
+      edited: Boolean(section.card_title?.trim() || section.card_caption?.trim()),
+    };
+  }
   const panorama = custom ? null : collectionPanorama(portrait, pieces);
   const group = !custom && portrait === 'llaveritos' ? 'Nombres y animalitos' : panorama?.caption;
   const caption = upload ? '' : group || cover?.title || '';

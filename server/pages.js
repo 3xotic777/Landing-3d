@@ -1,3 +1,5 @@
+import { setFor, setSection, isSetList } from '../src/sets.js';
+import { setChooser, setInventory, setPrices } from '../src/set-catalog.js';
 import { load } from 'cheerio/slim';
 import { imageUrl } from '../src/catalog-data.js';
 import { piecePath, sectionPath } from '../src/catalog-paths.js';
@@ -103,9 +105,17 @@ export function quoteWithExamples(html, data) {
 }
 
 // The homepage stays static. The browser refreshes its cards from the live catalog.
+function setNavigation($, data) {
+  const sets = data.sections.find(s => s.id === setSection);
+  if (sets && data.pieces.some(p => p.section_id === sets.id)) {
+    $('.sets-link').removeAttr('hidden').attr('href', sectionPath(sets)).text(sectionName(sets));
+  }
+}
+
 export function homeWithLinks(html, data) {
   const $ = load(html);
   $('#catalog-status').empty();
+  setNavigation($, data);
   const wall = $('#collection-wall').empty();
   for (const section of data.sections) {
     const pieces = inCollection(data, section);
@@ -121,7 +131,8 @@ export function homeWithLinks(html, data) {
       card.append($('<picture></picture>').append(source, image));
     } else card.append(image);
     const top = $('<div class="poster-top"><span class="poster-count"></span><span class="poster-arrow" data-icon="upRight"></span></div>');
-    top.find('.poster-count').text(pieces.length + (pieces.length === 1 ? ' pieza' : ' piezas'));
+    const unit = section.id === setSection ? 'conjunto' : 'pieza';
+    top.find('.poster-count').text(pieces.length + ' ' + unit + (pieces.length === 1 ? '' : 's'));
     const caption = $('<div class="poster-caption"></div>')
       .append($('<h3></h3>').text(collectionCopy(section).card));
     if (poster.caption) caption.append($('<span class="poster-credit"></span>').text(poster.caption));
@@ -205,11 +216,12 @@ export function catalogPage(html, data, section, piece, reviews) {
   $('link[rel=preload], .hero, .print-examples').remove();
   $('a[href="#inicio"]').attr('href', '/');
   $('header a[href="#catalogo"]').attr('href', '/#catalogo');
+  setNavigation($, data);
   $('#catalogo').attr('data-section-id', section.id);
   if (section.slug === 'llaveritos') $('#catalogo').attr('data-keychains', '');
   $('#gallery-context, #collection-wall').empty().attr('hidden', '');
   $('#catalog-status').empty();
-  const trail = $('<nav class="catalog-trail" aria-label="Ruta del catálogo"><a id="back-collections" class="gallery-back" href="/#catalogo"><span data-icon="left"></span>Colecciones</a></nav>');
+  const trail = $('<nav class="catalog-trail" aria-label="Ruta del catálogo"><a id="back-collections" class="gallery-back" href="/#catalogo"><span data-icon="left"></span>Catálogo</a></nav>');
   if (piece) {
     $('#catalogo').attr('data-piece-id', piece.id);
     trail.append('<span aria-hidden="true">/</span>', $('<a></a>').attr('href', sectionPath(section)).text(sectionName(section)));
@@ -222,7 +234,9 @@ export function catalogPage(html, data, section, piece, reviews) {
   $('#catalog-title').text(piece ? sectionName(section) : category.heading).append('<span>.</span>');
 
   // Real content and navigable links are available even before the 3D viewer loads.
-  if (current) {
+  if (!piece && isSetList(section, pieces)) {
+    $('#set-selection').removeAttr('hidden').html(setChooser(section, pieces));
+  } else if (current) {
     $('#exhibit').removeAttr('hidden');
     if (isNameTag(current)) $('.figure-studio').addClass('named');
     $('#stage-image').attr('src', coverImage(current)).attr('alt', imageAlt(current)).attr('fetchpriority', 'high');
@@ -268,6 +282,18 @@ export function catalogPage(html, data, section, piece, reviews) {
     if (design) $('#piece-design').removeAttr('hidden').text(designLabel(design))
       .attr('aria-pressed', String(Boolean(finish.design)));
     $('#finish-name').text(finish.design?.name || colorLabel(finish));
+    const set = setFor(current);
+    if (set) {
+      $('.figure-studio').addClass('set-offer');
+      $('.figure-stage').addClass('wide-piece has-painting');
+      $('#set-inventory').removeAttr('hidden').html(setInventory(current));
+      $('#set-jump').removeAttr('hidden').text('Ver las ' + set.count + ' ↓');
+      $('#finish-name').text('El acabado se aplica a toda la colección.');
+      const [single, painted] = setPrices(current);
+      $('#single-color').append($('<small></small>').text(single.amount.replace(' COP', '')));
+      $('#piece-design').append($('<small></small>').text(painted.amount.replace(' COP', '')));
+      $('#index-title').text('Colecciones completas');
+    }
     $('#index-count').text(String(pieces.length));
     for (const p of pieces) {
       const tile = $('<a class="piece-tile"></a>').attr('href', piecePath(section, p));

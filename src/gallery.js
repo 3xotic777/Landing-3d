@@ -1,3 +1,6 @@
+import { isSetList, setFor, setSection } from './sets.js';
+import { setChooser } from './set-catalog.js';
+import { mountSetGallery } from './set-gallery.js';
 import { catalog, db, el, icon, imageUrl } from './shared.js';
 import { sectionQuery } from './catalog-data.js';
 import { sectionPath, piecePath, withPaths } from './catalog-paths.js';
@@ -28,6 +31,7 @@ export function mountGallery(openDetail) {
   const search = $('piece-search');
   const wall = $('collection-wall');
   const exhibit = $('exhibit');
+  const selectionPage = $('set-selection');
   const menus = new Map([
     ['ingenieria', { nav: $('engineering-filters'), groupOf: p => engineeringSpec(p)?.group }],
     ['accesorios', { nav: $('accessory-filters'), groupOf: accessoryGroup }],
@@ -55,6 +59,10 @@ export function mountGallery(openDetail) {
   const finishByPiece = new Map();
   let finish = white();
   let photoIndex = 0;
+  const sets = mountSetGallery(index => {
+    photoIndex = index;
+    showPhoto(results[selection]);
+  });
   const paintControls = mountFilaments($('filaments'), (next) => {
     const piece = results[selection];
     const changeView = next.design?.key !== finish.design?.key;
@@ -62,6 +70,7 @@ export function mountGallery(openDetail) {
     finishByPiece.set(piece.id, next);
     showQuote('figure', piece, next);
     cart.select(piece, next);
+    if (setFor(piece)) sets.select(piece, next);
     if (changeView || !piece.model) showViewer(piece, display.getPose());
     else display.setColors(hexColors(next));
   });
@@ -77,6 +86,10 @@ export function mountGallery(openDetail) {
     stagePhoto.disabled = !hasAngles;
     stagePhoto.classList.toggle('sculpture', Boolean(studio));
     $('retry-figure').hidden = !failed;
+    if (setFor(piece)) {
+      sets.show(photoIndex);
+      return;
+    }
     if (studio) {
       const view = (photoIndex + 1) + ' / ' + piece.images.length;
       picture.alt = finish.design ? imageAlt(piece, path) : piece.title + ', vista ' + view;
@@ -243,6 +256,7 @@ export function mountGallery(openDetail) {
       showQuote('figure', piece, finish);
       cart.select(piece, finish);
     }
+    sets.select(piece, finish);
     const title = $('feature-title');
     if (page.pieceId === piece.id) title.textContent = piece.title;
     else {
@@ -381,7 +395,7 @@ export function mountGallery(openDetail) {
     const heading = query
       ? 'Resultados'
       : section ? (requestedKey ? sectionName(section) : collectionCopy(section).heading)
-        : all ? 'Todas las piezas' : 'Colecciones';
+        : all ? 'Todas las piezas' : 'Catálogo';
     $('catalog-title').replaceChildren(
       document.createTextNode(heading),
       el('span', '', '.'),
@@ -390,6 +404,7 @@ export function mountGallery(openDetail) {
     const intro = document.querySelector('.collection-description');
     if (intro) intro.hidden = Boolean(query || legacy);
     exhibit.hidden = overview;
+    selectionPage.hidden = true;
     const filter = !query && !requestedKey && menus.get(section?.slug);
     for (const menu of menus.values()) menu.nav.hidden = filter !== menu;
     status.replaceChildren();
@@ -399,7 +414,7 @@ export function mountGallery(openDetail) {
       if (!sections.length)
         status.textContent = 'El taller está preparando sus colecciones.';
       else if (scope)
-        status.textContent = 'Esta colección ya no está disponible. Explora las demás colecciones.';
+        status.textContent = 'Esta sección ya no está disponible. Explora el catálogo.';
       $('see-all').hidden = !pieces.length;
       return;
     }
@@ -408,6 +423,14 @@ export function mountGallery(openDetail) {
       : section
         ? pieces.filter((p) => p.section_id === section.id)
         : pieces;
+    if (!query && !requestedKey && isSetList(section, results)) {
+      display.close();
+      exhibit.hidden = true;
+      selectionPage.innerHTML = setChooser(section, results);
+      selectionPage.hidden = false;
+      measureCollection(heading);
+      return;
+    }
     if (filter) results = filterCollection(results, filter);
     if (section?.slug === 'llaveritos' && !query && !requestedKey) {
       const named = results.findIndex(isNameTag);
@@ -430,7 +453,7 @@ export function mountGallery(openDetail) {
       ? 'Coincidencias'
       : all
         ? 'Índice de piezas'
-        : 'Piezas de la colección';
+        : section?.id === setSection ? 'Colecciones completas' : 'Piezas de la colección';
     $('index-count').textContent = String(results.length);
     const hasRequest = section && !query && requestedKey;
     const requested = hasRequest
@@ -461,7 +484,7 @@ export function mountGallery(openDetail) {
       const reset = el(
         'button',
         'gallery-link',
-        query ? 'Limpiar búsqueda' : 'Explorar colecciones',
+        query ? 'Limpiar búsqueda' : 'Explorar catálogo',
       );
       reset.onclick = query
         ? () => {
@@ -532,10 +555,17 @@ export function mountGallery(openDetail) {
   function drawSections() {
     sectionsById.clear();
     for (const s of sections) sectionsById.set(s.id, s);
+    const nav = document.querySelector('.sets-link');
+    const sets = sectionsById.get(setSection);
+    nav.hidden = !sets || !pieces.some(p => p.section_id === setSection);
+    if (!nav.hidden) {
+      nav.href = sectionPath(sets);
+      nav.textContent = sectionName(sets);
+    }
     wall.replaceChildren(...sections.map(s =>
       collectionPoster(s, pieces.filter(p => p.section_id === s.id))));
     $('gallery-total').textContent = sections.length +
-      (sections.length === 1 ? ' colección' : ' colecciones') + ' · ' + pieceCount(pieces.length);
+      (sections.length === 1 ? ' sección' : ' secciones') + ' · ' + pieceCount(pieces.length);
   }
 
   // Reflect saves from the panel without restarting the viewer or losing a search.
@@ -569,17 +599,21 @@ export function mountGallery(openDetail) {
   });
 
   async function load() {
-    if (!wall.childElementCount && exhibit.hidden) status.textContent = 'Cargando las colecciones…';
+    if (!wall.childElementCount && exhibit.hidden && selectionPage.hidden) status.textContent = 'Cargando el catálogo…';
     try {
       ({ sections, pieces } = await catalog());
       updateExamples(pieces);
       watchPrices(pieces, () => {
         updateExamples(pieces);
         cart.refresh();
+        if (!selectionPage.hidden) selectionPage.innerHTML = setChooser(section, results);
         if (exhibit.hidden || !results[selection]) return;
         if (siestaNumber(results[selection])) keychains.refresh();
         else if (isNameTag(results[selection])) names.refresh();
-        else showQuote('figure', results[selection], finish);
+        else {
+          showQuote('figure', results[selection], finish);
+          sets.prices(results[selection]);
+        }
         if ($('piece-dialog').open) showQuote('detail', results[selection], finish);
         Array.from(strip.children).forEach((tile, i) => {
           const { price, badge } = tileInfo(results[i]);

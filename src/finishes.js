@@ -31,7 +31,16 @@ export const designLabel = design =>
   design?.painted || (design?.mechanism && !design.filamentOnly) ? 'Pintada a mano' : 'Con diseño';
 export const colorLabel = ({ slots }) => slots.map(i => colors[i][0]).join(' · ');
 
+// The order service can reconstruct a set from its permanent ID, even after
+// the cover or the public title changes. Each ID is one physical line.
+const sets = new Map([
+  ['adc4dac4-f0ce-4ca4-8144-52bc2dfcc72f', 'coleccion-hogwarts'],
+  ['ab81fdba-ad3d-4070-9463-896ff6fcad92', 'coleccion-pequenos-guerreros'],
+]);
+export const setKey = piece => sets.get(piece?.id);
+
 export function pieceKey(piece) {
+  if (setKey(piece)) return setKey(piece);
   return piece.model ? piece.model.split('/').pop() : piece.images[0]?.match(/^\/media\/([a-z0-9-]+)\.webp$/)?.[1];
 }
 
@@ -61,6 +70,8 @@ const sculptures = [
 ];
 
 export function preparationFor(piece) {
+  if (setKey(piece) === 'coleccion-pequenos-guerreros') return 'warriors';
+  if (setKey(piece) === 'coleccion-hogwarts') return 'sculpture';
   if (isCastleShelf(piece)) return 'shelf';
   if (sculptures.some(([id, model]) => piece?.id === id || piece?.model === model)) return 'sculpture';
   return 'standard';
@@ -72,8 +83,8 @@ export function preparationForOrder(lines, pieces = []) {
     if (line.variant === 'digital' || line.unitPrice === null) continue;
     const item = pieces.find(p => p.id === line.pieceId) ?? { id: line.pieceId };
     const type = preparationFor(item);
-    if (type === 'shelf') return type;
-    if (type === 'sculpture') result = type;
+    if (type === 'warriors') return type;
+    if (type === 'shelf' || (type === 'sculpture' && result === 'standard')) result = type;
   }
   return result;
 }
@@ -81,7 +92,7 @@ export function preparationForOrder(lines, pieces = []) {
 export const includesShelf = (lines, pieces) => preparationForOrder(lines, pieces) === 'shelf';
 
 export function deliveryWindow(type = 'standard') {
-  const preparation = type === 'shelf' ? [18, 25] : type === 'sculpture' ? [8, 15] : [3, 10];
+  const preparation = type === 'warriors' ? [28, 40] : type === 'shelf' ? [18, 25] : type === 'sculpture' ? [8, 15] : [3, 10];
   const transit = [2, 5];
   const [min, max] = preparation.map((days, i) => days + transit[i]);
   return {
@@ -109,11 +120,13 @@ export function quoteFor(piece, finish) {
   const amount = rate ? formatCOP(rate) : 'A cotizar';
   const size = custom ? 'Ancho según el nombre · 3,72 mm de grosor' : animal?.size || rates?.size || engineeringSpec(piece)?.size || '';
   const delivery = deliveryWindow(preparationFor(piece));
-  const note = rate ? 'Precio por unidad con impuestos incluidos. ' + shippingNote + ' ' + delivery.estimate
+  const unit = setKey(piece) ? 'colección completa' : 'unidad';
+  const note = rate ? 'Precio por ' + unit + ' con impuestos incluidos. ' + shippingNote + ' ' + delivery.estimate
     : mix ? 'Cotiza tu combinación por WhatsApp.'
     : 'Consulta el precio de esta pieza por WhatsApp.';
 
   const label = custom ? 'Nombre personalizado en relieve · Dos colores' : design ? designLabel(design) + ' · ' + design.name
+    : setKey(piece) && rate ? 'En blanco · ' + designs[key].name
     : whiteBaseOnly && rate ? 'En blanco · Sin diseño'
     : (mix ? 'Combinación · ' : 'Un color · ') + colorLabel(finish);
   let message = 'Hola, quiero cotizar «' + piece.title + '». ' + label + '.';
@@ -123,7 +136,7 @@ export function quoteFor(piece, finish) {
   }
   if (mix && finish.slots.length > 1) message += ' De la base a la parte superior.';
   if (size) message += ' ' + size + '.';
-  if (rate) message += ' Vi un precio de ' + amount + ' por unidad con impuestos incluidos. ' + shippingNote;
+  if (rate) message += ' Vi un precio de ' + amount + ' por ' + unit + ' con impuestos incluidos. ' + shippingNote;
   const link = new URL(whatsapp);
   link.searchParams.set('text', message);
   return { amount, size, note, label, delivery, href: link.href, ...pricing, variant: custom ? 'name' : mix ? 'mix' : variant };

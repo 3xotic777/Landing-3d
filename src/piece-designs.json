@@ -1,4 +1,64 @@
 {
+  "coleccion-hogwarts": {
+    "name": "10 piezas",
+    "whiteBaseOnly": true,
+    "painted": true,
+    "defaultDesign": true,
+    "wide": true,
+    "note": "Los tonos de la pintura pueden variar. Los dos llaveros incluyen argolla.",
+    "inks": [
+      [
+        "Granate",
+        "#8E1833",
+        "Bufandas"
+      ],
+      [
+        "Oro",
+        "#E7B554",
+        "Escudos"
+      ],
+      [
+        "Pizarra",
+        "#1B2D47",
+        "Techos y túnicas"
+      ],
+      [
+        "Cuero",
+        "#794A2A",
+        "Sombrero"
+      ]
+    ]
+  },
+  "coleccion-pequenos-guerreros": {
+    "name": "13 figuras",
+    "whiteBaseOnly": true,
+    "painted": true,
+    "defaultDesign": true,
+    "wide": true,
+    "note": "El precio incluye las 13 bases individuales. Los tonos de la pintura pueden variar.",
+    "inks": [
+      [
+        "Verde militar",
+        "#305339",
+        "Uniformes"
+      ],
+      [
+        "Azul",
+        "#343A8F",
+        "Pelaje y armaduras"
+      ],
+      [
+        "Latón",
+        "#CE8B34",
+        "Bases y accesorios"
+      ],
+      [
+        "Grafito",
+        "#27292F",
+        "Botas y máquinas"
+      ]
+    ]
+  },
   "repisa-junco": {
     "name": "Grafito y lino",
     "defaultDesign": true,

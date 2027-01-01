@@ -1,3 +1,4 @@
+import { setFor, setPhoto } from './sets.js';
 import './cart-view.css';
 import { el, imageUrl } from './shared.js';
 import { coverImage } from './catalog-media.js';
@@ -12,6 +13,10 @@ export function cartImage(line, piece) {
   const image = el('img', line.number ? 'animal' : 'piece');
   image.alt = '';
   image.loading = 'lazy';
+  if (setFor(piece)) {
+    image.src = imageUrl(setPhoto(piece, piece.images[0], line.variant === 'single', true));
+    return image;
+  }
   image.src = line.number ? siestaImage(line.number, line.fixed, line.white)
     : line.colors ? imageUrl(piece.images[0]) : coverImage(piece);
   if (line.variant === 'name') {

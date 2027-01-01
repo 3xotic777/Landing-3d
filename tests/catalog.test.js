@@ -83,8 +83,8 @@ test('Las combinaciones y piezas sin tarifa se cotizan sin arrastrar un importe'
   assert.equal($('#piece-design[hidden]').length, 1);
 });
 
-test('Las 133 tarifas base incluyen precios en un color y en su acabado correspondiente', () => {
-  assert.equal(Object.keys(prices).length, 133);
+test('Las 135 tarifas base incluyen precios en un color y en su acabado correspondiente', () => {
+  assert.equal(Object.keys(prices).length, 135);
   let painted = 0;
   for (const [key, rates] of Object.entries(prices)) {
     const piece = { model: 'giro/' + key, title: key };
@@ -98,7 +98,7 @@ test('Las 133 tarifas base incluyen precios en un color y en su acabado correspo
     assert.equal(quoteFor(piece, white()).amount, '$' + rates.single.toLocaleString('es-CO') + ' COP');
     assert.equal(quoteFor(piece, { ...white(), design }).amount, '$' + other.toLocaleString('es-CO') + ' COP');
   }
-  assert.equal(painted, 6);
+  assert.equal(painted, 8);
 });
 
 test('Dos Link con el mismo nombre de acabado conservan sus tarifas por modelo', () => {

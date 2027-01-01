@@ -1,3 +1,4 @@
+import { setSection } from './sets.js';
 import { el, icon } from './shared.js';
 import { sectionPath } from './catalog-paths.js';
 import { collectionCopy } from './collections.js';
@@ -10,7 +11,9 @@ export function collectionPoster(section, pieces, options) {
   const label = collectionCopy(section).card;
   const poster = sectionPoster(section, pieces, options);
   card.href = sectionPath(section);
-  card.setAttribute('aria-label', label + ', ' + pieceCount(pieces.length));
+  const count = section.id === setSection ? pieces.length + (pieces.length === 1 ? ' conjunto' : ' conjuntos')
+    : pieceCount(pieces.length);
+  card.setAttribute('aria-label', label + ', ' + count);
   card.dataset.art = poster.art;
   card.toggleAttribute('data-edited', poster.edited);
   if (poster.src) {
@@ -29,7 +32,7 @@ export function collectionPoster(section, pieces, options) {
     } else card.append(art);
   }
   const top = el('div', 'poster-top');
-  top.append(el('span', 'poster-count', pieceCount(pieces.length)));
+  top.append(el('span', 'poster-count', count));
   const arrow = el('span', 'poster-arrow');
   arrow.innerHTML = icon('upRight');
   top.append(arrow);

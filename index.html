@@ -63,7 +63,7 @@
           <img class="brand-name" src="/marca-nombre.svg" alt="Capa a Capa 3D" width="176" height="24" />
         </a>
         <nav aria-label="Navegación principal">
-          <a href="#catalogo">Catálogo</a><a href="#proceso">Cómo imprimimos</a
+          <a href="#catalogo">Catálogo</a><a class="sets-link" href="/colecciones/" hidden>Colecciones</a><a href="#proceso">Cómo imprimimos</a
           ><a href="#contacto">Contacto</a>
         </nav>
         <div class="social-links">
@@ -112,7 +112,7 @@
             </p>
             <div class="actions">
               <a class="button mint" href="/cotizar/">Cotizar mi pieza<span data-icon="right"></span></a>
-              <a class="text-link on-dark" href="#catalogo">Explorar colecciones<span data-icon="down"></span></a>
+              <a class="text-link on-dark" href="#catalogo">Explorar catálogo<span data-icon="down"></span></a>
             </div>
           </div>
           <div class="film-controls">
@@ -132,11 +132,11 @@
         id="catalogo"
         aria-labelledby="catalog-title"
       >
-        <button id="back-collections" class="gallery-back" hidden><span data-icon="left"></span>Colecciones</button>
+        <button id="back-collections" class="gallery-back" hidden><span data-icon="left"></span>Catálogo</button>
         <div class="gallery-header">
           <div>
             <p class="gallery-kicker" id="gallery-context">Catálogo del taller</p>
-            <h2 id="catalog-title" tabindex="-1">Colecciones<span>.</span></h2>
+            <h2 id="catalog-title" tabindex="-1">Catálogo<span>.</span></h2>
           </div>
           <label class="gallery-search">
             <span data-icon="search"></span>
@@ -151,6 +151,7 @@
           <span id="gallery-total"></span>
           <a id="see-all" class="gallery-link" href="#catalogo/todas">Ver todas las piezas<span data-icon="right"></span></a>
         </div>
+        <section id="set-selection" aria-label="Colecciones completas" hidden></section>
         <div class="exhibit" id="exhibit" hidden>
           <nav class="engineering-filters" id="engineering-filters" aria-label="Filtrar piezas de ingeniería" hidden>
             <a href="/ingenieria/#todas" data-group="">Todas<span></span></a>
@@ -185,12 +186,14 @@
                 <button class="figure-arrow" id="piece-prev" aria-label="Pieza anterior"><img class="nearby-figure" alt="" /><span data-icon="left"></span></button>
                 <button class="figure-arrow" id="piece-next" aria-label="Pieza siguiente"><img class="nearby-figure" alt="" /><span data-icon="right"></span></button>
                 <span class="figure-hint" id="figure-hint"></span>
+                <div id="set-views" role="group" aria-label="Vistas de la colección" hidden></div>
               </div>
             </div>
             <article class="figure-spec" aria-labelledby="feature-title">
               <h3 id="feature-title" aria-live="polite"></h3>
               <p id="feature-description"></p>
               <div class="piece-links">
+                <button type="button" id="set-jump" hidden></button>
                 <a id="custom-size-link" target="_blank" rel="noopener" hidden>Cotizar otra medida por WhatsApp&nbsp;↗</a>
                 <a id="assembly-guide-link" target="_blank" rel="noopener" hidden>Guía de armado ↗</a>
                 <a id="review-link" href="#resenas">Reseñas</a>
@@ -268,6 +271,7 @@
                 <button type="button" class="file-add" id="figure-file-add" hidden><span data-icon="bag"></span><span>Agregar archivo al carrito</span></button>
             </article>
           </div>
+          <section id="set-inventory" tabindex="-1" aria-label="Contenido de la colección" hidden></section>
           <div class="figure-index">
             <div class="figure-index-heading"><h3 id="index-title">Piezas de la colección</h3><span id="index-count"></span></div>
             <div class="piece-strip" id="piece-strip" role="group" aria-labelledby="index-title"></div>
@@ -337,7 +341,8 @@
               <h3>Capa por capa</h3>
               <p>
                 La entrega habitual tarda de 5 a 15 días hábiles desde la aprobación del pago.
-                Para Áurea y Nácar, el plazo total es de 10 a 20 días hábiles. Si el pedido incluye una repisa de castillo, es de 20 a 30 días hábiles.
+                Para Áurea, Nácar y la colección de Hogwarts, el plazo total es de 10 a 20 días hábiles.
+                Las repisas de castillo tardan de 20 a 30 días hábiles y la colección Pequeños guerreros, de 30 a 45 días hábiles.
                 Si eliges «Solo archivo 3D», puedes descargar el diseño en cuanto se apruebe tu pago.
               </p>
             </article>
@@ -419,6 +424,24 @@
         <h2 id="review-thanks" tabindex="-1">¡Gracias por tu reseña!</h2>
         <p>Verificamos tu compra. Revisaremos el comentario antes de publicarlo.</p>
         <button type="button" class="button dark" id="review-done">Volver a la pieza</button>
+      </div>
+    </dialog>
+    <dialog id="part-dialog" aria-labelledby="part-title">
+      <button type="button" id="part-close" aria-label="Cerrar detalle" autofocus>×</button>
+      <div id="part-art">
+        <img id="part-image" alt="" />
+        <button type="button" id="part-back" aria-label="Pieza anterior"><span data-icon="left"></span></button>
+        <button type="button" id="part-forward" aria-label="Pieza siguiente"><span data-icon="right"></span></button>
+      </div>
+      <div class="part-panel">
+        <div aria-live="polite">
+          <p id="part-header"></p>
+          <h2 id="part-title"></h2>
+          <p id="part-size"></p>
+          <p id="part-description"></p>
+        </div>
+        <div id="part-modes" role="group" aria-label="Vistas de esta pieza"></div>
+        <small>Vista de detalle. El acabado del pedido se elige en la ficha de la colección.</small>
       </div>
     </dialog>
     <dialog id="piece-dialog" aria-labelledby="detail-title">

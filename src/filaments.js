@@ -1,5 +1,5 @@
 import { el } from './shared.js';
-import { colorLabel, colors, designFor, designLabel, quoteFor, white } from './finishes.js';
+import { colorLabel, colors, designFor, designLabel, quoteFor, setKey, white } from './finishes.js';
 import { fileFor, fileOffer, purchaseUrl } from './purchase.js';
 import { paymentAvailable } from './payment-api.js';
 import { selectionFields } from './product-offer.js';
@@ -75,7 +75,7 @@ export function showQuote(id, piece, finish) {
   buy.hidden = true;
   buy.removeAttribute('href');
   const caption = contact.querySelector('span:nth-child(2)');
-  caption.textContent = 'Cotizar esta pieza';
+  caption.textContent = setKey(piece) ? 'Cotizar la colección' : 'Cotizar esta pieza';
   if (url) {
     buy.dataset.selection = url;
     paymentAvailable().then(enabled => {
