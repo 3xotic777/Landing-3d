@@ -1,4 +1,24 @@
 {
+  "2b-nier-automata": {
+    "name": "2B · NieR: Automata",
+    "title": "2B de NieR: Automata en 3D con base, 15,5 cm",
+    "summary": "Figura de 2B con armas y una máquina en su base de exposición. Elige blanco o pintura a mano con detalles en bronce."
+  },
+  "coleccion-alien-vs-predator": {
+    "name": "Alien vs. Predator",
+    "title": "Colección Alien vs. Predator en 3D, 4 piezas",
+    "summary": "Xenomorfo, Predator con dos cabezas intercambiables, Facehugger y llavero del casco. Pide las cuatro piezas en blanco o pintadas a mano."
+  },
+  "xenomorfo": {
+    "name": "Xenomorfo",
+    "title": "Xenomorfo de Alien en 3D, figura de 24 cm",
+    "summary": "Xenomorfo de base industrial y cola segmentada. En blanco o pintado a mano con reflejos metálicos."
+  },
+  "predator": {
+    "name": "Predator",
+    "title": "Predator en 3D, 24 cm y dos cabezas intercambiables",
+    "summary": "Predator con casco o mandíbulas abiertas. Incluye ambas cabezas y una base selvática."
+  },
   "coleccion-hogwarts": {
     "name": "Harry Potter · Hogwarts",
     "title": "Harry Potter y el castillo de Hogwarts en 10 piezas",

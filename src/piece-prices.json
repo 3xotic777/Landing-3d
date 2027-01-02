@@ -1,4 +1,8 @@
 {
+  "2b-nier-automata": {"single": 60000, "painted": 235000, "size": "11,7 × 11,8 × 15,5 cm"},
+  "coleccion-alien-vs-predator": {"single": 348000, "painted": 1081000, "size": "4 piezas · Xenomorfo y Predator de 24 cm"},
+  "xenomorfo": {"single": 147000, "painted": 382000, "size": "16,0 × 12,7 × 24,0 cm"},
+  "predator": {"single": 148000, "painted": 512000, "size": "11,9 × 13,2 × 24,0–24,2 cm"},
   "coleccion-hogwarts": {"single": 336000, "painted": 1104000, "size": "10 piezas · Castillo de 20,4 × 14,9 × 17,5 cm"},
   "coleccion-pequenos-guerreros": {"single": 915000, "painted": 3041000, "size": "13 figuras con base · De 8,5 a 17,3 cm"},
   "repisa-junco": {"single": 998000, "design": 998000, "size": "100 × 19 × 10 cm"},

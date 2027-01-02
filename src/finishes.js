@@ -34,6 +34,7 @@ export const colorLabel = ({ slots }) => slots.map(i => colors[i][0]).join(' · 
 // The order service can reconstruct a set from its permanent ID, even after
 // the cover or the public title changes. Each ID is one physical line.
 const sets = new Map([
+  ['6db78cf4-9e0e-4bab-a6a1-267d40c714ff', 'coleccion-alien-vs-predator'],
   ['adc4dac4-f0ce-4ca4-8144-52bc2dfcc72f', 'coleccion-hogwarts'],
   ['ab81fdba-ad3d-4070-9463-896ff6fcad92', 'coleccion-pequenos-guerreros'],
 ]);
@@ -65,12 +66,15 @@ export const isCastleShelf = piece => shelfIds.has(piece?.id) ||
   ['giro/repisa-fortaleza', 'giro/repisa-shiro', 'giro/repisa-zahara'].includes(piece?.model);
 
 const sculptures = [
+  ['7ea5d161-60a5-4ef9-afd4-a28631f76dd1', 'giro/xenomorfo'],
+  ['0ed1aabd-e10a-4efc-ad91-289b51de05af', 'giro/predator'],
   ['03b621d4-4faa-4d2a-890e-f88430dfd40d', 'giro/nacar-reina-biomecanica'],
   ['ff2220fa-330f-4568-9580-68d83eccba11', 'giro/aurea-angel-biomecanico'],
 ];
 
 export function preparationFor(piece) {
   if (setKey(piece) === 'coleccion-pequenos-guerreros') return 'warriors';
+  if (setKey(piece) === 'coleccion-alien-vs-predator') return 'duel';
   if (setKey(piece) === 'coleccion-hogwarts') return 'sculpture';
   if (isCastleShelf(piece)) return 'shelf';
   if (sculptures.some(([id, model]) => piece?.id === id || piece?.model === model)) return 'sculpture';
@@ -84,7 +88,8 @@ export function preparationForOrder(lines, pieces = []) {
     const item = pieces.find(p => p.id === line.pieceId) ?? { id: line.pieceId };
     const type = preparationFor(item);
     if (type === 'warriors') return type;
-    if (type === 'shelf' || (type === 'sculpture' && result === 'standard')) result = type;
+    if (type === 'shelf' || (type === 'duel' && result !== 'shelf') ||
+        (type === 'sculpture' && result === 'standard')) result = type;
   }
   return result;
 }
@@ -92,7 +97,7 @@ export function preparationForOrder(lines, pieces = []) {
 export const includesShelf = (lines, pieces) => preparationForOrder(lines, pieces) === 'shelf';
 
 export function deliveryWindow(type = 'standard') {
-  const preparation = type === 'warriors' ? [28, 40] : type === 'shelf' ? [18, 25] : type === 'sculpture' ? [8, 15] : [3, 10];
+  const preparation = type === 'warriors' ? [28, 40] : ['duel', 'shelf'].includes(type) ? [18, 25] : type === 'sculpture' ? [8, 15] : [3, 10];
   const transit = [2, 5];
   const [min, max] = preparation.map((days, i) => days + transit[i]);
   return {

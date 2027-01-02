@@ -138,6 +138,9 @@ function relatedTerms(piece, section) {
     if (group === 'Juegos') return 'cajas juegos físicos videojuegos PS5';
     if (group === 'Lectura') return 'lectura separadores marcapáginas libros';
   }
+  if (key === '2b-nier-automata') return '2B NieR Automata YoRHa androide espadas';
+  if (key === 'xenomorfo') return 'Alien Xenomorph Alien vs Predator ciencia ficción';
+  if (key === 'predator') return 'Depredador Yautja Alien vs Predator dos cabezas intercambiables';
   if (key === 'teemo-explorador' || key === 'veigar-hechicero') return 'LoL';
   if (key === 'hermione-crookshanks' || key === 'harry-potter-hedwig') return 'Harry Potter Hogwarts';
   if (key.startsWith('spider-man-')) {

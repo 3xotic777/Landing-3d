@@ -128,7 +128,9 @@ function detail(piece, category, finish) {
   current = piece;
   currentFinish = finish;
   currentCategory = category;
-  $('detail-picture').classList.toggle('night-studio', Boolean(designFor(piece)?.darkStudio));
+  const design = designFor(piece);
+  $('detail-picture').classList.toggle('night-studio', Boolean(design?.darkStudio));
+  $('detail-picture').classList.toggle('rim-light', design?.key === 'xenomorfo');
   dialog.classList.toggle('set-details', Boolean(setFor(piece)));
   $('detail-title').textContent = piece.title;
   $('detail-description').textContent = piece.description;

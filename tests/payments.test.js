@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHmac, randomUUID } from 'node:crypto';
 import { WebhookSignatureValidator } from 'mercadopago';
 import { publishableKey } from '../src/catalog-data.js';
-import { white, quoteFor } from '../src/finishes.js';
+import { white, quoteFor, deliveryWindow } from '../src/finishes.js';
 import files from '../src/print-files.json' with { type: 'json' };
 import engineering from '../src/engineering.json' with { type: 'json' };
 import {
@@ -31,8 +31,8 @@ const checkout = 'https://www.mercadopago.com.co/checkout/v1/redirect?order_id='
 const webhookKey = 'example-webhook-key';
 
 test('El archivo digital corresponde a la ficha exacta y nunca reemplaza un acabado', () => {
-  assert.equal(Object.keys(files).length, 122);
-  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 122);
+  assert.equal(Object.keys(files).length, 124);
+  assert.equal(new Set(Object.values(files).map(f => f.id)).size, 124);
   assert.equal(Object.values(files).filter(f => f.kit).length, 6);
   for (const [key, file] of Object.entries(files)) {
     const p = { id: file.id, model: 'giro/' + key };
@@ -40,7 +40,12 @@ test('El archivo digital corresponde a la ficha exacta y nunca reemplaza un acab
     else assert.ok(file.price >= 5000 && file.price <= 25000 && file.price % 1000 === 0);
     assert.ok(file.bytes > 0 && file.bytes <= 48 * 1024 * 1024);
     assert.match(file.revision, /^[0-9a-f]{20}$/);
-    if (file.kit) {
+    if (key === 'xenomorfo' || key === 'predator') {
+      assert.equal(file.format, '3MF');
+      assert.match(file.projects, /SPARKX i7/);
+      assert.match(file.contents, /guía/);
+      assert.doesNotMatch(file.contents, /STL/);
+    } else if (file.kit) {
       assert.equal(file.format, '3MF');
       assert.match(file.projects, /SPARKX i7/);
     } else assert.ok(['STL', 'STL + 3MF'].includes(file.format));
@@ -169,7 +174,7 @@ function system({ token = 'example-live-token', country = 'MCO', present = true,
 }
 
 test('Áurea y Nácar ofrecen 10 a 20 días hábiles en los dos acabados, el carrito, el pago y Google', async () => {
-  const { preparationFor, preparationForOrder, deliveryWindow } = await import('../src/finishes.js');
+  const { preparationFor, preparationForOrder } = await import('../src/finishes.js');
   const { physicalOffer } = await import('../src/product-offer.js');
   for (const [id, model, title] of [
     ['03b621d4-4faa-4d2a-890e-f88430dfd40d', 'giro/nacar-reina-biomecanica', 'Nácar'],
@@ -363,4 +368,29 @@ test('Orders puede enviar data.id en mayúsculas y firmarlo en minúsculas. Una 
   assert.equal(state.gets, 2);
   assert.equal((await request('descarga', { reference: digital.attempt, proof })).code, 403);
   assert.equal(state.signings, 0);
+});
+
+test('El comprobante de Alien vs. Predator conserva el plazo de la colección y distingue las descargas', async () => {
+  const product = { id: '6db78cf4-9e0e-4bab-a6a1-267d40c714ff', title: 'Alien vs. Predator',
+    model: null, images: ['/media/coleccion-alien-vs-predator.webp'] };
+  const { request, state } = system({ product });
+  const { quote } = resolveItem(product, 'painted');
+  const input = { ...standard, attempt: randomUUID(), pieceId: product.id, variant: 'painted',
+    color: null, quantity: 1, expectedTotal: quote.unitPrice };
+  assert.equal((await request('checkout', input)).code, 200);
+  state.status = 'processed';
+  const reference = { reference: input.attempt };
+  const order = (await request('estado', reference)).data;
+  assert.equal(order.status, 'paid');
+  assert.equal(order.preparation, 'duel');
+  assert.equal(order.shelf, undefined);
+  assert.deepEqual(deliveryWindow(order.preparation), quote.delivery);
+  assert.match(quote.delivery.estimate, /20 a 30 días hábiles/);
+  state.row.items = [
+    { pieceId: '7ea5d161-60a5-4ef9-afd4-a28631f76dd1', variant: 'digital' },
+    { pieceId: product.id, variant: 'painted' },
+  ];
+  assert.equal((await request('estado', reference)).data.preparation, 'duel');
+  state.row.items.push({ pieceId: 'ab81fdba-ad3d-4070-9463-896ff6fcad92', variant: 'single' });
+  assert.equal((await request('estado', reference)).data.preparation, 'warriors');
 });

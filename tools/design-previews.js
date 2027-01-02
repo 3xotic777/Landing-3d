@@ -27,6 +27,9 @@ async function renderTurntable(key) {
 // A separately rendered color portrait can accompany an unpainted gallery image.
 // Keep the original studio shot instead of extracting a smaller transparent frame.
 const studioCovers = new Map([
+  ['xenomorfo', 'xenomorfo-blanco'],
+  ['predator', 'predator-blanco'],
+  ['2b-nier-automata', '2b-nier-automata-blanco'],
   ['angel-del-ocaso', 'angel-del-ocaso-blanco'],
   ['aurea-angel-biomecanico', 'aurea-angel-biomecanico-blanco'],
   ['nacar-reina-biomecanica', 'nacar-reina-biomecanica-blanco'],

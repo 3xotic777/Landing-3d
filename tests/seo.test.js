@@ -102,7 +102,7 @@ test('La ficha, la colección y el mapa enlazan la misma imagen con diseño y la
   assert.equal(load(html)('.print-sample img').first().attr('src'), src);
 });
 
-test('El mapa fecha las dos esculturas actualizadas y deja el resto sin fechas inventadas', () => {
+test('El mapa conserva las fechas de las esculturas y refleja la nueva fecha de Personajes', () => {
   const sample = withPaths({
     sections: [{ id: 'p', name: 'Personajes' }],
     pieces: ['Áurea · Ángel biomecánico', 'Nácar · Reina biomecánica', 'Ángel del ocaso']
@@ -113,7 +113,8 @@ test('El mapa fecha las dos esculturas actualizadas y deja el resto sin fechas i
     const url = 'https://capaco3d.com/personajes/' + slug + '/';
     assert.ok(xml.includes('<loc>' + url + '</loc><lastmod>2026-12-30</lastmod><image:image>'));
   }
-  assert.equal(xml.split('<lastmod>').length - 1, 2);
+  assert.ok(xml.includes('<loc>https://capaco3d.com/personajes/</loc><lastmod>2027-01-02</lastmod>'));
+  assert.equal(xml.split('<lastmod>').length - 1, 3);
 });
 
 test('Las tarifas de ingeniería y las cotizaciones conservan sus restricciones', () => {

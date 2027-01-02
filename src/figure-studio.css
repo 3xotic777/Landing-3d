@@ -73,6 +73,9 @@
 .figure-stage.night-studio, #detail-picture.night-studio {
   background: radial-gradient(ellipse at 50% 40%, #35475c, #182636 48%, #0b111b 89%);
 }
+.figure-stage.night-studio.rim-light, #detail-picture.night-studio.rim-light {
+  background: radial-gradient(ellipse at 52% 42%, #657888, #44596c 36%, #1b2a39 65%, #0b111b 92%);
+}
 .night-studio #stage-view .turntable label { color: var(--ivory); }
 .night-studio #stage-view .turntable input { accent-color: var(--turq); }
 .night-studio #stage-view .turntable canvas { filter: drop-shadow(0 9px 9px #01050c4a); }

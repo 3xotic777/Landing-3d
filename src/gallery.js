@@ -1,5 +1,5 @@
 import { isSetList, setFor, setSection } from './sets.js';
-import { setChooser } from './set-catalog.js';
+import { relatedFigures, setChooser } from './set-catalog.js';
 import { mountSetGallery } from './set-gallery.js';
 import { catalog, db, el, icon, imageUrl } from './shared.js';
 import { sectionQuery } from './catalog-data.js';
@@ -247,6 +247,7 @@ export function mountGallery(openDetail) {
     stage.classList.toggle('studio-photo', design?.photo === 'studio');
     stage.classList.toggle('has-interior', Boolean(design?.detailLabel));
     stage.classList.toggle('night-studio', Boolean(design?.darkStudio));
+    stage.classList.toggle('rim-light', design?.key === 'xenomorfo');
     // The two-camera viewer needs space for a long legend on either backdrop.
     stage.classList.toggle('studio-palette', Boolean(design?.detailView && design.inks?.length >= 5));
     photoIndex = 0;
@@ -267,6 +268,9 @@ export function mountGallery(openDetail) {
       title.replaceChildren(link);
     }
     $('feature-description').textContent = piece.description;
+    const related = $('related-figures');
+    related.innerHTML = relatedFigures(piece, pieces, sections);
+    related.hidden = !related.childElementCount;
     for (const [id, href] of [['custom-size-link', sizeInquiry(piece)], ['assembly-guide-link', assemblyGuide(piece)]]) {
       const link = $(id);
       link.hidden = !href;

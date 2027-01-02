@@ -192,7 +192,7 @@ export function createHandler({ store, token, secret, seller, signature, fetcher
         kind: fresh.kind, title: fresh.title };
       if (fresh.kind === 'physical' && fresh.status === 'paid') {
         const preparation = fresh.items?.length ? preparationForOrder(fresh.items) : preparationFor({ id: fresh.piece_id });
-        if (preparation === 'sculpture' || preparation === 'warriors') result.preparation = preparation;
+        if (['sculpture', 'warriors', 'duel'].includes(preparation)) result.preparation = preparation;
         if (preparation === 'shelf') result.shelf = true;
       }
       if (fresh.download_paths?.length) {

@@ -138,10 +138,12 @@ async function prepare() {
     $('archive').textContent = basket.digital === 1 ? '1 archivo 3D' : basket.digital + ' archivos 3D';
     const projects = basket.lines.filter(isFile).map(line => data.pieces.find(p => p.id === line.pieceId))
       .filter(p => fileFor(p)?.projects);
-    const notes = [true, false].flatMap(kit => {
-      const titles = projects.filter(p => Boolean(fileFor(p).kit) === kit).map(p => p.title);
-      return titles.length ? [titles.join(' · ') + '. ' + (kit ? kitNote : projectNote)] : [];
-    });
+    const notes = projects.filter(p => fileFor(p).contents)
+      .map(p => p.title + '. ' + fileFor(p).contents);
+    for (const kit of [true, false]) {
+      const titles = projects.filter(p => !fileFor(p).contents && Boolean(fileFor(p).kit) === kit).map(p => p.title);
+      if (titles.length) notes.push(titles.join(' · ') + '. ' + (kit ? kitNote : projectNote));
+    }
     const note = notes.join(' ') || 'Cada diseño incluye un ZIP con el modelo y la guía de impresión.';
     $('format-note').textContent = note +
       (digital ? ' Descarga sin gastos de envío.' : ' El envío solo corresponde a las piezas impresas.');
@@ -154,9 +156,9 @@ async function prepare() {
         $('previous').hidden = false;
       }
     } catch { /* Private browsing may prevent access to prior purchases. */ }
-    $('format-note').textContent = file.kit ? kitNote : file.projects ? projectNote
+    $('format-note').textContent = file.contents || (file.kit ? kitNote : file.projects ? projectNote
       : file.format === 'STL' ? 'Incluye geometría sin color y una guía de impresión.'
-      : 'Incluye STL sin color, 3MF con materiales y una guía de impresión.';
+      : 'Incluye STL sin color, 3MF con materiales y una guía de impresión.');
     $('archive').textContent = 'ZIP · ' + file.format + ' · ' +
       (file.bytes / 1048576).toLocaleString('es-CO', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' MB';
     $('subtotal-label').textContent = 'Archivo digital';

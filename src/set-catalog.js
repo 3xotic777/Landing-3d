@@ -12,6 +12,22 @@ export function setPrices(piece) {
   return [quoteFor(piece, white()), quoteFor(piece, { ...white(), design: designFor(piece) })];
 }
 
+// Both directions use the live catalog so hidden or moved products never leave a stale link.
+export function relatedFigures(piece, pieces, sections) {
+  const ids = setFor(piece)?.individual;
+  const matches = ids
+    ? pieces.filter(p => ids.includes(p.id))
+    : pieces.filter(p => setFor(p)?.individual?.includes(piece.id));
+  const links = matches.map(p => {
+    const section = sections.find(s => s.id === p.section_id);
+    if (!section) return '';
+    const title = ids ? p.title : 'Ver colección ' + p.title;
+    return '<a href="' + html(piecePath(section, p)) + '">' + html(title) + '</a>';
+  }).filter(Boolean);
+  if (!links.length) return '';
+  return (ids ? '<span>Por separado</span>' : '') + links.join('');
+}
+
 export function setChooser(section, pieces) {
   return pieces.map((piece, i) => {
     const set = setFor(piece);

@@ -1,5 +1,5 @@
 import { setFor, setSection, isSetList } from '../src/sets.js';
-import { setChooser, setInventory, setPrices } from '../src/set-catalog.js';
+import { relatedFigures, setChooser, setInventory, setPrices } from '../src/set-catalog.js';
 import { load } from 'cheerio/slim';
 import { imageUrl } from '../src/catalog-data.js';
 import { piecePath, sectionPath } from '../src/catalog-paths.js';
@@ -46,6 +46,13 @@ function pieceCopy(piece, quote) {
 
 // Only record verified changes to the product pages. Deploys do not change these dates.
 const lastModified = new Map([
+  ['/colecciones/', '2027-01-02'],
+  ['/colecciones/alien-vs-predator/', '2027-01-02'],
+  ['/personajes/', '2027-01-02'],
+  ['/personajes/xenomorfo/', '2027-01-02'],
+  ['/personajes/predator/', '2027-01-02'],
+  ['/videojuegos/', '2027-01-02'],
+  ['/videojuegos/2b-nier-automata/', '2027-01-02'],
   ['/personajes/aurea-angel-biomecanico/', '2026-12-30'],
   ['/personajes/nacar-reina-biomecanica/', '2026-12-30'],
 ]);
@@ -243,6 +250,8 @@ export function catalogPage(html, data, section, piece, reviews) {
     if (piece) $('#feature-title').replaceWith($('<h1 id="feature-title" aria-live="polite"></h1>').text(piece.title));
     else $('#feature-title').append($('<a class="piece-permalink"></a>').attr('href', piecePath(section, current)).text(current.title));
     $('#feature-description').text(current.description || '');
+    const related = relatedFigures(current, data.pieces, data.sections);
+    if (related) $('#related-figures').removeAttr('hidden').html(related);
     const guideUrl = assemblyGuide(current);
     if (guideUrl) $('#assembly-guide-link').removeAttr('hidden').attr('href', guideUrl);
     const customSize = sizeInquiry(current);

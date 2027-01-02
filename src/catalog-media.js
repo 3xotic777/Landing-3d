@@ -38,12 +38,14 @@ export function sectionPoster(section, pieces, { previewSrc } = {}) {
   const portrait = original && portraitOf(original);
   const cover = selected || original || pieces[0];
   const custom = Boolean(upload || selected);
-  if (!custom && isSetList(section, pieces) && pieces.length === 2) {
+  if (!custom && isSetList(section, pieces) && [2, 3].includes(pieces.length)) {
+    const trio = pieces.length === 3;
+    const file = trio ? '/media/colecciones-cine' : '/media/colecciones-taller';
     return {
-      src: '/media/colecciones-taller.webp', art: 'sets', custom,
-      panorama: { src: '/media/colecciones-taller-amplia.webp', media: '(min-width: 721px)' },
-      caption: section.card_caption?.trim() || 'Hogwarts y Pequeños guerreros',
-      alt: section.cover_alt?.trim() || 'El castillo de Hogwarts junto a figuras de Pequeños guerreros',
+      src: file + '.webp', art: 'sets', custom,
+      panorama: { src: file + '-amplia.webp', media: '(min-width: 721px)' },
+      caption: section.card_caption?.trim() || (trio ? 'Alien vs. Predator, Hogwarts y Pequeños guerreros' : 'Hogwarts y Pequeños guerreros'),
+      alt: section.cover_alt?.trim() || (trio ? 'Alien vs. Predator, Hogwarts y Pequeños guerreros' : 'El castillo de Hogwarts junto a figuras de Pequeños guerreros'),
       edited: Boolean(section.card_title?.trim() || section.card_caption?.trim()),
     };
   }

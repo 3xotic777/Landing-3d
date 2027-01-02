@@ -3,6 +3,23 @@ import { setKey } from './finishes.js';
 
 export const setSection = '6aaecf37-e29d-4f84-a1ad-593b5e96cbca';
 const collections = {
+  'coleccion-alien-vs-predator': {
+    title: 'Alien vs. Predator',
+    count: '4 piezas',
+    summary: 'El Xenomorfo, Predator con dos cabezas intercambiables, un Facehugger y un llavero del casco.',
+    search: 'Alien vs Predator Xenomorfo Xenomorph Depredador Yautja Facehugger abrazacaras casco llavero',
+    views: ['Conjunto', 'Duelo', 'Dos cabezas', 'Facehugger', 'Llavero'],
+    groups: [[0, 'Figuras y llavero']],
+    portraits: true,
+    detailTitle: 'Detalle',
+    individual: ['7ea5d161-60a5-4ef9-afd4-a28631f76dd1', '0ed1aabd-e10a-4efc-ad91-289b51de05af'],
+    pieces: [
+      ['Xenomorfo', '16,0 × 12,7 × 24,0 cm', 'Las costillas y los tendones se prolongan hasta la cola segmentada. La rejilla de la base lleva el nombre en relieve.'],
+      ['Predator', '11,9 × 13,2 × 24,0–24,2 cm', 'Elige qué cabeza colocar sobre el cuerpo. La de casco mide un poco menos que la de mandíbulas abiertas. Las dos vienen incluidas y encajan sin pegamento.'],
+      ['Facehugger', '13,2 × 21,1 × 3,8 cm', 'Ocho patas se abren en abanico alrededor de los sacos laterales. En la versión pintada, los pliegues de la cola combinan tonos hueso y ámbar.'],
+      ['Llavero · Casco de Predator', '5,4 × 2,2 × 5,3 cm', 'El casco sobresale del fondo plano y las trenzas enmarcan los laterales. Incluye una argolla metálica. Las medidas corresponden al casco sin la argolla.'],
+    ],
+  },
   'coleccion-hogwarts': {
     title: 'Hogwarts',
     count: '10 piezas',

@@ -18,12 +18,13 @@ function inspector() {
     const [name, size, detail] = set.pieces[index];
     const suffix = details[view][0];
     photo.src = partPhoto(product, index, suffix);
-    photo.alt = name + ' · ' + details[view][1];
+    photo.alt = name + ' · ' + (view === 3 && set.detailTitle || details[view][1]);
     $('part-header').textContent = set.title + '  /  ' + (index + 1) + ' de ' + set.pieces.length;
     $('part-title').textContent = name;
     $('part-size').textContent = size;
     $('part-description').textContent = detail;
     for (const [i, b] of [...modes.children].entries()) {
+      if (i === 3) b.textContent = set.detailTitle ?? details[i][1];
       b.hidden = i === 3 && !set.portraits;
       b.setAttribute('aria-pressed', String(i === view));
     }

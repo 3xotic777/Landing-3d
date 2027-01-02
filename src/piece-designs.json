@@ -1,4 +1,155 @@
 {
+  "2b-nier-automata": {
+    "name": "Obsidiana y marfil",
+    "whiteBaseOnly": true,
+    "painted": true,
+    "detailView": "Cabello, visor y bordado del vestido de 2B",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Figura impresa en una sola pieza. El bordado, los reflejos metálicos y los tonos de la pintura a mano pueden variar respecto a la vista digital.",
+    "inks": [
+      [
+        "Marfil",
+        "#E0DCD7",
+        "Cabello"
+      ],
+      [
+        "Negro",
+        "#17171E",
+        "Vestido y visor"
+      ],
+      [
+        "Porcelana",
+        "#EAC4B1",
+        "Rostro"
+      ],
+      [
+        "Acero",
+        "#575A62",
+        "Hojas"
+      ],
+      [
+        "Bronce",
+        "#AD784A",
+        "Detalles de la base"
+      ]
+    ]
+  },
+  "coleccion-alien-vs-predator": {
+    "name": "4 piezas",
+    "whiteBaseOnly": true,
+    "painted": true,
+    "defaultDesign": true,
+    "wide": true,
+    "note": "Incluye las dos cabezas de Predator y la argolla metálica del llavero. Los tonos de la pintura a mano pueden variar.",
+    "inks": [
+      [
+        "Grafito",
+        "#252932",
+        "Xenomorfo"
+      ],
+      [
+        "Bronce",
+        "#AB8755",
+        "Armadura"
+      ],
+      [
+        "Hueso",
+        "#DEC39A",
+        "Facehugger"
+      ],
+      [
+        "Ámbar",
+        "#A6754A",
+        "Pliegues de la cola"
+      ],
+      [
+        "Peltre",
+        "#A9ACAB",
+        "Casco"
+      ]
+    ]
+  },
+  "xenomorfo": {
+    "name": "Obsidiana y acero",
+    "whiteBaseOnly": true,
+    "painted": true,
+    "detailView": "Cráneo, dientes y conductos dorsales del Xenomorfo",
+    "detailLabel": "Acercar",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "Pintura a mano sobre la figura impresa. Los brillos y matices de la vista digital pueden variar.",
+    "inks": [
+      [
+        "Obsidiana",
+        "#14151C",
+        "Caparazón"
+      ],
+      [
+        "Grafito",
+        "#343840",
+        "Costillas y cola"
+      ],
+      [
+        "Acero",
+        "#A9ACAB",
+        "Dientes"
+      ],
+      [
+        "Azul petróleo",
+        "#345663",
+        "Reflejos"
+      ],
+      [
+        "Verde ácido",
+        "#B5CD30",
+        "Gotas en la rejilla"
+      ]
+    ]
+  },
+  "predator": {
+    "name": "Acero y bronce envejecido",
+    "whiteBaseOnly": true,
+    "painted": true,
+    "detailView": "Vista de cerca de la cabeza sin casco y el cañón de Predator",
+    "detailLabel": "Sin casco",
+    "darkStudio": true,
+    "mobileSheet": true,
+    "note": "El precio incluye ambas cabezas pintadas a mano. Los tonos pueden variar respecto a la vista digital.",
+    "inks": [
+      [
+        "Acero",
+        "#777C80",
+        "Casco y cuchillas"
+      ],
+      [
+        "Bronce",
+        "#AB8755",
+        "Hombreras y grebas"
+      ],
+      [
+        "Cuero",
+        "#543528",
+        "Correas"
+      ],
+      [
+        "Arena",
+        "#BF956E",
+        "Piel moteada"
+      ],
+      [
+        "Hueso",
+        "#E4CB9D",
+        "Mandíbulas y trofeos"
+      ],
+      [
+        "Rojo",
+        "#B64630",
+        "Brazalete y mira"
+      ]
+    ]
+  },
   "coleccion-hogwarts": {
     "name": "10 piezas",
     "whiteBaseOnly": true,
